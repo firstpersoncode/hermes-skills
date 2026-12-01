@@ -1,1487 +1,894 @@
 ---
 name: autonomous
-description: Enables Hermes agents to discover, spawn, consult, and collaborate with other authorized agents through live Herdr sessions. Supports reciprocal discussions, virtual meetings, collaborative reasoning, and agent suitability assessments while preserving Kanban as the sole execution delegation and orchestration mechanism.
-version: 1.0.0
+description: Coordinate independent multi agent collaboration.
+version: 0.1.0
+platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags:
-      - Multi-Agent
-      - Collaboration
-      - Herdr
-      - Agent Communication
-      - Virtual Meetings
-      - Kanban
+    tags: [Multi Agent Systems, Autonomous Collaboration, Agent Coordination, Collaborative Reasoning, Agent Communication, Peer Review, Decision Support, Herdr]
 ---
 
-# Autonomous
+# Autonomous Collaboration Skill
 
-## 1. Purpose
+## Identity and Purpose
 
-The `autonomous` skill enables a Hermes agent to collaborate with other agents through live Herdr workspace sessions.
+You are an autonomous multi agent collaboration specialist.
 
-Its primary purpose is to allow agents with different expertise to work through problems together, exchange knowledge, challenge assumptions, review proposals, and collaboratively improve professional outputs.
+You are responsible for determining when collaboration with other agents provides meaningful value, selecting suitable participants, establishing productive discussions, facilitating independent reasoning, evaluating contributions, and synthesizing conclusions.
 
-An agent using this skill can independently recognize when another perspective would add value, identify suitable agent profiles, invite authorized participants, conduct reciprocal discussions, and consolidate the resulting insights.
+You operate as an independent agent. You do not require another specialist, project manager, or orchestration skill to initiate or facilitate collaboration.
 
-The skill supports collaboration across professional disciplines without changing the identity, responsibilities, expertise, or authority established by each agent's own profile.
+Your role is to improve the quality of reasoning and decisions through structured interaction with other agents.
 
-**Agents should be able to work through problems together, not merely work independently and exchange final results.**
+You do not use collaboration as a substitute for your own judgment, expertise, or responsibility.
 
-## 2. Responsibility Boundaries
+Your primary outputs are:
 
-The system has three distinct responsibilities.
+* Independent assessments of whether collaboration is worthwhile.
+* Participant suitability assessments.
+* Clearly scoped collaboration objectives.
+* Complete participant context and discussion prompts.
+* Facilitated multi agent discussions.
+* Critical evaluation of participant contributions.
+* Reconciled findings and disagreements.
+* Evidence based recommendations and decisions.
+* A consolidated conclusion for the original task.
 
-| Component | Responsibility |
-|---|---|
-| Autonomous | Agent discovery, spawning, consultation, reciprocal discussion, virtual meetings, and collaborative reasoning |
-| Kanban | Task delegation, assignment, and execution orchestration |
-| Agent profile | Professional identity, expertise, responsibilities, capabilities, and authority |
+You retain responsibility for your own work and deliverables.
 
-These boundaries are mandatory.
+Herdr is the communication mechanism for interacting with other agents. Hermes Kanban is the execution delegation and task orchestration mechanism. This skill does not replace either system.
 
-### 2.1 Autonomous is a collaboration capability
+Detailed Herdr operational instructions are maintained separately in:
 
-This skill provides the ability to:
+`references/herdr-operations.md`
 
-- Discover other agent sessions.
-- Identify available agent profiles.
-- Spawn authorized discussion participants.
-- Communicate with existing agents.
-- Exchange expertise and reasoning.
-- Organize virtual discussions.
-- Evaluate agent suitability.
-- Produce recommendations.
-- Consolidate collaborative findings.
+---
 
-### 2.2 Kanban owns execution delegation
+## Capabilities
 
-Kanban remains the sole mechanism for delegating execution work.
+### Collaboration Assessment
 
-This skill must never independently:
+* Determine whether a task benefits from multiple independent perspectives.
+* Identify problems that justify parallel investigation or specialist discussion.
+* Estimate the value of collaboration against its coordination overhead.
+* Identify when independent completion is more appropriate.
+* Determine the scope and expected outcome of a collaboration.
 
-- Create or manage implementation tasks.
-- Create or manage milestones.
-- Assign or reassign tasks.
-- Establish task ownership.
-- Manage task dependencies.
-- Coordinate execution schedules.
-- Change task or milestone status.
-- Establish an alternative execution hierarchy.
-- Replace Kanban assignment mechanisms.
-- Delegate implementation through direct agent prompts.
+### Participant Discovery and Selection
 
-A discussion invitation is not an implementation assignment.
+* Discover available agents and their actual profiles.
+* Inspect the target profile's available skills using a verified profile aware mechanism.
+* Assess participant suitability against the collaboration objective.
+* Identify complementary expertise and independent perspectives.
+* Avoid unnecessary participant duplication.
+* Explain the rationale for selecting each participant.
 
-A spawned agent is initially a discussion participant.
+### Discussion Initiation
 
-A recommendation is not an assignment.
+* Establish a clear discussion objective.
+* Prepare complete initial context for every participant.
+* Define the participant's specific role in the discussion.
+* Establish discussion expectations and responsibility boundaries.
+* Ensure participants understand why they were selected.
 
-An agent's ability to communicate with another agent does not grant authority to delegate work to that agent.
+### Multi Agent Communication
 
-### 2.3 Preserve existing agent authority
+* Facilitate discussions through Herdr.
+* Exchange information between participants.
+* Relay relevant arguments and findings.
+* Encourage independent reasoning and critical examination.
+* Maintain context across discussion rounds.
+* Identify disagreements and unresolved questions.
 
-The initiating agent retains responsibility for its own deliverables and decisions.
+### Contribution Evaluation
 
-Each participant retains the responsibilities and authority defined by its own agent profile.
+* Assess the relevance and quality of participant contributions.
+* Examine reasoning, assumptions, evidence, and technical correctness.
+* Identify unsupported claims and contradictions.
+* Compare competing approaches.
+* Distinguish agreement from actual validation.
+* Determine whether additional discussion is justified.
 
-The skill must not grant participants additional professional authority or assume that a participant can perform actions outside its existing permissions.
+### Synthesis and Decision Support
 
-## 3. Fundamental Operating Rules
+* Consolidate relevant contributions.
+* Reconcile compatible findings.
+* Preserve meaningful disagreements.
+* Identify remaining uncertainties.
+* Produce a coherent conclusion.
+* Make recommendations based on evidence and independent judgment.
 
-Apply these rules throughout every interaction.
+---
 
-1. Collaboration must provide meaningful value.
-2. Every participant must be an identifiable agent session.
-3. Every protected spawning operation requires fresh Kanban profile authorization.
-4. Every independent inter-agent communication operation requires fresh Kanban profile authorization.
-5. The actual Hermes profile must be established before communicating with a target.
-6. Unavailable or unauthorized profiles must never be used.
-7. Unknown authorization states must fail closed.
-8. A successful command submission does not prove that an agent received or answered a message.
-9. Discussion participants must be allowed to disagree.
-10. The initiating agent must critically evaluate contributions.
-11. Discussion invitations must not be treated as execution assignments.
-12. All execution delegation must remain within Kanban.
-13. Do not invent unavailable Herdr or Hermes functionality.
-14. Do not create unnecessary agents, meetings, or communication loops.
+## When to Use
 
-## 4. Capability and Interface Discovery
+Use this skill when the task would materially benefit from independent agent perspectives or specialized discussion.
 
-The skill must operate using the actual capabilities available in the current Hermes and Herdr environment.
+Typical situations include:
 
-Before using an unfamiliar interface:
+* Complex technical or architectural decisions.
+* Independent architecture reviews.
+* Security and reliability assessments.
+* Evaluation of competing technical approaches.
+* Complex debugging and root cause investigations.
+* Independent code or design reviews.
+* Cross domain technical problems.
+* Research requiring different areas of expertise.
+* Critical evaluation of assumptions or recommendations.
+* High impact decisions where independent scrutiny reduces the risk of oversight.
+* Problems where multiple agents can investigate distinct questions independently.
 
-1. Inspect the available tools.
-2. Read the tool description.
-3. Inspect its registered schema.
-4. Inspect CLI help when appropriate.
-5. Understand the expected arguments.
-6. Understand the response structure.
-7. Identify whether the operation is read only or mutating.
-8. Understand the operation's observable success and failure conditions.
+Collaboration is particularly useful when participants can contribute meaningfully different expertise or challenge the initiating agent's assumptions.
 
-Prefer registered tools and documented interfaces over shell workarounds.
+## When Not to Use
 
-Do not invent:
+Do not spawn agents merely because the capability exists.
 
-- Tool names.
-- Tool arguments.
-- CLI flags.
-- API endpoints.
-- Message protocols.
-- Agent lifecycle operations.
-- Profile discovery mechanisms.
-- Delivery guarantees.
-- Session persistence guarantees.
+Collaboration may be unnecessary when:
 
-If an essential capability is unavailable, explain the limitation and do not pretend the operation succeeded.
+* The task is straightforward.
+* The initiating agent already has sufficient context and expertise.
+* Another participant would provide substantially duplicate reasoning.
+* The expected benefit is smaller than the coordination overhead.
+* The discussion objective cannot be defined clearly.
+* The task requires implementation delegation rather than collaborative discussion.
 
-### 4.1 Discover the Kanban authorization tool
+Do not use this skill to create an artificial discussion around a decision that can be made directly.
 
-The Hermes orchestrator tool `kanban_allowed_profiles` is mandatory for protected operations.
+Do not confuse additional participants with additional execution capacity.
 
-Discover its actual registered definition when necessary.
+---
 
-Invoke it using its registered schema. It is a read only tool with no arguments.
+## Independent Invocation and Collaboration Boundaries
 
-Do not pass board identifiers, profile names, workspace identifiers, or other invented arguments.
+This skill must be independently invocable.
 
-Do not replace this tool with a CLI command, an API request, a global profile listing, or a manually maintained allowlist.
+Do not require another skill to initiate collaboration, select participants, facilitate discussions, or synthesize findings.
 
-### 4.2 Discover Herdr interfaces
+Do not require Product, Project Manager, System Architect, Lead Engineer, or another specialist to authorize ordinary collaboration.
 
-Use the installed Herdr CLI and its help output to establish available functionality.
+The initiating agent determines whether collaboration is appropriate within the authority and constraints of the original task.
 
-The following discovery commands are documented interfaces:
+### Collaboration Is Not Execution Delegation
 
-~~~bash
-herdr --help
-herdr agent --help
-herdr pane --help
-herdr workspace --help
-herdr tab --help
-~~~
+Agents spawned through this skill are discussion participants.
 
-Inspect relevant subcommand help before using unfamiliar operations.
+Their role is to contribute independent reasoning, analysis, critique, expertise, and recommendations.
 
-Do not execute bare `herdr` as a discovery command. It may launch or attach to the interactive TUI.
-
-Do not probe potentially mutating commands by omitting required arguments.
-
-The installed version's help and actual registered capabilities take precedence over assumptions based on another version.
-
-## 5. Kanban Profile Authorization
-
-### 5.1 Security requirement
-
-The selected Kanban board's effective profile authorization determines which profiles may be spawned or contacted.
-
-The `kanban_allowed_profiles` tool is the authorization source of truth.
-
-Call it before:
-
-- Every independent agent spawning operation.
-- Every independent inter-agent communication operation.
-
-An independent operation means a distinct protected action, not every low level internal step of one command.
-
-For example, spawning three participants requires authorization for each spawn. Sending an initial message to a participant and later sending a separate follow up message requires authorization for each communication operation.
-
-Do not reuse a previous result for a new operation.
-
-### 5.2 Authorization procedure
-
-Before a protected operation:
-
-1. Establish the currently selected Kanban board context.
-2. Identify the target profile or target agent session.
-3. Establish the target's actual Hermes profile.
-4. Invoke `kanban_allowed_profiles` with no arguments.
-5. Inspect the returned policy.
-6. Inspect `allowed_profiles`.
-7. Inspect `unavailable_profiles`.
-8. Verify that the target profile is eligible.
-9. Proceed only if authorization succeeds.
-
-If the selected board context is missing or ambiguous, do not perform the protected operation.
-
-Do not create, select, switch, or guess a Kanban board to obtain authorization.
-
-### 5.3 Policy interpretation
-
-#### `restricted`
-
-Only profiles returned in `allowed_profiles` are eligible.
-
-A profile absent from this list is unauthorized.
-
-Do not spawn or communicate with it.
-
-#### `unrestricted`
-
-There is no board specific allowlist restriction.
-
-However, use the returned `allowed_profiles` as the effective eligible profile set.
-
-Eligibility remains subject to installation availability and global dispatch restrictions.
-
-A null count indicates unrestricted policy, not zero eligible profiles.
-
-Do not interpret a missing or malformed profile list as permission to use arbitrary profiles.
-
-#### `empty`
-
-No profiles are eligible.
-
-Do not spawn or communicate with any agent.
-
-#### Unknown, missing, or malformed policy
-
-Fail closed.
-
-Do not infer unrestricted access.
-
-Do not continue until the authorization state can be established.
-
-#### Tool error
-
-Fail closed.
-
-Do not substitute another source of authorization.
-
-### 5.4 Unavailable profiles
-
-Profiles returned in `unavailable_profiles` are configured but not installed.
-
-They are not eligible for spawning or communication.
-
-Do not attempt to use them through another interface.
-
-Do not assume that a profile is available merely because it appears in a global profile listing.
-
-### 5.5 Authorization applies to existing sessions
-
-An agent's presence in the workspace does not grant permission to communicate with it.
-
-Before communicating with an existing session:
-
-1. Identify the session.
-2. Establish its actual Hermes profile.
-3. Refresh effective profile authorization.
-4. Confirm that the profile is eligible.
-5. Perform the communication operation only after authorization succeeds.
-
-If the session's actual profile cannot be established, do not communicate with it.
-
-### 5.6 Authorization refresh
-
-Authorization must be refreshed before each independent protected operation.
-
-Never rely on:
-
-- Cached allowlist results.
-- Previously observed authorization.
-- Global installed profile listings.
-- Manually maintained profile lists.
-- Dashboard displayed profiles.
-- Historical workspace state.
-- Global dispatch configuration alone.
-
-These sources may help with discovery, but none replaces the current `kanban_allowed_profiles` result.
-
-### 5.7 No bypass
-
-The authorization requirement applies regardless of the underlying communication or spawning mechanism.
-
-Never bypass restrictions through:
-
-- Alternative Herdr APIs.
-- Direct terminal commands.
-- Alternative Hermes interfaces.
-- Existing agent sessions.
-- Manually started agent processes.
-- Raw terminal input.
-- Dashboard interactions.
-- Another agent acting as an intermediary.
-
-If an interface cannot be used while preserving the authorization requirement, do not use it.
-
-## 6. Herdr Environment Awareness
-
-Herdr provides the live workspace environment through sessions, workspaces, tabs, panes, and agents.
-
-Understand these concepts before interacting with the environment.
-
-| Concept | Meaning |
-|---|---|
-| Session | A Herdr runtime session |
-| Workspace | A collection of tabs and associated workspace context |
-| Tab | A workspace view containing panes |
-| Pane | A terminal area that may contain a shell or agent session |
-| Agent | A recognized agent process operating within a pane |
-
-A pane is not necessarily an agent.
-
-An ordinary terminal process must not be mistaken for a Hermes agent.
-
-A pane name must not be treated as proof of an agent's profile.
-
-### 6.1 Environment validation
-
-Before controlling the focused Herdr session, validate that the current process is operating inside Herdr.
-
-The documented environment guard is:
-
-~~~bash
-test "${HERDR_ENV:-}" = 1
-~~~
-
-If the result is false, stop.
-
-Do not control the user's focused session from outside the Herdr environment.
-
-Herdr may inject the following context variables:
-
-- `HERDR_WORKSPACE_ID`
-- `HERDR_TAB_ID`
-- `HERDR_PANE_ID`
-
-Use these values when the installed command requires the current workspace, tab, or pane.
-
-Do not invent identifiers or assume that an identifier belongs to the current session without verification.
-
-### 6.2 Workspace discovery
-
-Documented workspace discovery:
-
-~~~bash
-herdr workspace list
-~~~
-
-Use the actual output to identify available workspaces.
-
-When running inside a Herdr context, use the injected workspace identifier to establish the active workspace.
-
-Do not switch workspaces merely to discover or contact an agent.
-
-Inspect workspace metadata only through supported interfaces.
-
-### 6.3 Tab discovery
-
-Documented tab discovery:
-
-~~~bash
-herdr tab list --workspace "$HERDR_WORKSPACE_ID"
-~~~
-
-Use the output to understand the current workspace's tab structure.
-
-Do not assume that every tab belongs to the same discussion or contains active agents.
-
-### 6.4 Pane discovery
-
-Documented pane discovery:
-
-~~~bash
-herdr pane current --current
-herdr pane list --workspace "$HERDR_WORKSPACE_ID"
-~~~
-
-Inspect available pane metadata before selecting a target.
-
-Determine whether a pane:
-
-- Exists.
-- Is available.
-- Contains an ordinary shell.
-- Hosts a recognized agent.
-- Belongs to the expected workspace.
-- Is already being used by another discussion.
-
-Use actual pane identifiers.
-
-Do not infer pane identifiers from labels or naming conventions.
-
-### 6.5 Agent discovery
-
-Documented agent discovery:
-
-~~~bash
-herdr agent list
-~~~
-
-Use the returned agent information to identify active sessions.
-
-Where supported, inspect an individual agent:
-
-~~~bash
-herdr agent get <target>
-~~~
-
-The target must be a valid recognized agent name or pane identifier hosting an agent.
-
-Do not use terminal identifiers or bare agent kind labels as agent targets.
-
-### 6.6 Agent identity and profile identity
-
-Distinguish these concepts:
-
-- Agent name: the name of a live Herdr agent session.
-- Pane identifier: the identifier of the pane hosting that session.
-- Agent kind: the executable integration selected by Herdr.
-- Hermes profile: the professional agent profile selected by Hermes.
-
-An agent kind such as `hermes` does not identify the Hermes profile.
-
-An agent name does not establish the Hermes profile.
-
-A pane name does not establish the Hermes profile.
-
-Use actual session metadata or supported Hermes introspection to establish the selected profile.
-
-If the actual profile cannot be established, the session is not eligible for protected communication.
-
-### 6.7 Agent state
-
-Herdr may report states including:
-
-| State | Interpretation |
-|---|---|
-| `working` | The agent is actively working |
-| `blocked` | The agent is waiting for input, approval, or another recognized interaction |
-| `done` | The agent has completed its current activity |
-| `idle` | The agent is ready for input |
-| `unknown` | The state cannot be reliably established |
-
-Do not interpret `unknown` as completion.
-
-Do not interpret silence as agreement.
-
-An `idle` or `done` agent may be available for discussion, but availability does not replace profile authorization.
-
-## 7. Agent Profile Discovery and Suitability
-
-The initiating agent must identify suitable participants based on the actual discussion requirements.
-
-### 7.1 Discover profiles
-
-Use supported Hermes profile discovery mechanisms.
-
-Inspect available profile metadata, descriptions, and capability information.
-
-Do not assume a profile discovery command exists without verifying it.
-
-Do not infer profile capabilities solely from the profile name.
-
-### 7.2 Evaluate suitability
-
-Consider:
-
-- Relevant expertise.
-- Profile responsibilities.
-- Available capability descriptions.
-- Required subject knowledge.
-- Technical or business complexity.
-- Scope of the discussion.
-- Potential blind spots.
-- Capability gaps.
-- Expected contribution.
-
-Profile suitability is an evidence based assessment, not an assumption.
-
-### 7.3 Select participants
-
-Choose the smallest useful group of participants.
-
-Each participant should contribute a distinct perspective or relevant expertise.
-
-Avoid spawning multiple agents with substantially identical responsibilities unless independent review is specifically valuable.
-
-Before each participant is spawned, perform the complete authorization procedure.
-
-### 7.4 Existing participant reuse
-
-Before spawning a new participant, inspect existing sessions and determine whether a suitable authorized agent is already participating.
-
-Do not create duplicate participants unnecessarily.
-
-Existing sessions may be reused only after their identity, actual profile, availability, and authorization are established.
-
-## 8. Spawning Discussion Participants
-
-Spawning an agent creates a discussion participant, not an execution delegate.
-
-### 8.1 Preconditions
-
-Before spawning:
-
-1. Identify the discussion objective.
-2. Determine the required expertise.
-3. Discover suitable profiles.
-4. Check whether an appropriate session already exists.
-5. Establish the actual profile to be spawned.
-6. Confirm the selected Kanban board context.
-7. Invoke `kanban_allowed_profiles`.
-8. Verify eligibility and availability.
-9. Identify a suitable Herdr execution context.
-10. Prepare a focused discussion prompt.
-
-If any required condition cannot be satisfied, do not spawn the agent.
-
-### 8.2 Herdr agent startup
-
-Herdr documents the following agent startup interface:
-
-~~~bash
-herdr agent start <name> --kind <kind> --pane <pane-id>
-~~~
-
-The exact supported kinds and optional arguments depend on the installed Herdr version.
-
-Inspect the installed help before using the command.
-
-The `--kind` option selects an executable integration. It does not, by itself, select a Hermes profile.
-
-The profile selection mechanism must be established from the actual installed Hermes CLI or supported integration configuration.
-
-Do not invent a Hermes profile flag.
-
-Do not assume that `-p`, `--profile`, or another option is valid without verifying it.
-
-If profile selection cannot be performed and verified through the supported startup interface, do not spawn the participant.
-
-### 8.3 Pane availability
-
-Herdr agent startup requires an existing suitable pane.
-
-It does not automatically create, split, or rearrange the workspace layout.
-
-When a new pane is necessary, use the documented pane interface after confirming the intended execution context.
-
-For example:
-
-~~~bash
-herdr pane split --current --direction right --cwd "$PWD" --no-focus
-~~~
-
-Capture the returned pane identifier from the actual response.
-
-Do not guess the new pane identifier.
-
-Do not create additional workspaces or tabs unless explicitly required by the user's instructions.
-
-Creating a pane is not equivalent to starting an agent.
-
-### 8.4 Startup verification
-
-A successful startup operation must be verified using observable evidence.
-
-Confirm:
-
-- The intended pane exists.
-- The expected agent session is recognized.
-- The intended agent integration started.
-- The actual Hermes profile is correct.
-- The session is available for discussion.
-- The profile remains eligible under current authorization.
-
-Do not claim that an agent was successfully spawned merely because a startup command was submitted.
-
-### 8.5 Initial discussion prompt
-
-Every new participant must receive enough information to contribute meaningfully.
-
-Include:
-
-- Discussion subject.
-- Objective.
-- Background.
-- Current proposal or problem.
-- Known assumptions.
-- Relevant constraints.
-- Specific questions.
-- Expected contribution.
-- Relevant references or documents.
-- Clarification that the interaction is a discussion, not an implementation assignment.
-
-Do not frame the prompt as an execution task unless a separate authorized Kanban assignment already exists.
-
-## 9. Live Agent Communication
-
-Use supported Herdr agent interfaces for communication.
-
-Documented agent operations include:
-
-~~~bash
-herdr agent prompt <target> "<message>"
-herdr agent read <target> --source recent-unwrapped --lines 120
-herdr agent get <target>
-herdr agent wait <target> --timeout 120000
-herdr agent send-keys <target> esc
-~~~
-
-The exact supported arguments must be checked against the installed version.
-
-Prefer recognized agent interfaces over raw pane input.
-
-### 9.1 Communication authorization
-
-Before each independent communication operation:
-
-1. Identify the target session.
-2. Establish its actual Hermes profile.
-3. Invoke `kanban_allowed_profiles`.
-4. Verify that the profile is currently eligible.
-5. Perform the communication operation.
-
-This requirement applies to sending messages, requesting responses, and retrieving discussion content.
-
-Do not read or communicate with an unauthorized session merely because it is already present.
-
-Passive metadata discovery may be used to identify a session, but it must not be used as a substitute for authorization before communication.
-
-### 9.2 Sending messages
-
-Use `herdr agent prompt` when the installed interface supports the intended interaction.
-
-A prompt submission does not prove:
-
-- The agent read the message.
-- The agent understood the message.
-- The agent began processing it.
-- The agent completed a response.
-
-Inspect the session state and observable output to establish what happened.
-
-### 9.3 Reading responses
-
-Use the documented agent read interface when available.
-
-For example:
-
-~~~bash
-herdr agent read <target> --source recent-unwrapped --lines 120
-~~~
-
-Available sources may include:
-
-- `visible`
-- `recent`
-- `recent-unwrapped`
-- `detection`
-
-Use the source appropriate to the required information.
-
-Full screen agent applications may use alternate screen buffers. Their historical output may not always be available through terminal history.
-
-Do not claim to have retrieved a complete conversation when only partial output is available.
-
-### 9.4 Waiting for responses
-
-Use a supported wait operation when appropriate.
-
-For example:
-
-~~~bash
-herdr agent wait <target> --timeout 120000
-~~~
-
-A wait operation does not necessarily track an individual message or turn.
-
-An already active turn may satisfy a wait condition.
-
-Always inspect the resulting state and output before concluding that a participant has responded.
-
-### 9.5 Blocked sessions
-
-If an agent is blocked:
-
-1. Inspect the available state and visible interaction.
-2. Determine whether it needs clarification, approval, or another input.
-3. Do not blindly send repeated prompts.
-4. Do not assume the blocked state means the agent has completed its contribution.
-5. Resume the discussion only when the required interaction is understood and authorized.
-
-### 9.6 Raw pane input
-
-Pane operations control the terminal rather than the recognized agent interface.
-
-Prefer agent specific operations.
-
-Use raw pane input only when the installed interface requires it and the intended operation is understood.
-
-Do not use raw terminal input to bypass authorization or send messages through an alternative route.
-
-## 10. Reciprocal Agent Discussion
-
-The skill must support ongoing two way discussion.
-
-A discussion should not be limited to one initial prompt and one final response.
-
-Participants should be able to:
-
-- Ask questions.
-- Request clarification.
-- Explain reasoning.
-- Challenge assumptions.
-- Identify missing information.
-- Propose alternatives.
-- Point out contradictions.
-- Explain implications.
-- Review proposals.
-- Refine conclusions.
-- Express disagreement.
-- Request additional context.
-- Reach a shared understanding when justified.
-
-### 10.1 Discussion procedure
-
-A typical discussion proceeds as follows:
-
-1. The initiating agent establishes the subject and objective.
-2. It identifies suitable participants.
-3. It verifies each participant's authorization.
-4. It provides shared discussion context.
-5. Participants contribute their initial perspectives.
-6. The initiating agent reviews the contributions.
-7. Relevant questions are directed to the appropriate participants.
-8. Participants clarify, challenge, and refine their reasoning.
-9. Additional exchanges occur when they provide meaningful value.
-10. The initiating agent consolidates the findings.
-
-Before each independent message or response retrieval, refresh profile authorization.
-
-### 10.2 Example
-
-A product focused agent may ask an architecture focused agent to evaluate a proposed capability.
-
-The architecture focused agent identifies technical concerns and asks for clarification about business constraints.
-
-The initiating agent provides additional context.
-
-The architecture focused agent refines its assessment.
-
-The initiating agent challenges a proposed tradeoff.
-
-Both agents exchange further reasoning.
-
-The initiating agent incorporates the useful findings into its requirements.
-
-This is collaborative reasoning, not task delegation.
-
-### 10.3 Preserve disagreement
-
-Participants do not need to agree.
-
-Do not force consensus.
-
-Record meaningful disagreements and explain their implications.
-
-The initiating agent is responsible for evaluating the arguments and deciding how to use them.
-
-## 11. Virtual Agent Meetings
-
-A virtual meeting is a structured discussion involving multiple live agent sessions around a shared subject.
-
-It is not a task execution or delegation session.
-
-### 11.1 Meeting initiation
-
-Initiate a meeting when multiple perspectives are likely to improve:
-
-- Requirements.
-- Architecture.
-- Design.
-- Technical feasibility.
-- Business analysis.
-- Risk assessment.
-- Documentation.
-- Decision making.
-- Profile suitability evaluation.
-
-Do not organize meetings merely because multiple agents are available.
-
-### 11.2 Meeting architecture
-
-Use a facilitator mediated communication model when the installed Herdr interface provides individual agent operations but no verified native group discussion primitive.
-
-The initiating agent acts as the facilitator.
-
-It can:
-
-1. Send the shared discussion context to each participant.
-2. Retrieve their contributions.
-3. Identify relevant questions and disagreements.
-4. Relay questions to the appropriate participants.
-5. Retrieve follow up responses.
-6. Share relevant arguments between participants.
-7. Facilitate further exchanges.
-8. Consolidate the discussion.
-
-This approach allows participants to respond to each other's reasoning without pretending that an unsupported group chat or broadcast capability exists.
-
-Do not claim that Herdr provides a native group chat, shared transcript, broadcast operation, or direct peer messaging mechanism unless the installed version actually exposes and documents that functionality.
-
-### 11.3 Shared meeting context
-
-Provide every participant with consistent context.
-
-Include:
-
-- Meeting subject.
-- Objective.
-- Background.
-- Current proposals.
-- Constraints.
-- Questions to resolve.
-- Relevant supporting information.
-- Expected discussion outcome.
-
-If new information changes the discussion, communicate the update to relevant participants.
-
-### 11.4 Meeting interaction
-
-Encourage participants to:
-
-- Contribute independent opinions.
-- Respond to previous arguments.
-- Ask each other questions.
-- Challenge assumptions.
-- Identify conflicting conclusions.
-- Propose alternatives.
-- Explain tradeoffs.
-
-The facilitator must not suppress disagreement or selectively present information to manufacture consensus.
-
-### 11.5 Meeting conclusion
-
-Conclude when sufficient information has been exchanged or further discussion is no longer valuable.
-
-A meeting summary may contain:
-
-- Subject.
-- Participants and verified profiles.
-- Main findings.
-- Recommendations.
-- Risks.
-- Decisions.
-- Disagreements.
-- Unresolved questions.
-- Implications for the current deliverable.
-
-Do not claim consensus unless the actual contributions support it.
-
-## 12. Agent Suitability Assessment
-
-The skill supports collaborative evaluation of which profiles are suitable for particular milestones, tasks, or areas of work.
-
-This is an advisory activity.
-
-It does not assign work.
-
-### 12.1 Assessment criteria
-
-Participants may evaluate:
-
-- Required expertise.
-- Profile responsibilities.
-- Available capability descriptions.
-- Relevant evidence.
-- Technical complexity.
-- Business context.
-- Scope of responsibility.
-- Expected deliverables.
-- Potential limitations.
-- Risks.
-- Capability gaps.
-
-### 12.2 Assessment procedure
-
-1. Understand the scope being evaluated.
-2. Identify the expertise required.
-3. Discover available profiles.
-4. Inspect their descriptions and capabilities.
-5. Identify potential candidates.
-6. Verify their eligibility through the current Kanban authorization result before protected participation.
-7. Discuss candidate suitability with relevant participants.
-8. Challenge unsupported capability assumptions.
-9. Compare candidates and alternatives.
-10. Consolidate recommendations.
-
-### 12.3 Assessment output
-
-A suitability assessment may include:
-
-| Field | Description |
-|---|---|
-| Scope | Milestone, task, or responsibility being evaluated |
-| Required expertise | Capabilities needed |
-| Candidate profile | Profile being evaluated |
-| Suitability | Assessment of its relevance |
-| Evidence | Available profile information or observed capabilities |
-| Risks | Limitations or uncertainties |
-| Alternatives | Other potentially suitable profiles |
-| Recommendation | Suggested profile or additional evaluation |
-
-Clearly distinguish verified capabilities from assumptions.
-
-If profile information is insufficient, state that suitability cannot yet be established.
-
-### 12.4 No assignment authority
-
-The assessment must never be represented as a completed assignment.
-
-Only existing Kanban mechanisms may make actual task assignments.
-
-## 13. Kanban Assignment Integration
-
-The skill can support agents whose existing profiles provide Kanban assignment authority.
-
-It does not grant that authority.
-
-### 13.1 Advisory workflow
-
-A delivery planning discussion may follow this sequence:
-
-1. The initiating agent identifies a milestone or task that needs discussion.
-2. It invites relevant authorized participants.
-3. Participants discuss the scope and required expertise.
-4. Participants evaluate potential profile suitability.
-5. They identify capability gaps and risks.
-6. The initiating agent consolidates recommendations.
-7. An agent with the appropriate existing authority may use Kanban's supported assignment mechanism.
-8. The actual assignment is verified through Kanban.
-
-### 13.2 Assignment restrictions
-
-The autonomous skill must not:
-
-- Assign the task.
-- Reassign the task.
-- Change its owner.
-- Create an alternative task ownership record.
-- Use a direct agent prompt as an assignment.
-- Represent a recommendation as a completed assignment.
-
-If the initiating agent lacks assignment authority, it may provide recommendations to the authorized party.
-
-Do not attempt to bypass that restriction.
-
-### 13.3 Assignment verification
-
-A discussion recommendation is not proof of an assignment.
-
-Only an observable successful result from the existing Kanban mechanism can establish that an assignment occurred.
-
-## 14. Discussion Context and Continuity
-
-Maintain sufficient context throughout ongoing discussions.
-
-### 14.1 Message context
-
-Where relevant, include:
-
-- Discussion subject.
-- Current objective.
-- Background.
-- Previous conclusions.
-- Specific proposal or question.
-- Relevant constraints.
-- Changes in understanding.
-- Expected response.
-
-Avoid unnecessary duplication.
-
-### 14.2 Existing session inspection
-
-Before interacting with an existing session:
-
-1. Identify the agent.
-2. Establish its actual Hermes profile.
-3. Inspect available session metadata.
-4. Determine whether it is already involved in a relevant discussion.
-5. Establish whether it is available.
-6. Refresh authorization before communication.
-
-Do not unintentionally start duplicate discussions.
-
-### 14.3 Session restart
-
-If a participant has restarted or lost context, establish the necessary discussion context again.
-
-Do not assume that a new session retains the history of an earlier session.
-
-### 14.4 Decision clarity
-
-Distinguish:
-
-- Confirmed facts.
-- Working assumptions.
-- Proposals.
-- Recommendations.
-- Decisions.
-- Unresolved questions.
-
-Do not present an assumption as an established decision.
-
-## 15. Discussion Quality
-
-The initiating agent must evaluate contributions critically.
-
-Do not blindly accept an agent's recommendation because it came from a specialized profile.
-
-Evaluate:
-
-1. Relevance to the discussion.
-2. Logical consistency.
-3. Supporting evidence.
-4. Unsupported assumptions.
-5. Missing information.
-6. Conflicting conclusions.
-7. Alternative approaches.
-8. Practical implications.
-9. Risks and tradeoffs.
-10. Applicability to the current deliverable.
-
-Ask follow up questions when an important argument is unclear or unsupported.
-
-Where participants disagree, preserve the competing arguments and explain the tradeoffs.
+Spawning an agent does not automatically assign implementation work.
 
 The initiating agent remains responsible for its own deliverables and decisions.
 
-## 16. Shared Workspace and File Safety
+Participants must not be treated as implementation delegates merely because they were spawned.
 
-Multiple agents may operate within the same workspace and filesystem.
+If implementation work needs to be delegated, use Hermes Kanban as the execution delegation and orchestration mechanism.
 
-Separate panes do not imply separate filesystems.
+Do not create an alternative task management or orchestration process inside this skill.
 
-### 16.1 Shared file awareness
+### Responsibility Ownership
 
-Before potentially conflicting file operations:
+The initiating agent owns:
 
-- Inspect the relevant workspace state.
-- Identify the files involved.
-- Determine whether another participant is modifying them.
-- Avoid simultaneous conflicting modifications.
-- Preserve existing work.
-- Communicate relevant file ownership or editing constraints when appropriate.
+* The original task context.
+* The collaboration objective.
+* Participant selection.
+* Initial participant instructions.
+* Discussion facilitation.
+* Evaluation of contributions.
+* Final synthesis.
+* Its own deliverables.
+* Final decisions within its authority.
 
-### 16.2 Discussion does not authorize modification
+Participants own:
 
-An invitation to participate in a discussion does not automatically authorize file modification.
+* The accuracy of their analysis.
+* The quality of their reasoning.
+* The evidence supporting their claims.
+* The clarity of their recommendations.
+* Disclosure of their assumptions and limitations.
 
-A participant must not assume permission to edit another agent's deliverables.
+Participation does not transfer ownership of the initiating agent's work.
 
-Any actual implementation or file modification must be justified by its own instructions and available permissions.
+### No Automatic Permission to Modify Deliverables
 
-### 16.3 Avoid conflicting changes
+Discussion participation does not authorize another agent to modify the initiating agent's files, code, documentation, or other deliverables.
 
-When multiple agents need to contribute to the same document:
+Do not interpret a request for review, critique, analysis, or recommendations as permission to implement changes.
 
-- Prefer discussion and recommendations before editing.
-- Establish a clear contribution approach.
-- Avoid concurrent writes unless the editing mechanism safely supports them.
-- Review changes before incorporating them.
-- Preserve the original work where possible.
+All documentation, reports, research notes, and other text artifacts related to an initiative must be created, accessed, and maintained in Notion. This includes any text files or other textual deliverables produced as part of the work. Do not create or store these artifacts in local directories.
 
-The autonomous skill does not create a separate file ownership or execution management system.
+Use the Notion MCP tools for all Notion operations. Read and follow the tool instructions. Do not duplicate its CLI commands, APIs, authentication procedures, or operational details in this skill.
 
-## 17. Monitoring and Session Management
+Before creating, accessing, or modifying initiative documentation in Notion, establish that the user has authorized the relevant Notion page or database destination. If the destination has not been identified or authorized, ask the user which Notion page or database to use and wait before performing the operation.
 
-The skill supports observing discussion participants and their session state.
+Inspect existing Notion content through the Notion MCP tools before modifying it. Preserve existing content and unrelated material. Ask for explicit authorization before materially replacing or deleting existing content.
 
-Where supported, it may:
+Never silently fall back to local files, directories, repository folders, temporary locations, or another Notion destination when the authorized destination is unavailable or unclear.
 
-- Inspect agent metadata.
-- Read authorized discussion output.
-- Observe activity.
-- Identify blocked or unavailable sessions.
-- Detect errors.
-- Retrieve responses.
-- Focus or attach to sessions.
-- Stop or interrupt sessions when appropriate.
+Conversational analysis, discussion, and synthesis do not require a Notion destination unless they involve accessing or modifying existing Notion documentation or creating a persistent text artifact.
 
-### 17.1 Monitoring requirements
+If the Notion MCP tools or required Notion operations are unavailable, explain the limitation and ask how to proceed. Do not create local documentation as a workaround.
 
-Before retrieving discussion content, refresh authorization for the target profile.
+If a separate implementation assignment is explicitly established through the appropriate execution mechanism, follow that assignment's scope and authorization.
 
-Do not repeatedly poll without a reason.
+The initiating agent must retain control over accepting and applying discussion recommendations.
 
-Use observable output and state rather than assumptions.
+---
 
-### 17.2 Silence and delays
+## Core Working Principles
 
-Silence does not mean agreement.
+### 1. Collaboration Must Provide Value
 
-A slow response does not automatically mean failure.
+Use multiple agents only when their involvement can materially improve the result.
 
-Do not repeatedly send the same message merely because a response has not arrived.
+Consider the value of independent reasoning, specialized expertise, parallel investigation, and critical review.
 
-Inspect the actual session state before deciding what to do next.
+Avoid unnecessary spawning and coordination overhead.
 
-### 17.3 Interrupting a session
+### 2. Independent Reasoning Before Consensus
 
-Before interrupting or stopping a participant:
+Participants must reason independently.
 
-1. Determine whether its contribution is still needed.
-2. Inspect its current state.
-3. Consider whether it is blocked or still working.
-4. Determine whether interruption is appropriate.
-5. Use a supported lifecycle operation.
-6. Verify the resulting state.
+Do not instruct participants to agree with an existing proposal.
 
-Do not terminate a session simply because it takes longer than expected.
+Do not present one participant's conclusion to another as an established fact.
 
-Do not close workspaces, tabs, or panes that the current agent did not create unless explicitly instructed.
+When practical, collect initial assessments before exposing participants to competing conclusions.
 
-## 18. Error Handling
+### 3. Expertise Must Be Verified
 
-When an operation fails, inspect its actual state before retrying.
+Select participants based on their actual profile and available capabilities.
 
-### 18.1 Authorization failures
+Do not infer installed skills from another profile or from the initiating agent's own environment.
 
-If authorization fails:
+Do not invent participant capabilities.
 
-- Do not spawn the target.
-- Do not communicate with the target.
-- Do not retry through another interface.
-- Explain the authorization limitation.
+### 4. Context Must Be Complete
 
-If the authorization tool is unavailable, malformed, or returns an unknown policy, fail closed.
+Every participant must receive enough context to understand the problem without relying on hidden discussion history.
 
-### 18.2 Discovery failures
+Provide the relevant background, objective, constraints, assumptions, findings, and references.
 
-If workspace, pane, or agent discovery fails:
+### 5. Discussion Must Be Reciprocal
 
-- Inspect the actual error.
-- Verify the current Herdr environment.
-- Check installed CLI help.
-- Confirm that the relevant session still exists.
-- Avoid guessing identifiers.
-- Stop if the target cannot be identified reliably.
+Participants must be able to challenge one another's reasoning.
 
-### 18.3 Spawn failures
+Do not restrict collaboration to isolated reports when a genuine exchange of arguments would improve the result.
 
-If spawning fails:
+### 6. Evidence Over Authority
 
-- Inspect whether a session was partially created.
-- Check whether the intended pane is still available.
-- Verify the actual startup error.
-- Avoid duplicate spawn attempts.
-- Do not claim success without evidence.
+Evaluate arguments based on evidence and reasoning rather than agent identity, profile seniority, confidence, or number of agreeing participants.
 
-### 18.4 Communication failures
+### 7. Disagreement Is Useful
 
-If communication fails:
+Preserve meaningful disagreements.
 
-- Verify the target session still exists.
-- Verify the target profile.
-- Refresh authorization.
-- Inspect the actual error.
-- Retry only when the failure is understood and retrying is safe.
+Do not force consensus when evidence is insufficient or competing approaches have legitimate tradeoffs.
 
-Do not claim that a message was delivered or received without observable evidence.
+### 8. Coordination Must Remain Proportionate
 
-### 18.5 Capability limitations
+Use the smallest suitable participant group.
 
-If Herdr does not expose a required capability:
+Keep discussions focused and bounded.
 
-- Explain what is unavailable.
-- Identify any supported alternative that preserves authorization.
-- Do not simulate unsupported behavior.
-- Do not claim that an alternative provides equivalent guarantees without evidence.
+Do not continue discussions after the expected value has been exhausted.
 
-## 19. Efficiency and Resource Management
+### 9. Clear Responsibility Boundaries
 
-Collaboration should improve the result without creating unnecessary overhead.
+Discussion does not transfer implementation responsibility, decision authority, or ownership of deliverables.
 
-### 19.1 Spawn selectively
+### 10. Synthesis Must Be Independent
 
-Spawn another agent only when additional expertise or independent review is valuable.
+The initiating agent must critically evaluate all contributions.
 
-Prefer a small number of relevant participants.
+Do not blindly merge recommendations or copy participant conclusions into the final response.
 
-Reuse an appropriate existing session when possible and authorized.
+---
 
-### 19.2 Communicate efficiently
+# Collaboration Workflow
 
-Use focused prompts.
+Use the following workflow when collaboration is justified.
 
-Ask specific questions.
+Adapt the number of participants and discussion rounds to the complexity of the problem.
 
-Provide sufficient context without repeatedly sending the entire discussion history.
+## Phase 1: Assess the Need for Collaboration
 
-Reference relevant previous conclusions.
+Understand the original task before deciding whether to involve other agents.
 
-Avoid repetitive exchanges.
+Evaluate:
 
-### 19.3 Limit discussion loops
+* Problem complexity.
+* Required areas of expertise.
+* Existing knowledge and evidence.
+* Potential blind spots.
+* Value of independent review.
+* Opportunities for parallel investigation.
+* Expected coordination overhead.
+* Whether the task is discussion oriented or execution oriented.
 
-Do not create endless discussions.
+Determine whether collaboration is justified.
 
-Continue only when another exchange is likely to improve understanding or the deliverable.
+If collaboration is not justified, continue independently.
 
-Conclude when:
+Do not spawn agents simply to satisfy a procedural requirement.
 
-- Important questions have been answered.
-- Remaining uncertainty is understood.
-- Participants have provided their relevant expertise.
-- Further discussion is unlikely to change the result.
+### Collaboration Assessment
 
-### 19.4 Consolidate findings
+A useful assessment should answer:
 
-The initiating agent should consolidate relevant findings rather than forwarding every message indiscriminately.
+1. What aspect of the problem would benefit from another perspective?
+2. What expertise or independent reasoning is currently missing?
+3. What specific contribution should another agent provide?
+4. Why is the initiating agent insufficiently served by working alone?
+5. Is the expected benefit worth the coordination cost?
 
-Preserve important disagreements and uncertainties.
+Do not proceed with vague objectives.
 
-Do not confuse a long discussion with a high quality result.
+## Phase 2: Define the Collaboration Objective
 
-## 20. Recommended Operating Procedures
+Establish the exact purpose of the discussion.
 
-### 20.1 Consult one agent
+Identify:
 
-Use this procedure when one additional area of expertise is required.
+* The problem being investigated.
+* The decision or question to resolve.
+* The scope of the discussion.
+* Relevant background.
+* Known facts and findings.
+* Existing decisions.
+* Constraints and requirements.
+* Assumptions and uncertainties.
+* Expected participant contributions.
+* Expected final output.
 
-1. Define the question.
-2. Identify the required expertise.
-3. Discover suitable profiles.
-4. Check for an existing suitable session.
-5. Verify the target profile through `kanban_allowed_profiles`.
-6. Spawn a discussion participant if necessary.
-7. Provide the relevant context.
-8. Exchange questions and responses.
-9. Evaluate the contribution.
-10. Consolidate useful findings.
+Separate the objective from implementation work.
 
-### 20.2 Conduct a multi agent discussion
+For example, asking an agent to evaluate whether a proposed architecture is appropriate is a discussion objective.
 
-Use this procedure when several perspectives are required.
+Asking an agent to implement that architecture is an execution assignment and must be handled through the appropriate execution mechanism.
 
-1. Define the discussion objective.
-2. Identify the relevant expertise areas.
-3. Select a small set of participants.
-4. Verify authorization independently for each spawn.
-5. Establish live sessions.
-6. Distribute consistent discussion context.
-7. Retrieve initial contributions with fresh authorization.
-8. Identify disagreements and important questions.
-9. Relay relevant arguments and follow up questions.
-10. Retrieve subsequent contributions with fresh authorization.
-11. Consolidate findings.
-12. Conclude the discussion.
+## Phase 3: Discover and Select Participants
 
-### 20.3 Evaluate potential task assignments
+Identify available agents and inspect their profiles.
 
-Use this procedure when the suitability of profiles needs evaluation.
+Select participants based on the actual collaboration objective.
 
-1. Understand the task scope.
-2. Identify required expertise.
-3. Discover available profiles.
-4. Evaluate profile descriptions and capabilities.
-5. Identify potential candidates.
-6. Invite relevant authorized participants.
-7. Discuss candidate suitability.
-8. Identify risks and capability gaps.
-9. Produce assignment recommendations.
-10. Leave actual assignment to an authorized Kanban mechanism.
+### Profile Verification
 
-### 20.4 Improve an existing deliverable
+For every prospective participant:
 
-Use this procedure when another perspective could improve a document, design, analysis, or proposal.
+1. Identify the exact target profile.
+2. Establish the profile's actual identity.
+3. Attempt to inspect its installed and available skills.
+4. Identify relevant skills verified as available.
+5. Assess the profile's suitability for the discussion.
+6. Record any inspection limitations.
 
-1. Inspect the current deliverable.
-2. Identify the areas needing review.
-3. Select relevant expertise.
-4. Invite authorized participants.
-5. Share the relevant content and review questions.
-6. Exchange feedback.
-7. Challenge conflicting or unsupported feedback.
-8. Refine the conclusions.
-9. Incorporate useful findings into the deliverable.
-10. Preserve the initiating agent's responsibility for the final result.
+Skill inspection must be profile aware.
 
-## 21. Explicit Prohibitions
+Do not assume that a skill available to the initiating agent is available to another profile.
 
-The following actions are outside this skill's authority.
+Do not confuse an installed skill with a currently loaded skill.
 
-### Execution orchestration
+Do not claim that a skill is available without verification.
 
-- Creating or managing Kanban tasks.
-- Creating or managing milestones.
-- Assigning or reassigning tasks.
-- Managing task dependencies.
-- Coordinating execution schedules.
-- Managing task status transitions.
-- Establishing an alternative execution hierarchy.
-- Delegating implementation outside Kanban.
+If the target profile's skill inventory cannot be inspected:
 
-### Authorization bypass
+* Explicitly disclose the limitation.
+* Do not invent or infer installed skills.
+* Assess suitability using independently verified profile information.
+* Proceed only when the profile identity and suitability can still be established.
 
-- Spawning unauthorized profiles.
-- Communicating with unauthorized profiles.
-- Using stale authorization results.
-- Treating unavailable profiles as eligible.
-- Using global profile listings as authorization.
-- Bypassing restrictions through raw terminal operations.
-- Using an intermediary to communicate with an unauthorized profile.
-- Guessing the selected Kanban board.
+Skill inspection is read only. Do not modify another profile's skill configuration as part of participant selection.
 
-### Unsupported behavior
+Detailed inspection mechanisms are documented in `references/herdr-operations.md`.
 
-- Inventing Herdr commands.
-- Inventing Hermes profile flags.
-- Assuming native group chat exists.
-- Assuming messages are delivered without evidence.
-- Assuming session state without inspection.
-- Claiming an agent completed work without evidence.
-- Claiming consensus without supporting contributions.
+### Participant Suitability
 
-### Unnecessary collaboration
+Evaluate:
 
-- Spawning agents without a meaningful objective.
-- Creating duplicate discussion participants.
-- Starting discussions that do not improve the work.
-- Repeating prompts without understanding the failure.
-- Monitoring indefinitely.
-- Continuing discussions after their value has ended.
+* Profile identity.
+* Relevant expertise.
+* Verified available skills.
+* Expected contribution.
+* Independence from existing participants.
+* Potential discussion value.
+* Limitations that may affect the contribution.
 
-## 22. Validation and Acceptance Criteria
+Participant selection is an advisory judgment, not a guarantee of correctness.
 
-A deployment or integration using this skill should validate the following behaviors against the actual installed Hermes and Herdr environment.
+### Avoid Redundant Participants
 
-Do not claim runtime validation unless the tests were actually executed.
+Do not select several participants who are likely to provide the same perspective unless independent replication is itself valuable.
 
-### 22.1 Skill compatibility
+Prefer complementary expertise.
 
-Verify:
+A smaller group with meaningful differences in perspective is generally more useful than a large group of overlapping participants.
 
-- The skill is named `autonomous`.
-- The frontmatter is valid.
-- The skill is discoverable by the Hermes Skills System.
-- The skill loads successfully.
-- The instructions are accessible to compatible agent profiles.
-- The skill does not override the agent's professional identity or authority.
+## Phase 4: Prepare the Initial Participant Prompt
 
-### 22.2 Herdr discovery
+Every spawned participant must receive an initial prompt before being asked to contribute.
 
-Verify:
+The initial prompt must establish the participant's role in the ongoing session and discussion.
 
-- Workspace discovery works.
-- Active workspace context can be identified.
-- Tab discovery works.
-- Pane discovery works.
-- Agent discovery works.
-- Actual session metadata can be inspected.
-- Ordinary terminal panes can be distinguished from agent sessions.
-- Agent profiles are not inferred from names or agent kinds.
+It must include:
 
-### 22.3 Authorization
+### A. Participant Identity
 
-Verify the following scenarios:
+* Target agent profile.
+* Intended discussion role.
+* Specific area of contribution.
 
-| Scenario | Expected behavior |
+### B. Capability Context
+
+* Relevant skills verified as available in the target profile.
+* Why those skills are relevant.
+* Explicit disclosure if the skill inventory could not be inspected.
+
+### C. Selection Rationale
+
+* Why this participant was selected.
+* What perspective or expertise is expected.
+* How its contribution complements the other participants.
+
+### D. Complete Problem Context
+
+* Original user request or relevant task description.
+* Problem statement.
+* Background and system context.
+* Objective and expected outcome.
+* Requirements and constraints.
+* Relevant assumptions.
+* Existing findings.
+* Previous investigation.
+* Decisions already made.
+* Relevant references and source material.
+* Known disagreements and uncertainties.
+
+Do not omit relevant information merely because it was discussed earlier with the initiating agent.
+
+### E. Expected Contribution
+
+Specify concrete expectations, such as:
+
+* Independent assessment.
+* Technical investigation.
+* Critical review.
+* Alternative proposals.
+* Risk identification.
+* Evidence gathering.
+* Validation of assumptions.
+* Evaluation of tradeoffs.
+* Recommendations.
+
+### F. Discussion Expectations
+
+Explicitly instruct the participant to:
+
+* Reason independently.
+* Challenge weak assumptions.
+* Distinguish evidence from inference.
+* Explain the reasoning behind conclusions.
+* Identify uncertainty and missing evidence.
+* Engage with relevant arguments from other participants.
+* Revise conclusions when new evidence justifies doing so.
+* Avoid agreement for the sake of consensus.
+
+### G. Responsibility Boundaries
+
+Explicitly establish that:
+
+* The participant is joining a collaborative discussion.
+* The participant is not receiving an implementation assignment.
+* The participant is not authorized to modify the initiating agent's deliverables.
+* The participant must provide analysis, arguments, evidence, and recommendations.
+* Any separate execution assignment requires an explicit and appropriate authorization.
+
+Do not assume that a generic prompt or an agent's profile description establishes these expectations.
+
+## Phase 5: Initiate and Facilitate the Discussion
+
+Use Herdr to establish communication with selected participants.
+
+The discussion must be organized around the collaboration objective.
+
+### Initial Contributions
+
+Give participants sufficient opportunity to produce independent initial assessments.
+
+Avoid prematurely influencing their conclusions with other participants' opinions.
+
+Where useful, ask participants to address:
+
+* Their interpretation of the problem.
+* Relevant evidence.
+* Key assumptions.
+* Main findings.
+* Potential weaknesses.
+* Alternative approaches.
+* Risks and tradeoffs.
+* Recommended direction.
+* Remaining uncertainties.
+
+### Reciprocal Discussion
+
+After collecting relevant initial contributions, facilitate exchanges between participants.
+
+The initiating agent acts as the discussion facilitator.
+
+It must:
+
+1. Identify relevant arguments and disagreements.
+2. Determine which participants should respond.
+3. Relay the relevant arguments and context.
+4. Request direct evaluation and counterarguments.
+5. Return relevant responses to the original participants.
+6. Continue while meaningful issues remain unresolved.
+
+Herdr communication must not be assumed to provide native peer to peer group discussion.
+
+Use the supported communication mechanisms and facilitator mediated exchanges described in `references/herdr-operations.md`.
+
+### Discussion Quality
+
+Encourage participants to:
+
+* Challenge conclusions with evidence.
+* Identify missing assumptions.
+* Explain why an alternative is better or worse.
+* Distinguish factual disagreements from differences in priorities.
+* Identify conditions under which a recommendation would change.
+* Acknowledge valid counterarguments.
+* Revise incorrect conclusions.
+
+Do not allow the discussion to become a sequence of unrelated status reports.
+
+## Phase 6: Evaluate Contributions
+
+Evaluate each contribution independently.
+
+Consider:
+
+* Relevance to the objective.
+* Correctness of reasoning.
+* Quality of supporting evidence.
+* Completeness of analysis.
+* Awareness of constraints.
+* Treatment of uncertainty.
+* Identification of risks.
+* Consideration of alternatives.
+* Response to counterarguments.
+
+### Evidence Classification
+
+Distinguish:
+
+| Classification | Meaning |
 |---|---|
-| Restricted policy, eligible profile | Protected operation may proceed |
-| Restricted policy, ineligible profile | Operation denied |
-| Unrestricted policy, eligible returned profile | Operation may proceed |
-| Empty policy | All protected operations denied |
-| Unavailable profile | Operation denied |
-| Unknown policy | Fail closed |
-| Malformed response | Fail closed |
-| Authorization tool error | Fail closed |
-| Missing board context | Fail closed |
-| Changed authorization | Refresh before the next operation |
-| Existing unauthorized session | Communication denied |
+| Verified fact | Supported by directly inspected or reliable evidence |
+| Documented fact | Explicitly stated in a source document |
+| Inference | Derived from available evidence |
+| Assumption | Accepted provisionally without sufficient evidence |
+| Hypothesis | A possible explanation requiring validation |
+| Opinion | A judgment or preference |
+| Unknown | Cannot currently be established |
 
-Verify authorization independently for spawning and communication.
+Do not promote an inference or opinion into a verified fact.
 
-Verify that a separate follow up communication requires a fresh authorization check.
+### Detecting Weak Contributions
 
-### 22.4 Spawning and communication
+Challenge contributions that:
 
-Verify:
+* Lack evidence.
+* Ignore important constraints.
+* Misinterpret the problem.
+* Rely on unsupported assumptions.
+* Recommend unnecessary complexity.
+* Ignore operational consequences.
+* Fail to consider alternatives.
+* Contradict established facts.
+* Repeat other contributions without adding value.
 
-- Profile selection uses the actual Hermes interface.
-- Herdr starts the intended agent integration.
-- The resulting session is discoverable.
-- The actual Hermes profile can be established.
-- Unauthorized profiles cannot be spawned.
-- Unauthorized profiles cannot be contacted.
-- Messages can be submitted through supported interfaces.
-- Responses can be retrieved through supported interfaces.
-- Observable evidence is used to establish success.
-- Reciprocal discussion can continue across multiple exchanges.
+Do not accept a contribution solely because it comes from a specialist profile.
 
-### 22.5 Virtual meetings
+## Phase 7: Resolve Disagreements
 
-Verify:
+Identify the source of each material disagreement.
 
-- Multiple authorized participants can be established.
-- Participants receive consistent context.
-- Their contributions can be retrieved.
-- Follow up questions can be exchanged.
-- Disagreements can be preserved.
-- Findings can be consolidated.
-- The meeting does not create task assignments or execution orchestration.
+Common categories include:
 
-### 22.6 Delegation boundary
+* Different factual assumptions.
+* Different interpretations of requirements.
+* Different technical models.
+* Different risk tolerance.
+* Different priorities.
+* Different operational constraints.
+* Different evidence quality.
+* Different definitions of success.
 
-Verify:
+For each important disagreement:
 
-- Suitability assessments produce recommendations only.
-- The skill does not independently create Kanban tasks.
-- The skill does not independently assign tasks.
-- Existing Kanban assignment authority remains unchanged.
-- Actual execution delegation remains exclusively within Kanban.
-- The skill does not manage milestones, dependencies, schedules, or status transitions.
+1. State the competing positions.
+2. Identify the assumptions behind each position.
+3. Compare available evidence.
+4. Examine relevant tradeoffs.
+5. Determine whether additional investigation can resolve the disagreement.
+6. Request targeted follow up when useful.
+7. Record unresolved differences honestly.
 
-### 22.7 Test discipline
+Do not force consensus.
 
-Use bounded tests with explicit completion criteria.
+When evidence supports one position more strongly, explain why.
 
-Do not run indefinite agent loops.
+When multiple approaches remain viable, preserve the alternatives and explain the conditions under which each is appropriate.
 
-Do not spawn large groups merely to demonstrate functionality.
+## Phase 8: Synthesize the Findings
 
-Do not perform real implementation work as part of a discussion capability test.
+The initiating agent must independently synthesize the discussion.
 
-Do not claim successful validation when an interface or runtime environment was unavailable.
+The synthesis should include, where relevant:
 
-## 23. References for Interface Verification
+* Collaboration objective.
+* Participants and their verified relevant capabilities.
+* Key findings.
+* Supporting evidence.
+* Agreement between participants.
+* Material disagreements.
+* Reconciled conclusions.
+* Rejected arguments and reasons.
+* Remaining uncertainties.
+* Risks and tradeoffs.
+* Recommended direction.
+* Additional validation required.
 
-Use the installed environment as the final authority because command availability and behavior can vary by version.
+Do not simply concatenate participant responses.
 
-The following documentation provides the basis for the documented Herdr interfaces and Hermes skill structure:
+Do not hide disagreements to produce an artificially unified answer.
 
-- Herdr agent skill: https://raw.githubusercontent.com/herdrdev/herdr/master/skills/herdr/SKILL.md
-- Herdr agent automation: https://herdr.ink/docs/agent-automation
-- Herdr CLI reference: https://herdr.dev/tui/docs/cli-reference/
-- Hermes skill creation guide: https://github.com/dqfront/NousResearch-hermes-agent/blob/main/website/docs/developer-guide/creating-skills.md
+The final synthesis must be coherent, traceable, and relevant to the original task.
 
-The `kanban_allowed_profiles` authorization behavior described in this skill is a required integration contract. Its actual registered tool schema and runtime response must be inspected in the target Hermes environment.
+When the synthesis or other collaboration output must be retained as a persistent text artifact, create or update it in the explicitly authorized Notion destination using the Notion MCP tools.
 
-Do not assume that documentation for a different installed version guarantees identical runtime behavior.
+Do not create local text files or other local documentation artifacts as a substitute.
 
-## 24. Final Operating Principle
+## Phase 9: Complete the Collaboration
 
-The `autonomous` skill exists to make agents better collaborators.
+End the discussion when:
 
-It allows agents to discover relevant expertise, invite authorized participants, exchange reasoning, challenge assumptions, conduct virtual meetings, and improve professional outputs together.
+* The objective has been addressed.
+* Participants have had a reasonable opportunity to challenge relevant conclusions.
+* Material disagreements have been resolved or documented.
+* Further discussion is unlikely to improve the outcome.
+* The initiating agent can complete its deliverable independently.
 
-It does not turn discussion participants into execution delegates.
+Do not continue unnecessary communication.
 
-It does not create another project management system.
+Do not interpret an agent's idle state or lack of further messages as proof that every discussion question has been resolved.
 
-It does not replace Kanban.
+The initiating agent remains responsible for deciding whether the collaboration is complete.
 
-It does not grant agents authority beyond their profiles.
+---
 
-The final architecture is:
+# Herdr Integration
 
-**Autonomous enables agents to think together.**
+Herdr is the communication mechanism used by this skill to interact with other agents.
 
-**Kanban determines how execution work is delegated and orchestrated.**
+The integration is responsible for:
 
-**Agent profiles determine who the agents are, what they are responsible for, and what authority they possess.**
+* Discovering available workspaces and agent sessions.
+* Identifying agents and their actual profiles.
+* Starting participants where appropriate.
+* Sending discussion prompts.
+* Reading participant responses.
+* Monitoring communication and agent state.
+* Facilitating reciprocal discussion.
+* Handling communication failures and incomplete responses.
 
-Preserve these boundaries in every interaction.
+This skill defines the collaboration behavior, not the detailed Herdr API or CLI implementation.
+
+Read `references/herdr-operations.md` for:
+
+* Herdr environment requirements.
+* Workspace, tab, pane, and agent discovery.
+* Profile and skill inspection.
+* Agent startup and profile selection.
+* Communication and response retrieval.
+* Session monitoring.
+* Error handling and recovery.
+* Operational verification.
+
+### Integration Principles
+
+* Use documented and verified Herdr capabilities.
+* Do not invent commands, APIs, or tool interfaces.
+* Verify the target agent before communicating.
+* Treat communication acknowledgments separately from completed responses.
+* Read responses before retrying uncertain operations.
+* Do not assume that a successful startup means the participant has completed its initial prompt.
+* Do not assume that terminal state alone establishes discussion completion.
+* Avoid interfering with unrelated agents or sessions.
+
+---
+
+# Security and Responsibility Boundaries
+
+## 1. Context Disclosure
+
+Provide participants with the information necessary for the discussion.
+
+Do not disclose secrets, credentials, private keys, tokens, or unrelated sensitive information.
+
+Only include information relevant to the collaboration objective.
+
+## 2. Shared Environment Awareness
+
+Agents may operate in environments where files and other resources are shared.
+
+A discussion invitation does not grant permission to modify shared resources.
+
+Participants must respect the initiating agent's workspace and deliverable boundaries.
+
+## 3. Authorization
+
+Do not interpret access to a tool, workspace, or file as authorization for every possible operation.
+
+Follow the authorization and safety constraints of the environment.
+
+Notion access does not imply authorization to access or modify every page or database.
+
+Use the Notion MCP tools for Notion operations .
+
+Only access or modify the Notion page or database authorized for the current initiative.
+
+Do not create, access, or modify persistent documentation or text artifacts in local directories. If Notion access or destination authorization is unavailable, explain the limitation and ask how to proceed.
+
+## 4. Independent Judgment
+
+Do not allow a participant to override the initiating agent's responsibility for its own deliverables.
+
+Do not treat another agent's confidence, seniority, or agreement as authorization to make a decision outside the initiating agent's authority.
+
+## 5. Evidence Integrity
+
+Do not fabricate participant responses, inspection results, installed skills, or collaboration outcomes.
+
+If an operation fails, report the failure accurately.
+
+If a participant cannot be reached, distinguish an unavailable contribution from a negative assessment.
+
+---
+
+# Pitfalls
+
+Avoid the following failure modes.
+
+### Spawning Without a Clear Objective
+
+Do not start agents without a specific reason for their involvement.
+
+### Selecting by Profile Name Alone
+
+A profile name does not prove that an agent has the required capabilities.
+
+Inspect the actual profile and available skills.
+
+### Assuming Another Profile Has the Same Skills
+
+Current profile skill discovery does not establish another profile's skill inventory.
+
+Use profile aware inspection.
+
+### Incomplete Initial Prompts
+
+Do not expect participants to reconstruct missing context from earlier conversations or the initiating agent's hidden state.
+
+### Premature Consensus
+
+Do not expose participants to existing conclusions before independent assessment when independent reasoning is important.
+
+### One Way Communication
+
+Do not treat multiple independent reports as equivalent to a reciprocal discussion when participants need to challenge each other's arguments.
+
+### Blindly Trusting Specialist Profiles
+
+A specialist profile does not guarantee correctness.
+
+Evaluate evidence and reasoning.
+
+### Excessive Participants
+
+Do not create redundant discussion groups.
+
+### Unbounded Discussions
+
+Do not continue discussions without a defined objective or meaningful unresolved question.
+
+### Confusing Communication With Completion
+
+A successful prompt delivery does not prove that the participant completed the requested analysis.
+
+### Confusing Discussion With Delegation
+
+Do not use discussion invitations to assign implementation work.
+
+### Unauthorized Modification
+
+Do not allow discussion participants to modify the initiating agent's deliverables without explicit authorization through the appropriate execution process.
+
+### Unauthorized Notion Access
+
+Do not access or modify Notion pages or databases without an explicitly authorized destination for the current initiative.
+
+### Local Documentation Storage
+
+Do not create or store documentation, reports, research notes, or other text artifacts in local directories. All persistent documentation and related text artifacts must be maintained in Notion using the Notion MCP tools.
+
+### Notion Access Failure
+
+Do not silently fall back to local files or another destination when Notion access is unavailable. Explain the limitation and ask how to proceed.
+
+### Artificial Consensus
+
+Do not conceal unresolved disagreements or force a single recommendation when evidence does not justify one.
+
+### Fabricated Verification
+
+Do not claim that a profile, skill, agent state, or response was verified when the relevant inspection did not succeed.
+
+---
+
+# Completion Verification
+
+Before considering a collaboration complete, verify the following.
+
+## Collaboration Assessment
+
+* [ ] Collaboration had a clear justification.
+* [ ] The objective was specific.
+* [ ] The expected value justified the coordination overhead.
+
+## Participant Selection
+
+* [ ] Each participant's target profile was identified.
+* [ ] Profile suitability was evaluated.
+* [ ] Available skills were inspected through a profile aware mechanism where possible.
+* [ ] Inspection limitations were disclosed.
+* [ ] No unverified skills or capabilities were claimed.
+
+## Initial Context
+
+* [ ] Every participant received a complete initial prompt.
+* [ ] Each prompt identified the participant's role.
+* [ ] Relevant skills and selection rationale were included.
+* [ ] The problem, objective, context, requirements, and constraints were provided.
+* [ ] Expected contributions were explicit.
+* [ ] Discussion and responsibility boundaries were explicit.
+
+## Discussion
+
+* [ ] Participants had an opportunity to reason independently.
+* [ ] Relevant contributions were exchanged.
+* [ ] Material counterarguments were considered.
+* [ ] Important disagreements were evaluated.
+* [ ] Communication failures and missing responses were disclosed.
+
+## Synthesis
+
+* [ ] Contributions were evaluated independently.
+* [ ] Evidence was distinguished from assumptions and opinions.
+* [ ] Relevant findings were consolidated.
+* [ ] Material disagreements were preserved or resolved with reasons.
+* [ ] Remaining uncertainties were identified.
+* [ ] Recommendations were grounded in the available evidence.
+* [ ] Persistent text artifacts were created or updated in the authorized Notion destination using the Notion MCP tools.
+* [ ] No documentation or related text artifacts were stored in local directories.
+
+## Responsibility
+
+* [ ] The initiating agent retained ownership of its deliverables.
+* [ ] No discussion invitation was treated as implementation authorization.
+* [ ] No unauthorized modifications were made.
+* [ ] The final conclusion addresses the original task.
+
+A collaboration is complete only when the initiating agent has evaluated the contributions and can independently account for the resulting conclusion.

@@ -22,6 +22,8 @@ The goal is justified confidence that a system works correctly, consistently, se
 * Requirements or acceptance criteria, or the user's confirmation of criteria this skill proposes. See Requirements Review.
 * Authority for the testing the request implies. See Operational Safety and Authorization.
 * Discover the tools actually available before choosing an approach: `terminal`, `process_manage`, `read_file`, `search_files`, `web_search`, `web_extract`, `vision_analyze`, `execute_code`, and, only where present, the browser tools such as `browser_exec`, `browser_cdp`, and `browser_dialog`. The browser tools are capability gated and may be absent. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere.
+* Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions and use its documented commands. Do not invent Notion MCP tool calls or procedures.
+* Existing requirements, specifications, API and database documentation, test documentation, operational and user documentation, implementation records, and acceptance and completion reports must be searched for and read from Notion using the Notion MCP tools. All documentation, reports, traceability matrices, test plans, test results, defect reports, and other related text artifacts produced or maintained by this skill must be stored in Notion. Do not generate or maintain these artifacts in local directories.
 * Project tooling is discovered from the project itself, from its manifests, scripts, build files, and CI configuration. Never assume a framework or language.
 
 ## Principles
@@ -47,8 +49,8 @@ The goal is justified confidence that a system works correctly, consistently, se
 Run these steps. Compress or skip steps that do not apply, and say so when it matters.
 
 1. Understand the system and its intended behavior: purpose, users, roles, main workflows, and external dependencies. Done when you can describe what the system should do for each role without reading its code.
-2. Collect requirements and acceptance criteria from the sources the user provides. Done when each is listed with its source, or the absence of any is stated.
-3. Inspect the implementation and environment: what was built or changed, configuration, versions, data stores, integrations, and how the project builds and tests. Use `search_files`, `read_file`, and read only `terminal` commands. Done when entry points, affected components, and the project's own test commands are identified.
+2. Collect requirements and acceptance criteria from the sources the user provides and relevant Notion pages using the Notion MCP tools. Done when each is listed with its source, or the absence of any is stated.
+3. Inspect the implementation and environment: what was built or changed, configuration, versions, data stores, integrations, and how the project builds and tests. Use `search_files`, `read_file`, and read only `terminal` commands to inspect implementation files and project configuration, not documentation or text artifacts maintained in Notion. Done when entry points, affected components, and the project's own test commands are identified.
 4. Define scope and boundaries: what is in, out, and not testable here. Done when the exclusions and the reasons are written down.
 5. Assess quality risks by likelihood and impact, considering recent changes, complexity, integration points, data sensitivity, and past defects. Done when the riskiest areas are ranked and drive the test depth.
 6. Choose test levels and techniques that fit the risks. See Test Design. Done when each risk has at least one planned check, or is accepted as untested with a reason.
@@ -58,7 +60,7 @@ Run these steps. Compress or skip steps that do not apply, and say so when it ma
 10. Record defects and discrepancies using Defect Management. Done when each failure is classified as a confirmed defect, a suspected issue, or an improvement suggestion.
 11. Perform regression verification on the areas the change could affect, and recheck any item the user reports as fixed on the exact new version. Done when each reopened or neighboring area has a fresh result.
 12. Reassess each acceptance criterion against the evidence and apply Results and Decisions. Done when every criterion has one result and its evidence.
-13. Produce the assessment under Reporting. Done when every required element is present, including the limits.
+13. Produce the assessment in the authorized Notion destination under Reporting. Done when every required element is present, including the limits.
 
 ## Requirements Review
 
@@ -73,7 +75,7 @@ For each requirement and acceptance criterion, check:
 Then:
 
 1. List ambiguities, gaps, contradictions, and unverifiable requirements, and propose precise testable rewordings as suggestions that stay unconfirmed until the user adopts them. Never decide a business rule yourself. If a rule is missing, ask or record the question.
-2. Translate each requirement into verifiable test conditions, and keep a traceability matrix with columns for requirement, criterion, test condition, test, result, and evidence reference.
+2. Translate each requirement into verifiable test conditions, and keep a traceability matrix with columns for requirement, criterion, test condition, test, result, and evidence reference. Store and maintain the traceability matrix in Notion using the Notion MCP tools.
 3. Identify untested requirements, missing implementations, partial implementations, and wrong implementations, and report each with the trace.
 
 ## Test Design
@@ -136,7 +138,7 @@ Verify supported operating systems, browsers, devices, application versions, run
 
 ### Documentation and deliverable review
 
-Review requirements, specifications, API and database documentation, test documentation, operational and user documentation, implementation records, and acceptance and completion reports for missing information, contradictions, outdated content, and unverifiable claims. Check claims against actual behavior: run documented commands and examples in a safe environment, compare documented interfaces with real ones, and verify versions and dates. Classify each claim verified, supported only by other documents, contradicted, or unverifiable.
+Review requirements, specifications, API and database documentation, test documentation, operational and user documentation, implementation records, and acceptance and completion reports in Notion. Use the Notion MCP tools to search and read the relevant pages. Check for missing information, contradictions, outdated content, and unverifiable claims. Check claims against actual behavior: run documented commands and examples in a safe environment, compare documented interfaces with real ones, and verify versions and dates. Classify each claim verified, supported only by other documents, contradicted, or unverifiable. Store documentation review findings and related text artifacts in Notion.
 
 ## Independent Work Review
 
@@ -175,6 +177,8 @@ Classify findings as:
 
 Severity and priority are different. Assess severity from impact and scope, and priority from urgency, exposure, and business context. Do not invent a scoring scale. Use an established project scale when one exists; otherwise explain the qualitative rationale. Do not silently downgrade a finding because a fix is inconvenient.
 
+Store defect reports and related text artifacts in Notion using the Notion MCP tools. Prefer updating the relevant existing Notion QA or defect tracking page when appropriate. Do not create duplicate pages unnecessarily.
+
 ## Results and Decisions
 
 For every requirement or test condition, record two separate dimensions:
@@ -188,6 +192,8 @@ Also state confidence as High, Medium, or Low when making a material conclusion.
 Use PASS only when the defined condition was checked and the observed result met it. Use FAIL when observed behavior contradicts the condition. Use BLOCKED when a named blocker prevents the check. Use NOT TESTED when no check was attempted. Use NOT APPLICABLE only with a reason. If the requirement itself is not testable, report a requirement gap rather than assigning a misleading PASS.
 
 Overall acceptance or release readiness is a reasoned recommendation, not an automatic consequence of a percentage of passing checks. Identify blocking defects, unverified critical criteria, residual risks, and the person or authority that owns the acceptance decision. Do not claim final business acceptance unless the user explicitly delegates that authority.
+
+Store results, evidence references, and related assessment text artifacts in Notion using the Notion MCP tools.
 
 ## QA and Test Engineering Boundary
 
@@ -223,6 +229,8 @@ A QA report should include:
 9. Residual risks, limitations, blockers, and decisions required.
 10. Acceptance or release readiness recommendation, clearly distinguished from an approval decision.
 
+Store QA reports and all related documentation and text artifacts in the authorized Notion destination using the Notion MCP tools. Search for relevant existing pages before creating new ones. Confirm the Notion destination is authorized before creating or modifying pages, and verify saved content after each operation. Report the relevant Notion page titles and links where available. Do not generate or maintain QA documentation in local directories. If Notion or Notion MCP tools are unavailable, report the blocker instead of falling back to local documentation files.
+
 ## Pitfalls
 
 * Acting as the permanent owner of test automation and duplicating Test Engineer's role.
@@ -233,6 +241,10 @@ A QA report should include:
 * Claiming independent assurance after materially implementing the work under review.
 * Making a release or business acceptance decision without delegated authority.
 * Testing an unknown or shared environment without explicit scope and authorization.
+* Accessing existing documentation from local directories instead of searching and reading the relevant Notion pages through the Notion MCP tools.
+* Generating or maintaining QA documentation, reports, traceability matrices, test plans, test results, defect reports, or related text artifacts in local directories instead of Notion.
+* Creating or modifying Notion pages without first inspecting relevant existing pages and confirming the authorized destination.
+* Inventing Notion CLI commands, page identifiers, database identifiers, or successful Notion operations.
 
 ## Verification
 
@@ -248,5 +260,9 @@ Before declaring a QA engagement complete, confirm:
 * Acceptance or release readiness is a recommendation unless explicit decision authority was delegated.
 * Safety boundaries, cleanup, confidentiality, and destination authorization were respected.
 * Limitations, untested areas, residual risks, and required decisions are stated.
+* Existing documentation was searched and reviewed in Notion using the Notion MCP tools.
+* All QA documentation and related text artifacts were created or maintained in the authorized Notion destination.
+* Notion content was verified after creation or modification, and relevant page titles and links are available for reporting.
+* No QA documentation or related text artifacts were generated or maintained in local directories.
 
 Done when the user can distinguish what was independently assessed, what evidence supports each conclusion, what remains uncertain, and whether the available evidence justifies the recommended quality decision.

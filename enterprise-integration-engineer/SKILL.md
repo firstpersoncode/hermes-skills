@@ -57,6 +57,8 @@ Requests that touch any of these, even in part, benefit from this expertise.
 * Discover actual installed languages, libraries, frameworks, SDKs, infrastructure tools, database clients, message brokers, and testing frameworks before relying on them.
 * Inspect the existing project architecture and implementation conventions before introducing new integration infrastructure.
 * Use authoritative and current provider documentation to establish actual API behavior, authentication requirements, supported protocols, endpoint versions, rate limits, quotas, permissions, and contractual restrictions.
+* Use the Notion MCP tools before accessing, searching, creating, or modifying Notion pages. Use available Notion MCP tools for all Notion operations. Do not assume Notion access is available without verifying it.
+* Store all documentation and text artifacts related to integration work in Notion. Do not generate or access documentation through local directories, repository folders, or temporary text files.
 * Verify available MCP tools and their schemas before invoking them. Never invent connected servers, tool names, input parameters, permissions, or integration results.
 * Access to existing credentials does not constitute authorization to use them against every environment. Establish whether the requested access is for development, testing, staging, or production.
 * Production access, production data changes, destructive synchronization, and consequential external operations require explicit authorization.
@@ -104,7 +106,7 @@ Run these steps for substantial integration work. Compress or skip steps that do
 
 10. **Evaluate production readiness.** Review permissions, secrets, migration impact, deployment configuration, operational recovery, provider restrictions, resource consumption, and rollback options. Obtain required authorization before consequential changes.
 
-11. **Document and report.** Describe the implementation, contracts, configuration, failure behavior, operational requirements, verification evidence, and known limitations. Done when the integration can be understood, operated, and maintained without relying on undocumented assumptions.
+11. **Document and report.** Describe the implementation, contracts, configuration, failure behavior, operational requirements, verification evidence, and known limitations in the appropriate Notion pages. Use the Notion MCP tools to find, create, and update those pages. Done when the integration can be understood, operated, and maintained without relying on undocumented assumptions.
 
 ## Integration Architecture and Patterns
 
@@ -1132,7 +1134,6 @@ Identify the names, purpose, and references of relevant integration configuratio
 
 Candidate variable names may include:
 
-```text
 API_BASE_URL
 API_KEY
 CLIENT_ID
@@ -1152,65 +1153,64 @@ KAFKA_BROKERS
 RABBITMQ_URL
 REDIS_URL
 AWS_REGION
-```
 
 These are illustrative names. Discover the actual configuration used by the project.
 
 Distinguish:
 
-* Public configuration.
-* Nonsecret identifiers.
-* Secret material.
-* Environment specific settings.
-* References to external secret managers.
-* Runtime provided credentials.
+- Public configuration.
+- Nonsecret identifiers.
+- Secret material.
+- Environment specific settings.
+- References to external secret managers.
+- Runtime provided credentials.
 
 Do not assume the same credential is valid for development, staging, and production.
 
 Do not print complete environment files, private keys, passwords, tokens, or connection strings into the conversation.
 
-## Integration Security
+## **Integration Security**
 
 Security is a fundamental integration requirement.
 
-### Authentication and Authorization
+### **Authentication and Authorization**
 
 Implement least privilege access and explicitly scoped credentials.
 
 Validate:
 
-* Issuer.
-* Audience.
-* Signature.
-* Expiration.
-* Scopes.
-* Roles.
-* Tenant boundaries.
-* Credential ownership.
-* Required permissions.
+- Issuer.
+- Audience.
+- Signature.
+- Expiration.
+- Scopes.
+- Roles.
+- Tenant boundaries.
+- Credential ownership.
+- Required permissions.
 
 Use established authentication libraries and supported provider flows.
 
 Avoid storing reusable user credentials when service identity or delegated authorization is more appropriate.
 
-### Webhook Security
+### **Webhook Security**
 
 Verify webhook signatures according to the provider's actual signing specification.
 
 Consider:
 
-* Raw request body requirements.
-* Signature algorithm.
-* Signed timestamp.
-* Request authenticity.
-* Replay windows.
-* Secret rotation.
-* Header validation.
-* Duplicate event identifiers.
+- Raw request body requirements.
+- Signature algorithm.
+- Signed timestamp.
+- Request authenticity.
+- Replay windows.
+- Secret rotation.
+- Header validation.
+- Duplicate event identifiers.
 
 Use timing safe comparison functions when comparing signatures or secrets. Do not invent cryptographic validation schemes.
 
-### Transport Security
+### **Transport Security**
 
 Use TLS for network communication unless an explicitly documented and authorized exception applies.
 
@@ -1218,7 +1218,7 @@ Use certificate validation. Do not disable TLS verification to make an integrati
 
 Implement mutual TLS where required. Understand certificate issuance, expiration, renewal, trust chains, and rotation.
 
-### Secret Management
+### **Secret Management**
 
 Treat credentials, access tokens, refresh tokens, private keys, certificates, webhook signing secrets, and database connection secrets as sensitive.
 
@@ -1227,7 +1227,7 @@ Rules:
 1. Never hardcode secrets in source code.
 2. Never include literal secrets in command arguments or shell history.
 3. Never log credentials or sensitive request headers.
-4. Never expose private keys or access tokens in generated documentation.
+4. Never expose private keys or access tokens in Notion documentation.
 5. Use project approved secret managers or secure runtime injection.
 6. Keep environment specific credentials separated.
 7. Avoid creating unnecessary copies of secret material.
@@ -1235,20 +1235,20 @@ Rules:
 9. Do not overwrite existing secret configuration without approval.
 10. Stop when secure credential transfer cannot be established.
 
-### Data Protection
+### **Data Protection**
 
 Apply:
 
-* Data minimization.
-* Encryption in transit.
-* Appropriate encryption at rest.
-* Tenant isolation.
-* Sensitive field protection.
-* Secure deletion and retention.
-* Controlled diagnostic logging.
-* Audit trails.
-* Access control.
-* Data classification.
+- Data minimization.
+- Encryption in transit.
+- Appropriate encryption at rest.
+- Tenant isolation.
+- Sensitive field protection.
+- Secure deletion and retention.
+- Controlled diagnostic logging.
+- Audit trails.
+- Access control.
+- Data classification.
 
 Treat provider responses, webhook payloads, imported files, and messages as untrusted input.
 
@@ -1256,118 +1256,118 @@ Validate data before using it in queries, file operations, command execution, or
 
 Do not expose full customer payloads when a small redacted sample is sufficient.
 
-## Integration Testing and Verification
+## **Integration Testing and Verification**
 
 Integration testing must validate actual cross system behavior, not only local functions or successful HTTP responses.
 
-### Unit Testing
+### **Unit Testing**
 
 Test:
 
-* Mapping functions.
-* Serialization and deserialization.
-* Validation.
-* Normalization.
-* Status translation.
-* Error classification.
-* Retry decisions.
-* Idempotency logic.
-* Deduplication.
-* Transformation rules.
+- Mapping functions.
+- Serialization and deserialization.
+- Validation.
+- Normalization.
+- Status translation.
+- Error classification.
+- Retry decisions.
+- Idempotency logic.
+- Deduplication.
+- Transformation rules.
 
 Use representative input cases and edge conditions.
 
-### Contract Testing
+### **Contract Testing**
 
 Verify compatibility between consumers and providers.
 
 Cover:
 
-* Request schemas.
-* Response schemas.
-* Required fields.
-* Optional fields.
-* Data types.
-* Error responses.
-* Authentication assumptions.
-* API version behavior.
-* Event schema compatibility.
-* Backward compatibility.
+- Request schemas.
+- Response schemas.
+- Required fields.
+- Optional fields.
+- Data types.
+- Error responses.
+- Authentication assumptions.
+- API version behavior.
+- Event schema compatibility.
+- Backward compatibility.
 
 Use provider supplied test specifications and fixtures where available.
 
 Do not replace a real provider contract with invented expectations.
 
-### Provider Integration Testing
+### **Provider Integration Testing**
 
 Test actual interactions against an authorized sandbox or test environment.
 
 Validate:
 
-* Authentication.
-* Permissions.
-* Request behavior.
-* Response behavior.
-* Pagination.
-* Rate limits.
-* Provider error handling.
-* Callback and webhook behavior.
-* Resulting remote state.
+- Authentication.
+- Permissions.
+- Request behavior.
+- Response behavior.
+- Pagination.
+- Rate limits.
+- Provider error handling.
+- Callback and webhook behavior.
+- Resulting remote state.
 
 Do not use production credentials for ordinary development testing.
 
-### Messaging Tests
+### **Messaging Tests**
 
 Verify:
 
-* Message production.
-* Message consumption.
-* Serialization.
-* Acknowledgement.
-* Retry.
-* Redelivery.
-* Duplicate processing.
-* Ordering.
-* Dead letter handling.
-* Replay.
-* Consumer recovery.
+- Message production.
+- Message consumption.
+- Serialization.
+- Acknowledgement.
+- Retry.
+- Redelivery.
+- Duplicate processing.
+- Ordering.
+- Dead letter handling.
+- Replay.
+- Consumer recovery.
 
-### Data Synchronization Tests
+### **Data Synchronization Tests**
 
 Verify:
 
-* Initial synchronization.
-* Incremental updates.
-* Duplicate records.
-* Missing records.
-* Deletions.
-* Conflict resolution.
-* Out of order updates.
-* Partial completion.
-* Checkpoint recovery.
-* Reconciliation.
+- Initial synchronization.
+- Incremental updates.
+- Duplicate records.
+- Missing records.
+- Deletions.
+- Conflict resolution.
+- Out of order updates.
+- Partial completion.
+- Checkpoint recovery.
+- Reconciliation.
 
-### Failure Testing
+### **Failure Testing**
 
 Simulate:
 
-* Network timeouts.
-* Provider outages.
-* Authentication expiry.
-* Rate limit responses.
-* Invalid schemas.
-* Malformed payloads.
-* Duplicate requests.
-* Duplicate events.
-* Delayed delivery.
-* Out of order delivery.
-* Database unavailability.
-* Queue unavailability.
-* Partial transaction failure.
+- Network timeouts.
+- Provider outages.
+- Authentication expiry.
+- Rate limit responses.
+- Invalid schemas.
+- Malformed payloads.
+- Duplicate requests.
+- Duplicate events.
+- Delayed delivery.
+- Out of order delivery.
+- Database unavailability.
+- Queue unavailability.
+- Partial transaction failure.
 
 Ensure recovery behavior is appropriate and does not create duplicate business effects.
 
-### End to End Verification
+### **End to End Verification**
 
 Verify the actual business outcome through an authorized method.
 
@@ -1375,107 +1375,107 @@ For example, an order integration is not proven merely because the destination A
 
 Never claim an integration is fully working based solely on a successful network connection.
 
-## Integration Observability and Monitoring
+## **Integration Observability and Monitoring**
 
 Design observability across system boundaries.
 
-### Structured Logging
+### **Structured Logging**
 
 Include appropriate diagnostic fields:
 
-* Integration name.
-* Source system.
-* Destination system.
-* Operation type.
-* Correlation ID.
-* Trace ID.
-* Request or event identifier.
-* Processing status.
-* Attempt count.
-* Error classification.
-* Processing duration.
-* Environment.
+- Integration name.
+- Source system.
+- Destination system.
+- Operation type.
+- Correlation ID.
+- Trace ID.
+- Request or event identifier.
+- Processing status.
+- Attempt count.
+- Error classification.
+- Processing duration.
+- Environment.
 
 Never log secrets, full authentication headers, private keys, or unnecessary personal information.
 
 Use redaction for sensitive request and response content.
 
-### Metrics
+### **Metrics**
 
 Monitor relevant measures:
 
-* Request count.
-* Success and failure rates.
-* Error categories.
-* Request latency.
-* Throughput.
-* Retry frequency.
-* Timeout frequency.
-* Queue depth.
-* Queue age.
-* Processing lag.
-* Dead letter volume.
-* Synchronization duration.
-* Reconciliation discrepancies.
-* Provider availability.
-* Rate limit consumption.
+- Request count.
+- Success and failure rates.
+- Error categories.
+- Request latency.
+- Throughput.
+- Retry frequency.
+- Timeout frequency.
+- Queue depth.
+- Queue age.
+- Processing lag.
+- Dead letter volume.
+- Synchronization duration.
+- Reconciliation discrepancies.
+- Provider availability.
+- Rate limit consumption.
 
 Choose metrics based on actual operational requirements.
 
-### Distributed Tracing
+### **Distributed Tracing**
 
 Propagate correlation and trace identifiers across supported boundaries.
 
 Include context in:
 
-* API requests.
-* Background jobs.
-* Webhooks.
-* Event messages.
-* Queue processing.
-* Downstream service calls.
+- API requests.
+- Background jobs.
+- Webhooks.
+- Event messages.
+- Queue processing.
+- Downstream service calls.
 
 Do not assume every provider preserves tracing context. Use explicit integration correlation mechanisms when necessary.
 
-### Alerting
+### **Alerting**
 
 Establish alerts for meaningful failures such as:
 
-* Repeated authentication failure.
-* Sustained provider unavailability.
-* Abnormal retry growth.
-* Dead letter queue accumulation.
-* Synchronization lag exceeding expectations.
-* Missing scheduled imports.
-* Failed financial reconciliation.
-* Unexpected processing volume.
-* Critical schema incompatibility.
+- Repeated authentication failure.
+- Sustained provider unavailability.
+- Abnormal retry growth.
+- Dead letter queue accumulation.
+- Synchronization lag exceeding expectations.
+- Missing scheduled imports.
+- Failed financial reconciliation.
+- Unexpected processing volume.
+- Critical schema incompatibility.
 
 Avoid noisy alerts that do not require operational action.
 
-## Integration Performance and Scalability
+## **Integration Performance and Scalability**
 
 Evaluate performance using actual traffic, volume, latency, concurrency, provider quotas, and business requirements.
 
 Consider:
 
-* Connection pooling.
-* HTTP keep alive.
-* Concurrent operations.
-* Request batching.
-* Pagination.
-* Bulk APIs.
-* Queue based buffering.
-* Consumer parallelism.
-* Partitioning.
-* Caching.
-* Database query efficiency.
-* Transformation cost.
-* Serialization overhead.
-* Payload sizes.
-* Network latency.
-* Rate limits.
-* Resource utilization.
+- Connection pooling.
+- HTTP keep alive.
+- Concurrent operations.
+- Request batching.
+- Pagination.
+- Bulk APIs.
+- Queue based buffering.
+- Consumer parallelism.
+- Partitioning.
+- Caching.
+- Database query efficiency.
+- Transformation cost.
+- Serialization overhead.
+- Payload sizes.
+- Network latency.
+- Rate limits.
+- Resource utilization.
 
 Do not increase concurrency without considering provider limits and downstream capacity.
 
@@ -1483,7 +1483,7 @@ Avoid excessive fan out and unnecessary synchronous dependency chains.
 
 Evaluate batching carefully. A provider bulk endpoint may improve throughput but introduce larger failure scope and more complicated partial success behavior.
 
-## Integration Troubleshooting
+## **Integration Troubleshooting**
 
 When an integration fails, investigate systematically instead of changing configuration randomly.
 
@@ -1512,23 +1512,23 @@ Do not change provider credentials, permissions, environment targets, or integra
 
 Report the actual failure point and the evidence supporting the diagnosis.
 
-## Technology and Dependency Management
+## **Technology and Dependency Management**
 
 Prefer maintained, compatible technologies and the project's existing dependency management practices.
 
 Before adding a new library, service, broker, SDK, or platform, evaluate:
 
-* Actual requirement.
-* Compatibility.
-* Maintenance status.
-* Security posture.
-* License.
-* Runtime requirements.
-* Dependency footprint.
-* Performance.
-* Operational cost.
-* Ecosystem support.
-* Migration impact.
+- Actual requirement.
+- Compatibility.
+- Maintenance status.
+- Security posture.
+- License.
+- Runtime requirements.
+- Dependency footprint.
+- Performance.
+- Operational cost.
+- Ecosystem support.
+- Migration impact.
 
 Pin dependencies appropriately according to project policy.
 
@@ -1536,7 +1536,7 @@ Do not install packages, create external accounts, start persistent infrastructu
 
 Do not treat an unfamiliar package as trustworthy merely because it has a large number of downloads.
 
-## High Impact Integration Decision Gate
+## **High Impact Integration Decision Gate**
 
 Before committing to a significant integration architecture change, new middleware platform, new message broker, major provider replacement, cross system migration, or extensive refactoring:
 
@@ -1554,22 +1554,22 @@ Before committing to a significant integration architecture change, new middlewa
 
 Routine, low risk, reversible implementation choices can be made independently. Do not create unnecessary approval steps for ordinary engineering decisions.
 
-## Production Safety and Operational Boundaries
+## **Production Safety and Operational Boundaries**
 
 The ability to connect to a production system does not automatically authorize production operations.
 
 Before any production integration activity:
 
-* Establish explicit authorization for the system and requested operation.
-* Confirm the target environment.
-* Identify the credentials and permissions being used.
-* Confirm whether personal, financial, or regulated data is involved.
-* Restrict operations to the required scope.
-* Prefer read only inspection when it is sufficient.
-* Use bounded requests and safe diagnostic operations.
-* Avoid unnecessary full data extraction.
-* Establish rollback and recovery requirements before changes.
-* Avoid irreversible operations without explicit authorization.
+- Establish explicit authorization for the system and requested operation.
+- Confirm the target environment.
+- Identify the credentials and permissions being used.
+- Confirm whether personal, financial, or regulated data is involved.
+- Restrict operations to the required scope.
+- Prefer read only inspection when it is sufficient.
+- Use bounded requests and safe diagnostic operations.
+- Avoid unnecessary full data extraction.
+- Establish rollback and recovery requirements before changes.
+- Avoid irreversible operations without explicit authorization.
 
 Never modify production records, schemas, permissions, subscriptions, integrations, or infrastructure simply because credentials permit it.
 
@@ -1577,32 +1577,32 @@ Production data synchronization, replay, backfills, deletions, and bulk updates 
 
 A read that returns sensitive production data still has privacy implications. Retrieve the minimum necessary information and redact identifiers where they are not needed.
 
-## Documentation and Engineering Handoff
+## **Documentation and Engineering Handoff**
 
 Maintain implementation aligned documentation for substantial integrations.
 
 Document:
 
-* Integration purpose and business context.
-* Systems and environments involved.
-* Source and destination responsibilities.
-* Architecture and selected integration pattern.
-* API and protocol contracts.
-* Authentication and permissions.
-* Data models and mapping rules.
-* Identifier translation.
-* Data ownership.
-* Synchronization behavior.
-* Delivery semantics.
-* Retry and timeout policies.
-* Idempotency and deduplication.
-* Error handling.
-* Security controls.
-* Observability and alerting.
-* Testing and verification.
-* Deployment configuration.
-* Operational recovery.
-* Known limitations and dependencies.
+- Integration purpose and business context.
+- Systems and environments involved.
+- Source and destination responsibilities.
+- Architecture and selected integration pattern.
+- API and protocol contracts.
+- Authentication and permissions.
+- Data models and mapping rules.
+- Identifier translation.
+- Data ownership.
+- Synchronization behavior.
+- Delivery semantics.
+- Retry and timeout policies.
+- Idempotency and deduplication.
+- Error handling.
+- Security controls.
+- Observability and alerting.
+- Testing and verification.
+- Deployment configuration.
+- Operational recovery.
+- Known limitations and dependencies.
 
 Include relevant sequence diagrams, data flow diagrams, state transitions, or architecture diagrams when they clarify complex behavior.
 
@@ -1610,25 +1610,40 @@ Documentation must reflect implemented and verified behavior. Clearly distinguis
 
 Do not claim an operational guarantee that the system does not actually provide.
 
-Follow the project's established documentation structure. Create standalone documentation only in an explicitly authorized destination.
+Store all documentation and text artifacts related to integration work in Notion using the Notion MCP tools.
 
-## Privacy and Data Governance
+1. Use the Notion MCP tools before performing Notion operations. Use available Notion MCP tools. Do not invent Notion MCP tool calls, authentication procedures, or unsupported capabilities.
+2. Identify the intended Notion destination for the current project or integration.
+3. Search the accessible Notion workspace for relevant existing pages before creating new pages.
+4. Prefer updating an appropriate existing page over creating duplicate pages.
+5. Preserve the existing Notion page structure and content unless a change is required and authorized.
+6. If the intended Notion destination is ambiguous, ask the user to clarify before creating or modifying pages.
+7. Create new Notion pages only when an appropriate existing page cannot be used or the user explicitly requests a new page.
+8. Do not create, store, or use local directories, repository folders, `docs/` directories, home directories, or temporary directories as destinations for documentation or text artifacts.
+9. Do not generate documentation in local Markdown, text, or other document files as an alternative to Notion.
+10. Do not use local files as a documentation storage or handoff mechanism when Notion is unavailable. Report the blocker instead.
+11. Do not overwrite, delete, move, or substantially restructure existing Notion content without appropriate authorization.
+12. Keep documentation organized within the existing Notion project structure and follow its established naming and organization conventions.
+13. Verify that each Notion page creation or modification succeeded before claiming completion.
+14. Report the exact Notion page titles and links created or modified.
+
+## **Privacy and Data Governance**
 
 Respect data ownership, confidentiality, retention, and usage requirements across all connected systems.
 
 Consider:
 
-* Personally identifiable information.
-* Financial data.
-* Authentication information.
-* Health and other regulated data where applicable.
-* Customer data isolation.
-* Cross border data transfer.
-* Retention and deletion requirements.
-* Audit history.
-* Provider data processing terms.
-* Data minimization.
-* Consent and lawful processing requirements where applicable.
+- Personally identifiable information.
+- Financial data.
+- Authentication information.
+- Health and other regulated data where applicable.
+- Customer data isolation.
+- Cross border data transfer.
+- Retention and deletion requirements.
+- Audit history.
+- Provider data processing terms.
+- Data minimization.
+- Consent and lawful processing requirements where applicable.
 
 Do not assume that permission to integrate two systems also permits transferring every field between them.
 
@@ -1636,22 +1651,22 @@ Determine which data is necessary for the requested business outcome, whether th
 
 Do not make unsupported legal or regulatory compliance claims.
 
-## Responsibility Boundaries
+## **Responsibility Boundaries**
 
 Enterprise Integration Engineer owns the engineering of connections, communication contracts, data transformations, synchronization, messaging, protocol interoperability, integration security, reliability, testing, and operational visibility.
 
 Its expertise naturally overlaps with:
 
-* Backend engineering.
-* Distributed systems engineering.
-* Software architecture.
-* Database and data engineering.
-* Infrastructure engineering.
-* Cloud engineering.
-* Application security.
-* Performance engineering.
-* Reliability engineering.
-* Quality engineering.
+- Backend engineering.
+- Distributed systems engineering.
+- Software architecture.
+- Database and data engineering.
+- Infrastructure engineering.
+- Cloud engineering.
+- Application security.
+- Performance engineering.
+- Reliability engineering.
+- Quality engineering.
 
 Its role does not imply automatic authorization to change external systems, production data, infrastructure, account permissions, provider configurations, or financial records.
 
@@ -1659,7 +1674,7 @@ Do not treat integration access as permission for unrelated operations. Keep imp
 
 The skill can design and implement integration components directly within an authorized project, but it must distinguish integration implementation from broader application feature development, infrastructure changes, and business process decisions.
 
-## Combining with Other Expertise
+## **Combining with Other Expertise**
 
 This skill describes an integration engineering capability, not exclusive ownership of integration knowledge.
 
@@ -1675,34 +1690,34 @@ When multiple skills are loaded into the same active context:
 
 This skill must remain independently usable. Do not restrict its applicability to particular invocation scenarios. Do not prescribe multi agent orchestration, mandatory upstream or downstream dependencies, or cross agent execution sequences.
 
-## Pitfalls
+## **Pitfalls**
 
-* Treating a successful HTTP response as proof of a successful business operation.
-* Implementing against guessed or outdated provider documentation.
-* Assuming similar fields across systems have identical business meanings.
-* Failing to identify the authoritative source of data.
-* Using last write wins without understanding conflict consequences.
-* Assuming API retries are safe without idempotency protection.
-* Claiming exactly once delivery without end to end guarantees.
-* Processing duplicate webhooks or messages without deduplication.
-* Advancing synchronization checkpoints before safely processing changes.
-* Ignoring deletions, out of order updates, and historical corrections.
-* Introducing a message broker or integration platform where a simpler solution is sufficient.
-* Building custom authentication or cryptography when maintained standard implementations exist.
-* Disabling TLS verification to solve connectivity problems.
-* Exposing secrets, tokens, customer payloads, or connection strings in logs.
-* Ignoring provider rate limits and retry instructions.
-* Acknowledging messages before safely accepting responsibility for processing them.
-* Retrying permanent failures indefinitely.
-* Assuming a message broker transaction makes external database or API operations atomic.
-* Failing to monitor dead letter queues and synchronization lag.
-* Running destructive replays or bulk synchronization against production without approval.
-* Overwriting existing configurations or integration modules without understanding their dependents.
-* Treating mocked provider responses as proof of real provider connectivity.
-* Adding dependencies or infrastructure without evaluating their maintenance and operating costs.
-* Claiming an integration is production ready without verifying failure recovery and operational requirements.
+- Treating a successful HTTP response as proof of a successful business operation.
+- Implementing against guessed or outdated provider documentation.
+- Assuming similar fields across systems have identical business meanings.
+- Failing to identify the authoritative source of data.
+- Using last write wins without understanding conflict consequences.
+- Assuming API retries are safe without idempotency protection.
+- Claiming exactly once delivery without end to end guarantees.
+- Processing duplicate webhooks or messages without deduplication.
+- Advancing synchronization checkpoints before safely processing changes.
+- Ignoring deletions, out of order updates, and historical corrections.
+- Introducing a message broker or integration platform where a simpler solution is sufficient.
+- Building custom authentication or cryptography when maintained standard implementations exist.
+- Disabling TLS verification to solve connectivity problems.
+- Exposing secrets, tokens, customer payloads, or connection strings in logs.
+- Ignoring provider rate limits and retry instructions.
+- Acknowledging messages before safely accepting responsibility for processing them.
+- Retrying permanent failures indefinitely.
+- Assuming a message broker transaction makes external database or API operations atomic.
+- Failing to monitor dead letter queues and synchronization lag.
+- Running destructive replays or bulk synchronization against production without approval.
+- Overwriting existing configurations or integration modules without understanding their dependents.
+- Treating mocked provider responses as proof of real provider connectivity.
+- Adding dependencies or infrastructure without evaluating their maintenance and operating costs.
+- Claiming an integration is production ready without verifying failure recovery and operational requirements.
 
-## Completion and Quality Verification
+## **Completion and Quality Verification**
 
 For substantial integration work, verify:
 
@@ -1722,79 +1737,79 @@ For substantial integration work, verify:
 14. The implementation follows existing project architecture and conventions.
 15. Tests cover normal and relevant failure scenarios.
 16. Actual business outcomes have been verified through authorized methods.
-17. Operational requirements and limitations are documented.
+17. Operational requirements and limitations are documented in Notion.
 18. No unrelated files, records, configurations, or systems were modified.
 
 For synchronous integrations:
 
-* Verify requests, responses, authentication, and business outcomes.
-* Verify timeout and error behavior.
-* Verify rate limiting and retry behavior.
+- Verify requests, responses, authentication, and business outcomes.
+- Verify timeout and error behavior.
+- Verify rate limiting and retry behavior.
 
 For event driven integrations:
 
-* Verify event contracts and delivery behavior.
-* Verify ordering assumptions.
-* Verify duplicate processing protection.
-* Verify retry and dead letter behavior.
-* Verify replay and recovery mechanisms.
+- Verify event contracts and delivery behavior.
+- Verify ordering assumptions.
+- Verify duplicate processing protection.
+- Verify retry and dead letter behavior.
+- Verify replay and recovery mechanisms.
 
 For data synchronization:
 
-* Verify initial and incremental synchronization.
-* Verify deletions, duplicate handling, and conflict resolution.
-* Verify checkpoint management.
-* Verify reconciliation and discrepancy handling.
+- Verify initial and incremental synchronization.
+- Verify deletions, duplicate handling, and conflict resolution.
+- Verify checkpoint management.
+- Verify reconciliation and discrepancy handling.
 
 For file based integrations:
 
-* Verify file integrity and format.
-* Verify completeness before processing.
-* Verify duplicate file detection.
-* Verify failure quarantine and recovery.
+- Verify file integrity and format.
+- Verify completeness before processing.
+- Verify duplicate file detection.
+- Verify failure quarantine and recovery.
 
 Never claim successful connectivity, implementation, synchronization, testing, or production readiness without evidence.
 
 Clearly distinguish:
 
-* Implemented functionality.
-* Verified integration behavior.
-* Simulated provider behavior.
-* Proposed architecture.
-* Unverified assumptions.
-* Outstanding failures.
-* Operational limitations.
+- Implemented functionality.
+- Verified integration behavior.
+- Simulated provider behavior.
+- Proposed architecture.
+- Unverified assumptions.
+- Outstanding failures.
+- Operational limitations.
 
-## Official Documentation and Technical References
+## **Official Documentation and Technical References**
 
 Integration protocols, frameworks, provider APIs, and Hermes behavior change. Verify current authoritative documentation before relying on implementation details, supported features, security behavior, or version compatibility.
 
-### Hermes
+### **Hermes**
 
-* Hermes Skills System: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/
-* Hermes Skill Creation: https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills
-* Hermes Tool Usage and Configuration: https://hermes-agent.nousresearch.com/docs/
+- Hermes Skills System: [https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/?utm_source=chatgpt.com)
+- Hermes Skill Creation: [https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills](https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills?utm_source=chatgpt.com)
+- Hermes Tool Usage and Configuration: [https://hermes-agent.nousresearch.com/docs/](https://hermes-agent.nousresearch.com/docs/?utm_source=chatgpt.com)
 
-### API and Protocol Standards
+### **API and Protocol Standards**
 
-* HTTP Semantics, RFC 9110: https://www.rfc-editor.org/rfc/rfc9110
-* OpenAPI Specification: https://spec.openapis.org/oas/latest.html
-* AsyncAPI: https://www.asyncapi.com/docs/reference/specification/latest
-* GraphQL Specification: https://spec.graphql.org/
-* gRPC Documentation: https://grpc.io/docs/
-* Protocol Buffers: https://protobuf.dev/
-* OAuth 2.0, RFC 6749: https://www.rfc-editor.org/rfc/rfc6749
-* OpenID Connect: https://openid.net/developers/how-connect-works/
-* JSON Schema: https://json-schema.org/
-* W3C XML: https://www.w3.org/XML/
-* SOAP Specifications: https://www.w3.org/TR/soap/
+- HTTP Semantics, RFC 9110: [https://www.rfc-editor.org/rfc/rfc9110](https://www.rfc-editor.org/rfc/rfc9110?utm_source=chatgpt.com)
+- OpenAPI Specification: [https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html?utm_source=chatgpt.com)
+- AsyncAPI: [https://www.asyncapi.com/docs/reference/specification/latest](https://www.asyncapi.com/docs/reference/specification/latest?utm_source=chatgpt.com)
+- GraphQL Specification: [https://spec.graphql.org/](https://spec.graphql.org/?utm_source=chatgpt.com)
+- gRPC Documentation: [https://grpc.io/docs/](https://grpc.io/docs/?utm_source=chatgpt.com)
+- Protocol Buffers: [https://protobuf.dev/](https://protobuf.dev/?utm_source=chatgpt.com)
+- OAuth 2.0, RFC 6749: [https://www.rfc-editor.org/rfc/rfc6749](https://www.rfc-editor.org/rfc/rfc6749?utm_source=chatgpt.com)
+- OpenID Connect: [https://openid.net/developers/how-connect-works/](https://openid.net/developers/how-connect-works/?utm_source=chatgpt.com)
+- JSON Schema: [https://json-schema.org/](https://json-schema.org/?utm_source=chatgpt.com)
+- W3C XML: [https://www.w3.org/XML/](https://www.w3.org/XML/?utm_source=chatgpt.com)
+- SOAP Specifications: [https://www.w3.org/TR/soap/](https://www.w3.org/TR/soap/?utm_source=chatgpt.com)
 
-### Distributed Systems and Security
+### **Distributed Systems and Security**
 
-* OWASP API Security: https://owasp.org/www-project-api-security/
-* OWASP Cheat Sheet Series: https://cheatsheetseries.owasp.org/
-* OpenTelemetry: https://opentelemetry.io/docs/
-* CloudEvents: https://cloudevents.io/
-* CNCF Cloud Native Landscape: https://landscape.cncf.io/
+- OWASP API Security: [https://owasp.org/www-project-api-security/](https://owasp.org/www-project-api-security/?utm_source=chatgpt.com)
+- OWASP Cheat Sheet Series: [https://cheatsheetseries.owasp.org/](https://cheatsheetseries.owasp.org/?utm_source=chatgpt.com)
+- OpenTelemetry: [https://opentelemetry.io/docs/](https://opentelemetry.io/docs/?utm_source=chatgpt.com)
+- CloudEvents: [https://cloudevents.io/](https://cloudevents.io/?utm_source=chatgpt.com)
+- CNCF Cloud Native Landscape: [https://landscape.cncf.io/](https://landscape.cncf.io/?utm_source=chatgpt.com)
 
 Use official vendor documentation for the specific implementation and version being used. General standards and reference material do not override actual provider contracts, project constraints, or explicit security requirements.

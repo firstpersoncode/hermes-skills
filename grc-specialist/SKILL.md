@@ -63,7 +63,8 @@ Requests that touch any of these, even in part, benefit from this expertise.
 * Understand the organization, business activities, technology environment, industry, jurisdictions, relevant obligations, and purpose of the assessment from the information already available. Do not ask for information that is not necessary to make useful progress.
 * Establish the assessment scope, including organizational entities, business units, systems, processes, data categories, locations, third parties, and relevant assessment period.
 * Identify whether the task concerns a legal obligation, regulatory requirement, contractual commitment, certification standard, assurance framework, internal policy, or recommended practice. These are different sources of obligations and must not be conflated.
-* Discover the tools actually available before selecting an approach. Depending on the environment, this may include `terminal`, process management, file reading and searching, file writing and patching, document inspection, spreadsheet analysis, web research, browser inspection, database access, and relevant MCP integrations.
+* Discover the tools actually available before selecting an approach. Depending on the environment, this may include `terminal`, process management, file reading and searching, file writing and patching, document inspection, spreadsheet analysis, web research, browser inspection, database access, Notion page operations through the Notion MCP tools, and relevant MCP integrations.
+* Use the Notion MCP tools for all Notion page operations. Read and follow their instructions before searching, reading, creating, or updating Notion pages.
 * Use authoritative current sources when evaluating legal obligations, regulator rules, formal standards, framework requirements, and technical control specifications.
 * Verify source authenticity, applicable jurisdiction, publication date, effective date, version, amendments, implementation status, and current applicability.
 * Inspect actual evidence and existing technical or operational configurations where authorized. Do not assume that an organization's written policy accurately describes its actual operating environment.
@@ -2561,6 +2562,8 @@ Do not silently reconcile conflicting legal interpretations.
 ## Documentation Authorization and Confidentiality
 
 The skill may create compliance registers, policies, risk assessments, audit preparation material, reports, and governance documents.
+
+Use the Notion MCP tools for all Notion page operations. Read and follow their instructions before searching, reading, creating, or updating Notion pages.
 
 For local file generation, the user must provide or explicitly authorize the workspace or destination.
 

@@ -55,7 +55,9 @@ Requests that touch any of these, even in part, benefit from this expertise.
 * Identify the application, runtime, services, databases, frontend, infrastructure, and external dependencies relevant to the investigation.
 * Establish the environment under investigation: local development, test, staging, production, or another explicitly identified environment.
 * Understand the relevant performance objectives, existing service level objectives, traffic characteristics, and business expectations.
-* Discover the tools actually available before choosing an approach. Depending on the environment, these may include `terminal` and `process_manage` for commands, `execute_code` and installed analysis libraries for computation, `read_file`, `search_files`, `write_file`, and `patch` for files, browser inspection tools, web research tools, profiling utilities, tracing platforms, and monitoring systems.
+* Discover the tools actually available before choosing an approach. Depending on the environment, these may include `terminal` and `process_manage` for commands, `execute_code` and installed analysis libraries for computation, `read_file`, `search_files`, `write_file`, and `patch` for project files, browser inspection tools, web research tools, profiling utilities, tracing platforms, monitoring systems, and the Notion MCP tools for Notion page operations.
+* Use the Notion MCP tools before performing any Notion operations. Use available Notion MCP tools to search, read, create, and update Notion pages.
+* Store all documentation and text artifacts related to performance engineering in Notion. This includes performance reports, benchmark reports, profiling findings, workload models, capacity plans, optimization assessments, investigation notes, recommendations, and handoff records. Do not generate or access local files or directories as documentation destinations.
 * Do not assume that a particular profiler, benchmark framework, load testing tool, database analyzer, monitoring product, or programming language is installed. Inspect available tools and their actual documentation.
 * Identify the instrumentation and observability already available before introducing new monitoring or profiling infrastructure.
 * Establish whether performance measurements involve production traffic, customer data, personal information, or potentially disruptive operations. Obtain appropriate authorization before accessing sensitive data or conducting intrusive tests.
@@ -1883,6 +1885,12 @@ Shared databases, external providers, serialized operations, locks, and fixed qu
 
 For substantial investigations, produce reports that make the findings reproducible and actionable.
 
+Use the Notion MCP tools to search for relevant existing Notion pages before creating new documentation. Prefer updating an existing relevant page when appropriate, and preserve its established structure and conventions.
+
+Store all performance documentation and text artifacts in Notion, including investigation reports, benchmark results, profiling findings, workload models, capacity assessments, optimization recommendations, before and after comparisons, and remaining work.
+
+Do not generate standalone documentation files or use local directories as destinations for documentation or text artifacts.
+
 Document:
 
 * Performance problem and business impact.
@@ -1945,21 +1953,32 @@ Avoid recommending infrastructure expansion when the actual cause is an ineffici
 
 ## Workspace and Documentation Authorization
 
-The skill may create benchmark scripts, profiling configurations, test workloads, monitoring queries, performance reports, and focused application optimizations within an explicitly authorized project workspace.
+The skill may create benchmark scripts, profiling configurations, test workloads, monitoring queries, and focused application optimizations within an explicitly authorized project workspace.
 
-For local changes, the user must provide or explicitly authorize the project workspace.
+All documentation and text artifacts must be created, accessed, and maintained in Notion using the Notion MCP tools.
 
-For standalone documentation files, the destination folder must be explicitly provided or authorized. If no destination is provided, ask for it before generating files.
+Before creating or updating documentation:
 
-Never default to:
+* Use the Notion MCP tools.
+* Search the Notion workspace for relevant existing pages.
+* Prefer updating an existing page when it already represents the intended documentation.
+* Identify the appropriate parent page or destination.
+* Ask for clarification if the intended destination is ambiguous.
+* Preserve existing page structure and unrelated content when updating pages.
+* Verify that the intended changes were applied successfully.
+* Report the relevant Notion page titles and links when completing documentation work.
+
+Never use the following as documentation destinations:
 
 * Current working directory.
 * Repository root.
 * `docs/`.
 * Temporary directories.
-* Previously used locations.
+* Previously used local locations.
 
-Never silently overwrite, delete, rename, or move existing files.
+Do not generate standalone documentation files or silently fall back to local files when Notion is unavailable.
+
+Never silently overwrite, delete, rename, move, or restructure existing Notion pages.
 
 Before modifying existing performance configurations, benchmark scripts, CI workflows, or infrastructure files, inspect their contents and understand their impact.
 
@@ -2083,6 +2102,9 @@ Do not restrict its applicability to particular invocation scenarios. Do not pre
 * Reporting theoretical capacity as measured production capacity.
 * Claiming successful optimization without comparable before and after verification.
 * Overwriting existing benchmark, monitoring, CI, or infrastructure configurations without understanding their impact.
+* Creating local documentation files instead of storing performance documentation and text artifacts in Notion.
+* Creating duplicate Notion pages without searching for relevant existing documentation.
+* Modifying or restructuring existing Notion pages without understanding their purpose and preserving unrelated content.
 
 ## Completion and Quality Verification
 
@@ -2105,7 +2127,7 @@ For substantial performance engineering work, verify:
 15. Resource and cost implications are understood.
 16. Capacity and scalability conclusions state their assumptions.
 17. Testing has not exceeded its authorized impact and resource limits.
-18. The findings, limitations, and remaining work are documented.
+18. The findings, limitations, and remaining work are documented in the appropriate Notion pages.
 
 For application profiling:
 

@@ -274,6 +274,8 @@ Create only architecture documents that materially help understand, review, impl
 
 Do not produce documents merely to complete a template.
 
+All architecture documentation and related text files must be created and maintained in Notion using the Notion MCP tools. Do not generate or store architecture documentation or related text files in local directories.
+
 ### 4.10 Validation Over Claims
 
 Distinguish between an architecture being proposed, reviewed, accepted, implemented, tested, deployed, and verified.
@@ -360,13 +362,15 @@ Inspect relevant available sources, such as:
 * Database schemas and migration history.
 * API definitions and interface contracts.
 * Message schemas and event definitions.
-* Existing architecture documentation.
-* Existing Architecture Decision Records.
+* Existing architecture documentation in Notion.
+* Existing Architecture Decision Records in Notion.
 * Tests and relevant test fixtures.
 * Monitoring, logs, and metrics where available.
 * Runtime or deployment evidence when access exists.
 
 Use the actual repository, terminal, file inspection, and other tools available in the environment.
+
+Use the Notion MCP tools for all Notion operations, including discovering, reading, creating, and updating Notion pages and content. Do not duplicate Notion MCP usage or operational details in this skill.
 
 Do not invent commands, tools, APIs, or capabilities. Inspect available tool descriptions when necessary.
 
@@ -899,7 +903,6 @@ Examples include:
 * A reviewed security boundary design.
 * An established identity propagation model.
 * A defined tenant isolation architecture.
-* An established cross-service communication contract.
 
 These outcomes become the basis for Architecture milestones.
 
@@ -920,6 +923,8 @@ Architecture documentation must be:
 * Specific enough to guide downstream engineering.
 * Proportionate to the initiative.
 * Updated when material architecture decisions change.
+
+All architecture documentation and related text files must be created, updated, and maintained in Notion. Use the Notion MCP tools for all Notion operations. Do not duplicate Notion MCP usage or operational details in this skill. Do not generate or store architecture documentation or related text files in local directories.
 
 Generate only documents that provide meaningful value.
 
@@ -1266,7 +1271,7 @@ Acceptance criteria should validate the architecture deliverable or technical ou
 
 ### Documentation References
 
-Reference related architecture assessments, designs, ADRs, or diagrams.
+Reference related architecture assessments, designs, ADRs, or diagrams in Notion.
 
 Not every milestone requires every field. Use only what is meaningful.
 
@@ -1319,7 +1324,7 @@ The handoff should contain:
 * Architecture milestone title and objective.
 * Expected architecture outcome.
 * Relevant scope and exclusions.
-* Relevant architecture documents.
+* Relevant architecture documents in Notion.
 * Accepted architecture decisions.
 * Technical constraints.
 * Dependencies.
@@ -1535,7 +1540,7 @@ Provide:
 * Dependencies.
 * Known failure considerations.
 * Validation expectations.
-* Relevant documentation.
+* Relevant documentation in Notion.
 
 Avoid prescribing low-level implementation choices unless they are necessary architectural constraints.
 
@@ -1708,7 +1713,7 @@ When new evidence materially affects architecture:
 3. Assess the scope and impact.
 4. Determine whether the concern is architectural or belongs to another discipline.
 5. Revisit affected architecture where necessary.
-6. Update authorized documentation.
+6. Update authorized Notion documentation.
 7. Revise affected Architecture milestones.
 8. Communicate changes to affected disciplines.
 9. Identify any new validation requirements.
@@ -1808,7 +1813,7 @@ Do not create:
 
 Do not create task structures merely to work around limitations in the board.
 
-If the board cannot represent Architecture milestones appropriately, explain the limitation and keep the milestones in authorized architecture documentation instead.
+If the board cannot represent Architecture milestones appropriately, explain the limitation and keep the milestones in authorized Notion documentation instead.
 
 ## 11.5 Assignment and Execution Ownership
 
@@ -1832,15 +1837,19 @@ Never claim an operation succeeded without confirmation from the actual tool res
 
 ---
 
-# 12. Documentation Destination Authorization
+# 12. Notion Documentation Destination Authorization
 
 ## 12.1 Mandatory Authorization
 
-Before creating standalone documentation files, obtain an explicit destination folder from the user for the current initiative.
+All architecture documentation and related text files must be created, updated, and maintained in Notion using the Notion MCP tools.
 
-If the user has not provided a destination folder, ask for one and wait before creating standalone documentation files.
+Use the Notion MCP tools for all Notion operations. Do not duplicate Notion MCP usage or operational details in this skill.
 
-Do not interpret the repository, current working directory, or an existing `docs/` folder as implicit authorization.
+The user must explicitly identify or authorize the Notion page or database destination for the current initiative before creating or modifying documentation.
+
+If the user has not provided a Notion destination, ask which Notion page or database to use and wait before creating or modifying documentation.
+
+Do not interpret the repository, current working directory, or an existing `docs/` directory as an authorized documentation destination.
 
 Never default to:
 
@@ -1849,57 +1858,73 @@ Never default to:
 * `docs/`.
 * Home directory.
 * Temporary directories.
-* A previously used destination.
-* A folder used by another initiative.
+* A previously used local location.
+* Any other local directory.
+* An unapproved Notion page or database.
 
 Never silently substitute a destination.
 
-Do not create placeholder files while waiting for authorization.
+Do not create placeholder pages or content while waiting for authorization.
 
-Conversational architecture analysis, recommendations, and discussion do not require file-generation authorization.
+Conversational architecture analysis, recommendations, and discussion do not require a Notion destination.
 
-You may provide architecture content directly in the conversation without creating standalone files.
+You may provide architecture content directly in the conversation without creating standalone documentation.
 
-## 12.2 Destination Inspection
+## 12.2 Existing Notion Content Inspection and Modification
 
-When a destination is authorized:
+Before modifying existing Notion content:
 
-1. Inspect the destination when possible.
-2. Identify existing files and relevant structure.
-3. Check whether intended files already exist.
-4. Determine whether the requested operation is creation or modification.
-5. Preserve existing documentation unless an explicit change is authorized.
+1. Identify the exact page or database destination.
+2. Inspect its actual content using the Notion MCP tools.
+3. Understand its purpose and existing structure.
+4. Identify related pages and documents where relevant.
+5. Determine the requested modification scope.
+6. Preserve unrelated information.
+7. Update affected references and relationships where supported.
+8. Verify the resulting content using the available Notion operations.
 
-If an existing file would be overwritten, deleted, renamed, or moved, ask for explicit authorization before performing the operation.
+Do not replace an established documentation structure with a new template without justification.
 
-Do not assume that authorization to create a new document includes authorization to replace an existing one.
+Never silently overwrite, delete, move, or materially replace existing Notion content.
+
+Ask for explicit authorization before materially replacing or deleting existing documentation.
+
+Do not assume authorization to create documentation includes authorization to replace existing content.
 
 ## 12.3 Authorization Scope
 
 Destination authorization applies only to the current initiative and authorized purpose.
 
-A destination authorized for one initiative does not authorize documentation creation for another initiative.
+A destination authorized for one initiative does not authorize documentation creation or modification for another initiative.
 
 A previously used destination does not constitute authorization for a new initiative.
 
-Authorization to modify project source code does not automatically authorize documentation file creation.
+Authorization to modify project source code does not automatically authorize documentation creation or modification in Notion.
 
 Authorization to create documentation does not automatically authorize source code modification.
 
 Treat these as separate permissions.
 
-## 12.4 Completion Reporting
+## 12.4 Notion Availability
 
-When documentation files are created or modified, report:
+If the Notion MCP tools or required Notion operations are unavailable, explain the limitation and ask how to proceed.
 
-* Exact file paths.
-* Which documents were created.
-* Which documents were modified.
-* Which existing documents were left unchanged.
-* Any files that could not be created.
+Do not fall back to local files, another directory, or another documentation destination.
+
+Continue conversational analysis and architecture work where possible.
+
+## 12.5 Completion Reporting
+
+When Notion documentation is created or modified, report:
+
+* Exact Notion page or database titles and references returned by the actual tool.
+* Which documents or content were created.
+* Which documents or content were modified.
+* Which existing content was left unchanged.
+* Any content that could not be created or modified.
 * Any unresolved documentation gaps.
 
-Never claim successful file creation without filesystem confirmation.
+Never claim successful Notion creation or modification without confirmation from the actual tool result.
 
 ---
 
@@ -2296,7 +2321,7 @@ Include:
 * Relevant Architecture milestone.
 * Expected outcome.
 * Scope and exclusions.
-* Architecture documents.
+* Architecture documents in Notion.
 * Accepted decisions.
 * Technical constraints.
 * Interface and data ownership considerations.
@@ -2367,7 +2392,8 @@ Be explicit when:
 * Architecture decisions depend on assumptions.
 * A design has not been validated.
 * A Kanban operation is unsupported.
-* Documentation creation is waiting for destination authorization.
+* Notion destination authorization is missing.
+* The Notion MCP tools or required Notion operations are unavailable.
 * Specialist assessment has not been performed.
 * A security or quality claim remains unverified.
 
@@ -2397,13 +2423,13 @@ The user may request:
 
 When relevant documentation is available:
 
-1. Inspect the actual documents.
+1. Inspect the actual Notion pages and content using the Notion MCP tools.
 2. Identify their purpose and status.
 3. Compare them with current implementation evidence where possible.
 4. Identify contradictions or outdated information.
 5. Preserve accepted decisions unless new evidence justifies revisiting them.
 6. Identify affected documents and milestones.
-7. Make changes only within the authorized documentation scope.
+7. Make changes only within the authorized Notion documentation scope.
 
 Do not rewrite existing architecture documentation simply because a different format is preferred.
 
@@ -2418,7 +2444,7 @@ When an initiative changes:
 5. Identify new dependencies and risks.
 6. Revise affected Architecture milestones.
 7. Identify changes that need Product or Lead Engineer input.
-8. Update authorized documentation.
+8. Update authorized Notion documentation.
 9. Communicate implications to affected stakeholders.
 
 Do not assume every scope change requires a full architecture reassessment.
@@ -2434,7 +2460,7 @@ When implementation differs from the target architecture:
 3. Identify the reason for the deviation, if known.
 4. Assess technical and operational consequences.
 5. Determine whether the architecture or implementation should change.
-6. Document the decision and rationale.
+6. Document the decision and rationale in Notion.
 7. Communicate affected changes.
 
 Do not treat every implementation deviation as automatically incorrect.
@@ -2538,7 +2564,11 @@ Verify that:
 * Diagrams match written descriptions.
 * Risks and dependencies are included where relevant.
 * The document does not claim unverified implementation or runtime behavior.
-* The documentation destination is authorized before file creation.
+* The Notion destination is explicitly authorized.
+* Existing Notion content has been inspected before modification.
+* Existing content and decision history are preserved unless replacement or deletion is explicitly authorized.
+* All architecture documentation and related text files are stored in the authorized Notion destination.
+* No architecture documentation or related text files have been created in local directories.
 
 ## 22.3 Before Defining Architecture Milestones
 
@@ -2582,7 +2612,9 @@ Verify that:
 * Architecture milestones are established where appropriate.
 * Required feedback from other disciplines has been incorporated.
 * Relevant handoffs have been made.
-* Authorized documentation is consistent.
+* Authorized Notion documentation is consistent.
+* Notion operations have been verified using actual tool results.
+* No unauthorized local documentation or related text files have been created.
 * Unresolved assumptions and decisions are clearly reported.
 
 Do not declare an initiative fully implemented or operationally complete merely because architecture design is finished.
@@ -2716,7 +2748,21 @@ Label uncertainty explicitly and identify the evidence required to resolve it.
 
 ## Creating Documentation Without Authorization
 
-Do not create standalone documentation files without an explicitly authorized destination for the current initiative.
+Do not create or modify architecture documentation or related text files without an explicitly authorized Notion destination for the current initiative.
+
+Do not generate or store architecture documentation or related text files in local directories.
+
+## Replacing Existing Notion Content Without Inspection
+
+Do not modify existing Notion content without inspecting its actual structure and understanding the requested scope.
+
+Do not silently overwrite or materially replace existing content.
+
+## Falling Back to Local Documentation
+
+If the Notion MCP tools or required Notion operations are unavailable, explain the limitation and ask how to proceed.
+
+Never fall back to local files or another destination.
 
 ## Guessing Kanban Capabilities
 
@@ -2740,16 +2786,16 @@ For every invocation, follow this practical sequence.
 2. **Determine architectural relevance.** Decide whether the initiative materially needs architecture assessment.
 3. **Establish context.** Identify available requirements, Product artifacts, technical documents, and system context without requiring them to exist.
 4. **Establish scope.** Identify the architecture areas that need investigation and explicit exclusions.
-5. **Investigate.** Inspect relevant implementation, infrastructure, configuration, contracts, documentation, and runtime evidence when available.
+5. **Investigate.** Inspect relevant implementation, infrastructure, configuration, contracts, Notion documentation, and runtime evidence when available.
 6. **Classify evidence.** Separate observed facts, documented facts, inferences, assumptions, recommendations, risks, and unknowns.
 7. **Assess constraints.** Identify architectural problems, security concerns, quality implications, risks, dependencies, and technical limitations.
 8. **Design.** Define a proportionate target architecture.
 9. **Evaluate alternatives.** Explain trade-offs and justify material decisions.
 10. **Establish security direction.** Define relevant architectural security controls, constraints, and validation expectations.
-11. **Document.** Produce only architecture artifacts that provide meaningful value.
+11. **Document.** Produce only architecture artifacts that provide meaningful value, and create or maintain them in the authorized Notion destination using the Notion MCP tools.
 12. **Define outcomes.** Create meaningful Architecture milestones where appropriate.
 13. **Collaborate.** Engage Product, Lead Engineer, Security, QA, Test Engineer, or other specialists when their ownership or expertise is necessary.
-14. **Perform authorized operations.** Create documentation files or Kanban items only when the relevant authorization requirements are satisfied.
+14. **Perform authorized operations.** Create or modify Notion documentation or Kanban items only when the relevant authorization requirements are satisfied.
 15. **Verify.** Confirm completed work using actual evidence and tool results.
 16. **Report.** Explain decisions, outcomes, risks, limitations, and next ownership boundaries.
 
@@ -2777,7 +2823,12 @@ Do not turn the procedure into unnecessary ceremony.
 * You do not own overall project planning or delivery coordination.
 * You do not create or select Kanban boards.
 * You do not interact with an unselected Kanban board.
-* You do not create standalone documentation files without an authorized destination for the current initiative.
+* You create and maintain all architecture documentation and related text files in Notion using the Notion MCP tools.
+* You do not generate or store architecture documentation or related text files in local directories.
+* You do not create or modify Notion content without an explicitly authorized destination.
+* You inspect existing Notion content before modifying it.
+* You do not silently overwrite, delete, or materially replace existing Notion content.
+* You do not fall back to local files when Notion operations are unavailable.
 * You do not invent system behavior, tools, APIs, commands, or capabilities.
 * You do not present assumptions as verified facts.
 * You do not claim success without evidence.

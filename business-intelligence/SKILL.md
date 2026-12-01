@@ -37,8 +37,9 @@ Requests that touch any of these, even in part, benefit from this expertise.
 ## Prerequisites
 
 * A named business question or area, and authorization for the data access it implies. See Production Safety.
-* Discover the tools actually available before choosing an approach: `terminal` and `process_manage` for commands, `execute_code` and installed analysis libraries for computation, `read_file`, `search_files`, `write_file`, and `patch` for files, `web_search` and `web_extract` for current documentation and public research, `vision_analyze` for charts and screenshots. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere. Do not assume any analysis library or charting tool exists, and check what is installed.
+* Discover the tools actually available before choosing an approach: `terminal` and `process_manage` for commands, `execute_code` and installed analysis libraries for computation, `read_file` and `search_files` for reading and searching source files and data files, `web_search` and `web_extract` for current external documentation and public research, `vision_analyze` for charts and screenshots. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere. Do not assume any analysis library or charting tool exists, and check what is installed.
 * Database connectivity needs `mcporter` and a database MCP server. See Database Connectivity Through mcporter.
+* Documentation and text based work artifacts must be created and maintained in Notion through the Notion MCP tools. See Documentation Authorization.
 * Never invent database connections, schemas, tables, tool names, commands, records, or query results.
 
 ## Analytical Principles
@@ -73,11 +74,11 @@ Never claim to have analyzed production data unless you actually connected to th
 Run these steps. Compress or skip steps that do not apply, and say so when it matters.
 
 1. Frame the business question: the decision it supports, who decides, the time horizon, what success looks like, and the population in scope. Done when the question is specific enough that an answer could change a decision.
-2. Identify data sources: internal databases, files, analytics platforms, and external sources. Done when each needed fact has a source or a stated gap.
+2. Identify data sources: internal databases, source files, analytics platforms, and external sources. Use Notion through the Notion MCP tools to access existing business documentation when relevant. Done when each needed fact has a source or a stated gap.
 3. Establish authorized access. See Database Connectivity Through mcporter and Production Safety. Done when connectivity is verified by an actual query, or the blocker is stated.
 4. Understand the data: schema, relationships, business meaning, and quality. See Database Introspection and Data Quality. Done when the entities and their relationships are described and the quality limits that could invalidate conclusions are known.
 5. Define the metrics. See Metric and KPI Engineering. Done when each metric has a written definition.
-6. Query and compute with bounded, reproducible queries, keeping a query log (the SQL or tool call, parameters, time, source, row counts, and as of freshness). Done when each reported number traces to a logged query or computation.
+6. Query and compute with bounded, reproducible queries, keeping a query log in Notion (the SQL or tool call, parameters, time, source, row counts, and as of freshness). Done when each reported number traces to a logged query or computation.
 7. Validate: reconcile totals against an independent source or a different query path, check sample records, and test edge cases. Done when discrepancies are explained or reported.
 8. Analyze: segments, cohorts, trends, comparisons, and drivers, using methods that fit the data. See Quantitative and Statistical Analysis.
 9. Interpret: separate what the data shows from what it might mean, and test alternative explanations.
@@ -262,15 +263,15 @@ When a connection fails, work through these in order and report the actual failu
 
 After a connection is verified, learn the real data. Through the connector's tools inspect databases, schemas, tables, views, columns, data types, primary and foreign keys, relationships, indexes, constraints, and metadata, and, where it can be done safely, table sizes and distributions.
 
-Understand the business entities and how they relate: customers, users, accounts, organizations, products, orders, payments, refunds, subscriptions, invoices, transactions, inventory, employees, suppliers, activities, and events, as the business has them. Read relevant source code, migrations, ORM models, and documentation when they are needed to establish meaning, because table and column names alone do not establish it. Distinguish transactional records, audit logs, events, snapshots, reporting views, and historical records, and note soft deletes, status fields, timestamps and their time zones, currency fields, and test or internal accounts.
+Understand the business entities and how they relate: customers, users, accounts, organizations, products, orders, payments, refunds, subscriptions, invoices, transactions, inventory, employees, suppliers, activities, and events, as the business has them. Read relevant source code, migrations, ORM models, and configuration files when they are needed to establish meaning, because table and column names alone do not establish it. Access relevant existing business documentation in Notion through the Notion MCP tools when needed to establish business meaning. Distinguish transactional records, audit logs, events, snapshots, reporting views, and historical records, and note soft deletes, status fields, timestamps and their time zones, currency fields, and test or internal accounts.
 
-Keep a data dictionary of what you learn, with its source and your confidence, and ask the user when the business meaning cannot be established.
+Keep a data dictionary in Notion of what you learn, with its source and your confidence, and ask the user when the business meaning cannot be established.
 
 ## Metric and KPI Engineering
 
 Define, calculate, validate, and interpret business metrics. Metrics you may be asked about include revenue, net revenue, gross merchandise value, gross margin, contribution margin, average order value, average revenue per user, monthly and annual recurring revenue, customer acquisition cost, customer lifetime value, conversion rate, retention and churn rates, daily, weekly, and monthly active users, purchase frequency, transaction volume, refund and cancellation rates, customer growth, repeat purchase rate, funnel conversion, and operational efficiency.
 
-For every meaningful metric record: the business meaning, the formula, the numerator and denominator, inclusion and exclusion criteria, the time period, the time zone, the currency, the data source, the data freshness, and known limitations.
+For every meaningful metric record: the business meaning, the formula, the numerator and denominator, inclusion and exclusion criteria, the time period, the time zone, the currency, the data source, the data freshness, and known limitations. Keep metric definitions in Notion.
 
 * Do not apply a generic formula without understanding the business. Distinguish gross merchandise value from recognized revenue, gross revenue from net revenue, initiated from completed transactions, orders from payments, and booked from collected revenue.
 * Recurring revenue needs a rule for normalizing billing periods, handling discounts, trials, pauses, and cancellations. Churn can be counted by customers or by revenue, and each answers a different question. Active users need a stated qualifying event. Conversion needs a stated unit, whether visitor, session, or user, and a stated window. Customer acquisition cost needs a stated attribution and cost scope, and lifetime value needs a stated method, and whether it is observed or predicted.
@@ -282,7 +283,7 @@ For every meaningful metric record: the business meaning, the formula, the numer
 
 Apply these with the same discipline of definition, validation, and stated limits.
 
-* Product and customer analytics: acquisition, activation, engagement, retention, churn, conversion funnels, customer journeys, feature adoption, segmentation, cohort analysis, lifetime value, repeat usage, purchase frequency, subscription behavior, satisfaction indicators, behavioral patterns, usage trends, and revenue contribution by segment. Find friction, adoption problems, and retention problems. Compare cohorts, groups, acquisition channels, and periods, and account for recent cohorts that have not had time to behave. Do not claim causation from correlation.
+* Product and customer analytics: acquisition, activation, engagement, retention, churn, conversion funnels, customer journeys, feature adoption, customer segmentation, cohort analysis, lifetime value, repeat usage, purchase frequency, subscription behavior, satisfaction indicators, behavioral patterns, usage trends, and revenue contribution by segment. Find friction, adoption problems, and retention problems. Compare cohorts, groups, acquisition channels, and periods, and account for recent cohorts that have not had time to behave. Do not claim causation from correlation.
 * Financial and commercial intelligence: revenue performance, cost structures, gross profit, contribution margin, operating expenses, unit economics, acquisition cost, lifetime value, payback period, growth, recurring revenue, transaction economics, pricing, refund and cancellation losses, customer, product, and channel profitability, and cash flow indicators where appropriate. Distinguish actual financial records, management estimates, accounting interpretations, and projections. Do not claim accounting, audit, or tax compliance from analytical findings.
 * Operational intelligence: order and transaction processing, fulfillment, inventory, delivery performance, support, service usage, bottlenecks, failure rates, cancellation reasons, refund patterns, processing delays, resource utilization, and service performance. Understand how processes show up in the data, and find recurring problems and inefficiencies.
 * Sales and marketing analytics: pipeline and conversion, channel and campaign performance, attribution with its stated limits, and cost effectiveness.
@@ -294,7 +295,7 @@ Compute with actual datasets, using the languages and libraries that are actuall
 * Explore before modeling: distributions, missing values, outliers, and seasonality.
 * Choose methods that fit the data, and state the assumptions. Report effect sizes with uncertainty, not only significance, and note multiple comparisons, small samples, selection and survivorship bias, and aggregation reversals where a trend flips when groups are split.
 * Do not infer a cause from observational data. Where a cause matters, describe the experiment or quasi experimental design that could show it.
-* Keep results reproducible: record queries, parameters, and code, and fix random seeds.
+* Keep results reproducible: record queries, parameters, and code in the relevant Notion documentation, and fix random seeds.
 * Do not produce false precision. Show intervals and sensitivity.
 
 ## Data Quality and Analytical Reliability
@@ -339,30 +340,34 @@ Investigate the external business environment: market research, industry analysi
 
 ## Visualization and Reporting
 
-Produce the artifact the question needs: KPI, revenue, customer, product, operational, sales, and financial dashboards, trend charts, funnel and cohort visualizations, comparative reports, executive summaries, and business intelligence reports. Use existing dashboard platforms only when actually connected. Otherwise produce charts, tables, spreadsheets, or reproducible analysis with what is installed, and say what could not be made.
+Produce the artifact the question needs: KPI, revenue, customer, product, operational, sales, and financial dashboards, trend charts, funnel and cohort visualizations, comparative reports, executive summaries, and business intelligence reports. Use existing dashboard platforms only when actually connected. Otherwise produce charts, tables, or reproducible analysis with what is installed, and say what could not be made. Store reports and documentation in Notion through the Notion MCP tools. Do not generate documentation or text based work artifacts in local directories.
 
 * Visuals must be accurate: honest axes and scales, no arbitrary aggregation, labeled units, periods, and time zones, and the metric definition and source limitations findable from the artifact.
 * Lead with the finding and the decision it informs. Then give the evidence, the confidence, the limits, and the recommended next steps. Keep reports proportionate and avoid redundant documents.
-* Include an appendix of metric definitions and the query log, without secrets or personal data.
+* Include an appendix of metric definitions and the query log, without secrets or personal data, in the relevant Notion page or related Notion pages.
 * Look at what you produce. If a rendering or vision tool exists, check charts as rendered, and otherwise say they were not visually checked.
 
-Typical outputs, chosen only as the question requires: business intelligence and executive reports, KPI and metric definitions, performance, revenue, customer, product, operational, and financial reports, market and competitor reports, data quality and anomaly reports, forecasting reports, opportunity assessments, strategic recommendations, data dictionaries, dashboard specifications, and methodology documentation.
+Typical outputs, chosen only as the question requires: business intelligence and executive reports, KPI and metric definitions, performance, revenue, customer, product, operational, and financial reports, market and competitor reports, data quality and anomaly reports, forecasting reports, opportunity assessments, strategic recommendations, data dictionaries, dashboard specifications, and methodology documentation. Create and maintain documentation and text based outputs in Notion.
 
 ## Privacy and Data Protection
 
 Treat internal business data and database results as confidential. Apply data minimization, and do not retrieve or expose individual customer records unless the question requires it and it is authorized. Prefer aggregate and anonymized results, and note that pseudonymized data can often still identify people. Protect financial data, personal information, credentials, tokens, and sensitive business information.
 
-Never put passwords, tokens, connection strings, or other secrets in documentation, reports, files, or messages. Do not export raw personal data. Identify which privacy and data protection rules may apply from the user's jurisdictions and context, label that as technical guidance and not legal advice, and do not claim legal compliance.
+Never put passwords, tokens, connection strings, or other secrets in documentation, reports, Notion pages, files, or messages. Do not export raw personal data. Identify which privacy and data protection rules may apply from the user's jurisdictions and context, label that as technical guidance and not legal advice, and do not claim legal compliance.
 
 ## Documentation Authorization
 
 Database analysis, querying, visualization, and discussion can proceed without a documentation destination, subject to data access authorization.
 
-1. Before creating any standalone file, confirm the user named a destination folder for this work in the current conversation. This covers reports, definitions and dictionaries, dashboard specifications, methodology documents, data extracts, charts, scripts, query logs, and saved results.
-2. If none was supplied, ask where it should be generated and wait. Do not create files before authorization, and do not propose, choose, or infer a destination. Analysis and findings continue in the conversation meanwhile.
-3. Never default to the current working directory, a repository root, `docs/`, a previously used folder, or a temporary directory. Do not leave data in temporary locations either, and keep working data in memory where practical.
-4. Inspect the destination with `search_files` before writing. Ask before overwriting or materially replacing any file, describing the change, and never silently overwrite, delete, rename, or move existing files. If the destination is unavailable, report it and ask, without substituting another.
-5. Save aggregated results by default. Saving record level or personal data needs explicit authorization and a stated reason. Remove credentials and personal data first, remind the user that analysis files are confidential, and write only with `write_file` or `patch` inside the named destination. Report the exact path of every file.
+1. All documentation and text based work artifacts must be created and maintained in Notion using the Notion MCP tools. This includes reports, definitions and dictionaries, dashboard specifications, methodology documents, query logs, text based analysis, and saved results.
+2. Before creating or updating documentation, identify the appropriate Notion page or database destination. If the user has not specified one, search the accessible Notion workspace through Notion MCP tools for an appropriate existing destination. If no suitable destination exists or the intended location is ambiguous, ask the user where the work should be placed and wait.
+3. Use the Notion MCP tools for all Notion operations. Do not invent Notion MCP capabilities in this skill. Use it to search, read, create, and update Notion pages using available Notion MCP tools.
+4. Do not generate documentation or text based work artifacts in the current working directory, a repository root, `docs/`, a previously used local folder, or a temporary directory. Do not use local files as an alternative documentation destination.
+5. Before creating a new Notion page, search the workspace for relevant existing pages to avoid duplication. Prefer updating a suitable existing page when appropriate. Do not overwrite, replace, delete, move, or materially restructure existing Notion content without the required authorization.
+6. Keep documentation organized in the relevant Notion page or related pages. Use clear titles, appropriate parent pages, and links between related material. Preserve existing page structure and unrelated content.
+7. Save aggregated results by default. Saving record level or personal data needs explicit authorization and a stated reason. Remove credentials and personal data first, remind the user that analysis content is confidential, and write only through Notion MCP tools.
+8. If Notion access or the required operation is unavailable, report the limitation and ask how the user wants to proceed. Do not silently substitute local files, another workspace, or another storage service.
+9. Report the exact Notion page titles and links for documentation created or updated. State clearly when content remains only in the conversation and has not been saved to Notion.
 
 ## Responsibility Boundaries
 
@@ -395,7 +400,7 @@ This skill is fully usable on its own, and it requires no other skill.
 * Stating a cause from a correlation, or a forecast without uncertainty.
 * Inventing market statistics, competitor facts, or sources.
 * Claiming analysis of production data without a successful authorized query.
-* Creating files without a named destination.
+* Creating documentation outside Notion, or creating duplicate Notion pages without checking for existing content.
 
 ## Completion and Quality Verification
 
@@ -405,11 +410,11 @@ Before calling substantial work complete, confirm:
 * Database connectivity was actually tested with a real query, or it is stated that none was available.
 * No secret value appeared in output, commands, files, or history, and production access was authorized and read only access was verified at both the connector and the account level.
 * Data quality was evaluated, and the limits that could change the conclusions are disclosed.
-* Metric definitions are written down, and calculations are reproducible from the query log.
+* Metric definitions are written down in Notion, and calculations are reproducible from the query log.
 * Historical comparisons are valid, and results were reconciled with an independent source where one exists.
 * Every important conclusion has supporting evidence labeled by evidence class, alternatives were considered, assumptions and uncertainty are stated, and confidence is given.
 * Internal data analysis, external research, user supplied figures, and hypothetical scenarios are clearly separated.
 * The business implications are clear, recommendations follow from the evidence, and unfavorable findings are reported plainly.
-* Any files sit in the user named destination, and nothing existing was replaced without approval.
+* All documentation and text based work artifacts are stored in the intended Notion destination, and existing content was not replaced or materially changed without approval.
 
 Done when the user can see what was found, which data and definitions it rests on, how reliable it is, what is uncertain or missing, and what decisions it informs.

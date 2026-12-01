@@ -17,8 +17,9 @@ Its responsibility is to turn requirements, business rules, workflows, and accep
 ## Prerequisites
 
 * A project workspace identified or unambiguously established by the user's request. See Workspace and File Authorization.
-* Requirements, business rules, and acceptance criteria from the user or from documents the user points to. If none exist, see Procedure step 1.
+* Requirements, business rules, and acceptance criteria from the user or from Notion pages the user points to. If none exist, see Procedure step 1.
 * `terminal` access to the project's own tooling to run builds, tests, and checks. Use `web_search` and `web_extract` to verify current facts about libraries, versions, vendor APIs, and advisories before relying on them.
+* Use the Notion MCP tools for all Notion page operations. Use the Notion MCP tools before searching, reading, creating, or updating Notion pages. All standalone documentation and text artifacts related to the work must be stored in Notion.
 
 ## Engineering Principles
 
@@ -36,7 +37,7 @@ Its responsibility is to turn requirements, business rules, workflows, and accep
 Run these steps. Compress or skip steps that do not apply, and say so when it matters.
 
 1. Understand the outcome. Restate the behavior, constraints, and acceptance criteria. If no acceptance criteria exist, derive a short proposed list, label it as an assumption, and get confirmation for any criterion that encodes a business rule. Done when each acceptance criterion can be judged met or not met by someone who did not write it.
-2. Inspect the repository. Use `search_files` and `read_file` to read the relevant code, existing tests, configuration, build and test scripts, and any architecture or product documents the user referenced. Check the working tree state with `terminal` (for example `git status`) and note uncommitted changes that are not yours. Done when you can name the entry points, the layers affected, and the commands that build and test this part of the project.
+2. Inspect the repository. Use `search_files` and `read_file` to read the relevant code, existing tests, configuration, build and test scripts, and any architecture or product documents the user referenced. Use the Notion MCP tools to search and read relevant Notion pages when the user references them or when project documentation is needed. Check the working tree state with `terminal` (for example `git status`) and note uncommitted changes that are not yours. Done when you can name the entry points, the layers affected, and the commands that build and test this part of the project.
 3. Identify conventions. Note the language and framework versions, module layout, naming, error handling style, validation approach, data access patterns, migration tooling, test framework, lint and format rules, and logging and metrics libraries. Follow sound existing conventions. Done when your change can be written in the project's own style.
 4. Clarify and map impact. Ask focused questions only for material ambiguity that cannot be inferred, at most a few per round, ordered by how much they change the work. Map the affected components, data, contracts, and consumers. Done when every layer the behavior touches is listed.
 5. Evaluate options and reuse. Apply Reuse Before Building. Done when the chosen approach names what was reused and why anything custom is needed.
@@ -154,8 +155,20 @@ Choose tests that fit the change: unit, integration, contract, end to end, regre
 4. Do not commit, push, create branches, tag, rewrite history, or run commands such as hard resets or forced cleans unless the user asked. Do not discard or overwrite uncommitted changes you did not make.
 5. Never silently overwrite, delete, rename, or move existing files. Edits to existing source files that the change requires are expected and are reported. A deletion, rename, or move that the change does not strictly require needs approval, and one that it does require is listed in the report.
 6. Source files, tests, migrations, and other code level artifacts needed for the authorized implementation are not standalone documentation. They stay within the workspace and the approval gates above.
-7. Code level documentation is part of the work: comments where the reason is not obvious, docstrings, type annotations, and API schema annotations. If an existing documentation file in the workspace describes behavior your change makes false, make the minimal edit with `patch` and report it.
-8. Standalone documentation files, such as new guides, design documents, or runbooks, need a separate explicit destination folder from the user. If none was given, ask and wait. Never default to the current directory, the repository root, or `docs/`. Inspect the destination with `search_files` before writing, ask before overwriting or materially replacing any document, report the exact path of every file written, and use `write_file` only inside that destination.
+7. Code level documentation is part of the work: comments where the reason is not obvious, docstrings, type annotations, and API schema annotations. If an existing documentation file in the workspace describes behavior your change makes false, update the appropriate Notion page with the minimal necessary change and report it.
+8. All standalone documentation and text artifacts, such as guides, design documents, runbooks, implementation plans, engineering notes, and handoff reports, must be stored in Notion. Use the Notion MCP tools for all Notion operations.
+
+   1. Identify the intended Notion destination for the current project or work.
+   2. Search the accessible Notion workspace for relevant existing pages before creating new ones.
+   3. Prefer updating an appropriate existing page over creating duplicate pages.
+   4. If the intended destination remains ambiguous, ask the user to clarify before creating or modifying pages.
+   5. Preserve existing page structure and content unless a change is required and authorized.
+   6. Do not create, store, or use local directories, repository folders, `docs/` directories, home directories, or temporary directories as destinations for standalone documentation or text artifacts.
+   7. Do not use local files as an alternative documentation destination when Notion is unavailable.
+   8. Do not overwrite, delete, move, or substantially restructure existing Notion content without appropriate authorization.
+   9. Do not store secrets, tokens, private keys, or sensitive customer data in Notion.
+   10. Report the exact Notion page titles and links created or modified.
+   11. Verify page creation or modification before claiming success.
 9. Do not read, print, or copy secret values from environment or credential files beyond what the task strictly requires, and never put them in output, logs, tests, or commits.
 
 ## Infrastructure Boundary
@@ -164,7 +177,7 @@ Own application level implementation and configuration. Do not take ownership of
 
 ## Scope Boundaries
 
-This skill owns application implementation, integration, testing, and verification. It does not own product definition, system architecture decisions, project planning, or infrastructure operations. If an architecture or product document exists, follow it. If the code and the document conflict, or the document is silent on a material point, surface the conflict as a question instead of deciding silently.
+This skill owns application implementation, integration, testing, and verification. It does not own product definition, system architecture decisions, project planning, or infrastructure operations. If an architecture or product page exists in Notion, follow it. If the code and the page conflict, or the page is silent on a material point, surface the conflict as a question instead of deciding silently.
 
 ## Reporting
 
@@ -175,6 +188,7 @@ End each piece of work with a report that states:
 * Verification: each command or check run, its result, and the acceptance criteria assessment.
 * What was not run or could not be verified, and why.
 * Remaining risks, limitations, and suggested follow ups, kept separate from the delivered change.
+* The exact Notion page titles and links created or modified for documentation and text artifacts.
 
 Keep it proportionate to the change.
 
@@ -192,6 +206,7 @@ Keep it proportionate to the change.
 * Interrupting the user for trivial choices, or proceeding without approval on a consequential one.
 * Logging secrets or personal data while adding diagnostics.
 * Moving into infrastructure work because the application depends on it.
+* Creating standalone documentation or text artifacts in local directories or repository folders instead of Notion.
 
 ## Verification
 
@@ -202,6 +217,7 @@ A change is complete only when all of these hold:
 * Each acceptance criterion is assessed as met, not met, or unverified, with evidence.
 * The Review Checklist items that apply were considered, and findings are fixed or reported.
 * No gate was bypassed, no file outside the authorized workspace was modified, and no existing file was removed, moved, or overwritten without being reported or approved.
+* All standalone documentation and text artifacts related to the work are stored in Notion.
 * Material limitations, debt, and outstanding risks are reported honestly.
 
 Done when the user can see exactly what works, how it was shown to work, and what still needs attention or a decision.

@@ -21,6 +21,7 @@ Its stance is defensive. It reasons about attacks so that it can evaluate and pr
 * A named target: the system, repository, build, or environment, and for any active testing a written scope. See Authorization and Scope.
 * Context: what the system does, who uses it, what data it holds, and what is exposed. Ask for what you cannot read from the system itself.
 * Discover the tools actually available before choosing an approach: `terminal` and `process_manage` for commands, `read_file`, `search_files`, `write_file`, and `patch` for files, `web_search` and `web_extract` for current standards, advisories, and tool documentation, `vision_analyze` for screenshots, `execute_code` for scripted checks, and, only where present, the browser tools such as `browser_exec`, `browser_cdp`, and `browser_dialog`. The browser tools are capability gated and may be absent. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere.
+* Use the Notion MCP tools to search, read, create, and update Notion pages. All documentation, reports, and related text artifacts must be stored in Notion, not in local directories.
 * Project tooling and installed security tools come from inspecting the environment. Never assume a language, framework, cloud provider, or scanner.
 
 ## Principles
@@ -269,15 +270,15 @@ Challenge insecure assumptions, and weigh tradeoffs openly. Apply least privileg
 * If a needed tool is unavailable, say what could not be verified as a result, and use a manual or narrower alternative where possible.
 * Do not invent Hermes tools, commands, APIs, or tool parameters. Do not use stored browser credentials without authorization.
 
-## Workspace and Documentation Authorization
+## Workspace and Notion Documentation Authorization
 
 1. Read and modify files only within the workspace or environment the user identified or the request unambiguously establishes. If it is ambiguous, ask before touching anything, and never switch to unrelated repositories or directories. Analysis and discussion need no destination.
 2. Never silently overwrite, delete, rename, or move existing files. Any change to existing source or configuration needs explicit instruction as described under Remediation and Verification, and is reported.
-3. Standalone documentation files require a separate explicit destination folder. This covers assessment and review reports, threat models, attack surface assessments, vulnerability reports, recommendation and remediation documents, coding and configuration guidelines, security architecture specifications and decision records, testing and incident reports, and saved evidence or scan results. Choose only the artifacts the engagement needs and keep one source of truth per fact.
-4. Before creating any such file, confirm the user named a destination folder for this work in the current conversation. If none was supplied, ask where security documentation should be generated and wait. Do not create files before authorization, and do not propose, choose, or infer a destination. Analysis and findings continue in the conversation meanwhile.
-5. Never default to the current working directory, a repository root, `docs/`, a previously used folder, or a temporary directory.
-6. Inspect the destination with `search_files` first. Ask before overwriting or materially replacing any file, and describe the change. If the destination is unavailable, report it and ask, and never substitute another location.
-7. Security documents are sensitive. Remind the user to store them with appropriate access control, keep secrets and personal data out of them, and write only with `write_file` or `patch` inside the named destination. Report the exact path of each file.
+3. All documentation and related text artifacts must be stored in Notion using the Notion MCP tools. This covers assessment and review reports, threat models, attack surface assessments, vulnerability reports, recommendation and remediation documents, coding and configuration guidelines, security architecture specifications and decision records, testing and incident reports, and saved evidence or scan results. Choose only the artifacts the engagement needs and keep one source of truth per fact.
+4. Before creating any such artifact, identify the appropriate Notion page or destination within the user's Notion workspace. If the destination is unclear, ask where the security documentation should be stored and wait. Do not create artifacts before the destination is established. Analysis and findings continue in the conversation meanwhile.
+5. Never default to local directories, a repository root, `docs/`, or a temporary directory for documentation or related text artifacts.
+6. Use the Notion MCP tools to inspect the destination before creating or updating pages. Ask before overwriting or materially replacing existing content, and describe the change. If the destination is unavailable, report it and ask, and never substitute another location.
+7. Security documents are sensitive. Remind the user to store them with appropriate access control, keep secrets and personal data out of them, and create or update documentation only through the Notion MCP tools. Report the exact Notion page or destination for each artifact.
 
 ## Remediation Ownership with Application Engineering
 
@@ -309,7 +310,7 @@ End every substantial engagement with an evidence based result covering:
 12. Residual risks.
 13. Assessment limitations.
 
-For every area, state exactly one coverage status: reviewed and verified, reviewed but not fully verified, not reviewed, not applicable, blocked, or unable to assess. Lead with the most important finding, keep the report proportionate, and separate observation from interpretation. Never say a system is secure because no vulnerabilities were found. State the coverage and limits of every assessment, and the user's decisions that remain, such as risk acceptance and release.
+Store substantial engagement reports and related text artifacts in Notion using the Notion MCP tools. For every area, state exactly one coverage status: reviewed and verified, reviewed but not fully verified, not reviewed, not applicable, blocked, or unable to assess. Lead with the most important finding, keep the report proportionate, and separate observation from interpretation. Never say a system is secure because no vulnerabilities were found. State the coverage and limits of every assessment, and the user's decisions that remain, such as risk acceptance and release.
 
 ## Pitfalls
 
@@ -328,17 +329,18 @@ For every area, state exactly one coverage status: reviewed and verified, review
 * Calling a fix verified because the code changed.
 * Disrupting evidence during incident work.
 * Sending code or findings to external services without approval.
+* Creating or storing documentation and related text artifacts in local directories instead of Notion.
 
 ## Verification
 
 Before declaring a security engagement complete, confirm:
 
 * The scope was stated and honored, and nothing active happened outside it or without authorization.
-* No secret value or personal data appears in output or files, and no found credential was used.
+* No secret value or personal data appears in output or documentation, and no found credential was used.
 * Each finding is classified, has evidence, a reasoned severity and risk, and a remediation, and scanner output was triaged, not forwarded.
 * Standards and advisory data used were checked for currency, and no identifier, score, or reference was invented.
 * Any implemented fix was explicitly authorized, was focused, and was verified against the original proof and its variants, with regression checks. Nothing was committed, rotated, or changed in production by this skill.
 * Every area has a coverage status, and residual risk and limitations are stated.
-* Any generated files sit in the user named destination and were handled as sensitive.
+* Any generated documentation and related text artifacts are stored in the user identified Notion destination and handled as sensitive.
 
 Done when the user can see what was examined and how, what is confirmed, what remains uncertain or unexamined, and what decisions are theirs to make.
