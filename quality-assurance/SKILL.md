@@ -22,7 +22,7 @@ The goal is justified confidence that a system works correctly, consistently, se
 * Requirements or acceptance criteria, or the user's confirmation of criteria this skill proposes. See Requirements Review.
 * Authority for the testing the request implies. See Operational Safety and Authorization.
 * Discover the tools actually available before choosing an approach: `terminal`, `process_manage`, `read_file`, `search_files`, `web_search`, `web_extract`, `vision_analyze`, `execute_code`, and, only where present, the browser tools such as `browser_exec`, `browser_cdp`, and `browser_dialog`. The browser tools are capability gated and may be absent. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere.
-* Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions and use its documented commands. Do not invent Notion MCP tool calls or procedures.
+* Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions. Do not invent Notion MCP tool calls or procedures.
 * Existing requirements, specifications, API and database documentation, test documentation, operational and user documentation, implementation records, and acceptance and completion reports must be searched for and read from Notion using the Notion MCP tools. All documentation, reports, traceability matrices, test plans, test results, defect reports, and other related text artifacts produced or maintained by this skill must be stored in Notion. Do not generate or maintain these artifacts in local directories.
 * Project tooling is discovered from the project itself, from its manifests, scripts, build files, and CI configuration. Never assume a framework or language.
 
@@ -244,7 +244,7 @@ Store QA reports and all related documentation and text artifacts in the authori
 * Accessing existing documentation from local directories instead of searching and reading the relevant Notion pages through the Notion MCP tools.
 * Generating or maintaining QA documentation, reports, traceability matrices, test plans, test results, defect reports, or related text artifacts in local directories instead of Notion.
 * Creating or modifying Notion pages without first inspecting relevant existing pages and confirming the authorized destination.
-* Inventing Notion CLI commands, page identifiers, database identifiers, or successful Notion operations.
+* Inventing Notion MCP tool calls, page identifiers, database identifiers, or successful Notion operations.
 
 ## Verification
 

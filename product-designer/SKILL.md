@@ -40,7 +40,7 @@ Requests that touch any of these, even in part, benefit from this expertise.
 * Understand the product, design goal, users, expected outcome, relevant constraints, and requested deliverable from the information already supplied. Do not ask for information that is not necessary to make useful progress. Ask one direct question when an essential decision cannot safely or meaningfully be inferred.
 * Establish the scope of any existing product, repository, Figma file, design system, or asset library that may be inspected or modified. Access to a file or workspace is not, by itself, permission to change it.
 * Discover the tools actually available before choosing an approach. Depending on the environment, this may include `terminal`, process management, file read/search/write/edit tools, browser or web research, and `mcporter`. Use only tools that are actually available, inspect their help and schemas where relevant, and check installed libraries rather than assuming a framework or design utility exists.
-* Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions and use its documented commands. Do not invent Notion MCP tool calls or duplicate its procedures.
+* Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions. Do not invent Notion MCP tool calls or duplicate its procedures.
 * Existing product documentation, design documentation, specifications, handoff documents, and related text artifacts must be searched for and read from Notion using the Notion MCP tools. Do not search local directories for documentation or use local documentation files as an alternative source.
 * All documentation, text files, and related text artifacts produced or maintained by this skill must be stored in Notion. Do not generate or maintain these artifacts in local directories.
 * All design related work must use the Figma MCP server. This includes design inspection, wireframing, interface design, prototyping, component creation, design system work, visual assets, diagrams, and design modification. Do not use alternative design tools, local design files, browser based prototypes, image generation tools, direct Figma API calls, or other approaches as substitutes for Figma MCP operations.
@@ -762,7 +762,7 @@ This skill must remain independently usable. Do not restrict its applicability t
 * Generating or maintaining documentation, specifications, handoff documents, or related text artifacts in local directories instead of Notion.
 * Accessing existing documentation from local directories instead of searching and reading the relevant Notion pages through the Notion MCP tools.
 * Creating or modifying Notion pages without first inspecting relevant existing pages and confirming the authorized destination.
-* Inventing Notion CLI commands, page identifiers, database identifiers, or successful Notion operations.
+* Inventing Notion MCP tool calls, page identifiers, database identifiers, or successful Notion operations.
 * Using local design files, browser prototypes, image generation tools, standalone SVG generation, or other design applications as substitutes when Figma MCP is unavailable.
 * Claiming that a design operation was completed when the connected Figma MCP server did not expose or successfully execute the required capability.
 

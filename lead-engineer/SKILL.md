@@ -1795,7 +1795,7 @@ Create documentation appropriate to the engineering work.
 
 All engineering documentation and related text artifacts must be created and maintained in Notion.
 
-Use the Notion MCP tools for all Notion operations and follow the instructions in that skill. Do not duplicate Notion MCP usage or procedures in this skill.
+Use the Notion MCP tools for all Notion operations and follow their tool instructions. Do not duplicate Notion MCP usage or procedures in this skill.
 
 Documentation must:
 
@@ -2406,15 +2406,15 @@ Do not interpret an existing Notion workspace, previously used page, database, o
 
 Never silently select or substitute a destination.
 
-### 22.2 Notion Skill Usage
+### 22.2 Notion MCP Usage
 
 Use the Notion MCP tools for all Notion operations.
 
 Use the Notion MCP tools before performing Notion operations.
 
-All instructions required for working with Notion pages are contained in that skill. Do not duplicate its CLI usage, commands, procedures, or technical explanations in this skill.
+All instructions required for working with Notion pages are provided by the Notion MCP tools. Do not duplicate their tool usage, procedures, or technical explanations in this skill.
 
-Do not invent Notion commands, APIs, capabilities, or procedures.
+Do not invent Notion MCP tool calls, APIs, capabilities, or procedures.
 
 If the Notion MCP tools are unavailable or Notion operations cannot be performed, report the limitation and ask the user how to proceed.
 

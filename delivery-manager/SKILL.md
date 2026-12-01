@@ -1506,7 +1506,7 @@ Before creating or updating documentation:
 6. Apply the change using Notion MCP tools.
 7. Verify the resulting page and content.
 
-Do not invent Notion commands, APIs, page identifiers, or tool capabilities.
+Do not invent Notion MCP tool calls, APIs, page identifiers, or tool capabilities.
 
 Use the Notion MCP tools for supported operations.
 

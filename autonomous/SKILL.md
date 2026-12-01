@@ -197,7 +197,7 @@ Do not interpret a request for review, critique, analysis, or recommendations as
 
 All documentation, reports, research notes, and other text artifacts related to an initiative must be created, accessed, and maintained in Notion. This includes any text files or other textual deliverables produced as part of the work. Do not create or store these artifacts in local directories.
 
-Use the Notion MCP tools for all Notion operations. Read and follow the tool instructions. Do not duplicate its CLI commands, APIs, authentication procedures, or operational details in this skill.
+Use the Notion MCP tools for all Notion operations. Read and follow the tool instructions. Do not duplicate Notion MCP tool usage, procedures, or operational details in this skill.
 
 Before creating, accessing, or modifying initiative documentation in Notion, establish that the user has authorized the relevant Notion page or database destination. If the destination has not been identified or authorized, ask the user which Notion page or database to use and wait before performing the operation.
 

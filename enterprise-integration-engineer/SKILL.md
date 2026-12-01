@@ -1612,7 +1612,7 @@ Do not claim an operational guarantee that the system does not actually provide.
 
 Store all documentation and text artifacts related to integration work in Notion using the Notion MCP tools.
 
-1. Use the Notion MCP tools before performing Notion operations. Use available Notion MCP tools. Do not invent Notion MCP tool calls, authentication procedures, or unsupported capabilities.
+1. Use the Notion MCP tools before performing Notion operations. Use available Notion MCP tools. Do not invent Notion MCP tool calls or unsupported capabilities.
 2. Identify the intended Notion destination for the current project or integration.
 3. Search the accessible Notion workspace for relevant existing pages before creating new pages.
 4. Prefer updating an appropriate existing page over creating duplicate pages.
