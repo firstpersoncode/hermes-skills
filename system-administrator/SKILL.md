@@ -253,6 +253,18 @@ It does not own product definition, application business logic, frontend or back
 * Inventing recovery targets, SLOs, windows, or prices.
 * Drifting into application fixes or project planning.
 * Creating or storing documentation and related text artifacts in local directories instead of Notion.
+* Notion MCP rate-limits after repeated failed calls. Batch updates into a single well-formed call. If `update_content` fails to match, fetch the page and compare rendered vs typed text (escaped characters, link-wrapped paths) before retrying. Do not brute-force retries — wait for the rate limit to clear.
+* Silent fallback chains in config/secrets (env var → file → config → demo): use a single source of truth and fail fast if it is missing. A missing config should stop the service, not silently use stale defaults.
+* Never store database passwords or credentials in committed config files (data-sources.json, initial-data-sources.conf, docker-compose.yml). Use `savePassword: true` and let the tool prompt on first use, or reference environment variables. Passwords belong in the tool's encrypted store or a secret manager, never in git.
+* Bind all service ports to 127.0.0.1 (loopback) in compose.yaml. Only the gateway (nginx) should be the external entry point. Services without direct host ports (database UIs, admin tools) must be reachable only through nginx proxy_pass. Verify with curl that direct ports are unreachable.
+* Use a single Redis instance per project. Separate purposes via DB indices or key prefixes, not separate containers. Multiple Redis instances waste resources and complicate backup/monitoring.
+* When adding a new service to an existing compose stack, remove conflicting containers from prior project names before starting. Container names are hardcoded via `container_name` and persist across project renames.
+* Docker Compose gateway patterns (folder layout, port binding, nginx routing, CloudBeaver, Redis) are documented in `references/docker-compose-gateway.md`.
+* nginx `proxy_pass` trailing slash determines whether the location prefix is stripped. A service configured for a sub-path (e.g., CloudBeaver with `ROOT_URI=/cloudbeaver/`) needs `proxy_pass http://upstream;` (no trailing slash) so the full URI reaches the backend. Mismatch causes "No route matched" or 404.
+* Services that generate absolute-path redirects (e.g., Redash → `/login`) CAN be served under a path prefix (`/redash/`) by setting the `SCRIPT_NAME` environment variable (e.g., `SCRIPT_NAME=/redash` in compose). Gunicorn reads `SCRIPT_NAME` from the environment and sets it in the WSGI environ, making the app generate correct prefixed URLs. With `SCRIPT_NAME` set, use `proxy_pass http://upstream;` (no trailing slash) so the full path reaches gunicorn (gunicorn requires the path to start with SCRIPT_NAME). No `proxy_redirect` or `sub_filter` needed.
+* Do NOT use `proxy_set_header SCRIPT_NAME /redash` — gunicorn does not convert HTTP headers to WSGI environ variables. Use the environment variable instead.
+* Distinguish genuine blockers from optional work. Only flag items as blockers when they actually prevent progress. Optional enhancements (log source selection, secret rotation for dev, gateway restart for non-CLI users) are not blockers — list them as remaining work, not blockers. The user's environment and dev credentials are their domain; do not present missing production credentials as a blocker for local dev work.
+* Be direct and honest about status. Do not present the same item as both a blocker and not-a-blocker in the same session. When the user asks "what's next" or "what are your blockers," consult the actual Notion documentation rather than relying on self-generated context that may be contradictory.
 
 ## Verification
 

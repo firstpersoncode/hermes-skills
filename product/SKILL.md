@@ -2287,6 +2287,8 @@ For documentation operations:
 16. Verify that the intended content was successfully saved in Notion before reporting completion.
 17. Never claim successful Notion creation or modification without confirmation from the actual tool result.
 
+**Destination shorthand:** When the user authorizes a destination with shorthand such as "under subpage", "under the project page", or "as a child of <page>", interpret it as creating the new page as a child of the identified project parent page in Notion (not a sibling, not a database row, and not a local file). Confirm the chosen title before creating. If more than one project parent page is plausible, ask which one.
+
 ## **Product Communication and Handoff Quality**
 
 Product outputs must be understandable to their intended recipients.
@@ -2499,6 +2501,7 @@ Do not prescribe mandatory upstream or downstream dependencies, fixed specialist
 - Creating documentation or related text artifacts outside Notion.
 - Creating or modifying Notion content without an explicitly authorized destination.
 - Overwriting existing Notion documentation without inspecting its structure and relationships or obtaining approval.
+- Treating a user's tool analogy (e.g., "like phpMyAdmin") as a confirmed requirement rather than a hypothesis about desired shape; offer 2-3 concrete interpretations and confirm scope before defining requirements.
 
 ## **Completion and Quality Verification**
 

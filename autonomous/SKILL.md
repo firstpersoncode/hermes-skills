@@ -836,6 +836,26 @@ Do not conceal unresolved disagreements or force a single recommendation when ev
 
 Do not claim that a profile, skill, agent state, or response was verified when the relevant inspection did not succeed.
 
+### Inferring a Target Agent's Profile From Its Name
+
+Do not infer a Hermes profile from a terminal name, address, or agent kind. Inspect the live terminal with `hc get <target>` and confirm its argv contains the intended `-p <profile>` before treating it as that profile.
+
+### Gating Sends on a Status Value `hc` Does Not Accept
+
+`hc send --if` accepts only `idle` or `working`. A terminal reporting `done` is not accepted and the send is skipped with a status mismatch. When the target is `done`, send without `--if` (or otherwise handle the mismatch) instead of retrying the same gated command.
+
+### Relying on a Removed Kanban Authorization Tool
+
+`kanban_allowed_profiles` is no longer available. Verify a target profile's eligibility using `hermes kanban assignees --json` on the active board and confirming `on_disk: true`; fail closed when the data is unavailable or ambiguous.
+
+### Spawning to Confirm Already-Measured Gaps
+
+Do not spawn collaborators to verify a gap you have already measured with a direct tool call or command. Run the measurement first; if it yields a clear result, report it and propose, rather than recruiting agents to re-confirm. Reserve spawning for genuine independent reasoning, not redundant confirmation.
+
+### Propagating Credentials Across Profiles Without Authorization
+
+Do not copy OAuth tokens or other credentials from one Hermes profile's `mcp-tokens/` store into another without explicit authorization. Per-profile MCP repair may add server definitions (the mandate requires all profiles to carry the four MCPs), but credential values must be authenticated per profile via the supported workflow or explicitly authorized as shared. Silent duplication creates a shared identity/revocation point that no single profile owns.
+
 ---
 
 # Completion Verification
