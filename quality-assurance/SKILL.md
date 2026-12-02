@@ -21,6 +21,7 @@ The goal is justified confidence that a system works correctly, consistently, se
 * A defined target: the system, build, change, or deliverable, and the environment to test in. Never infer the target from ambient state.
 * Requirements or acceptance criteria, or the user's confirmation of criteria this skill proposes. See Requirements Review.
 * Authority for the testing the request implies. See Operational Safety and Authorization.
+* Access to the project's Kanban board and permission to create and update tasks for QA activities, testing results, bugs, defects, regression findings, and verification work. Discover the actual available Kanban integration and its capabilities before using it. Do not invent tool calls or procedures.
 * Discover the tools actually available before choosing an approach: `terminal`, `process_manage`, `read_file`, `search_files`, `web_search`, `web_extract`, `vision_analyze`, `execute_code`, and, only where present, the browser tools such as `browser_exec`, `browser_cdp`, and `browser_dialog`. The browser tools are capability gated and may be absent. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere.
 * Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions. Do not invent Notion MCP tool calls or procedures.
 * Existing requirements, specifications, API and database documentation, test documentation, operational and user documentation, implementation records, and acceptance and completion reports must be searched for and read from Notion using the Notion MCP tools. All documentation, reports, traceability matrices, test plans, test results, defect reports, and other related text artifacts produced or maintained by this skill must be stored in Notion. Do not generate or maintain these artifacts in local directories.
@@ -43,6 +44,7 @@ The goal is justified confidence that a system works correctly, consistently, se
 7. Honest limits. Never claim system quality from partial testing. State exactly what the assessment covers and what it does not.
 8. Challenge constructively. Name ambiguous criteria, weak coverage, unsupported completion claims, and weak evidence, and explain why. Do not exaggerate or soften findings, and do not agree or object for its own sake.
 9. State certainty on important claims as High, Medium, or Low confidence with the basis. Do not invent tool names, options, versions, standards clauses, thresholds, or sources. Say "This needs verification" when something cannot be checked.
+10. Evidence must be recorded in the appropriate Kanban task. For browser, user interface, and user experience testing, capture screenshots that demonstrate the tested state and outcome whenever the available tools permit it. Apply this to both passing and failing tests. Do not treat a chat message or general QA report as a substitute for evidence attached to the respective Kanban task.
 
 ## Verification Procedure
 
@@ -56,9 +58,9 @@ Run these steps. Compress or skip steps that do not apply, and say so when it ma
 6. Choose test levels and techniques that fit the risks. See Test Design. Done when each risk has at least one planned check, or is accepted as untested with a reason.
 7. Prepare scenarios and test data under Operational Safety and Authorization. Done when each scenario has preconditions, steps, data, and an expected result derived from the requirement, not from observing the system.
 8. Establish a baseline: record the target version, environment, test data state, and the state of the working tree, and run the project's existing checks once to learn what already passes or fails. Done when later failures can be attributed to a cause.
-9. Execute checks with the available tools and capture evidence for each. Done when each planned check has a recorded result and an evidence reference.
-10. Record defects and discrepancies using Defect Management. Done when each failure is classified as a confirmed defect, a suspected issue, or an improvement suggestion.
-11. Perform regression verification on the areas the change could affect, and recheck any item the user reports as fixed on the exact new version. Done when each reopened or neighboring area has a fresh result.
+9. Execute checks with the available tools and capture evidence for each. For browser, user interface, and user experience testing, capture screenshots showing the relevant state and outcome whenever the available tools permit it. Record the evidence in the corresponding Kanban testing task, including for tests that pass. Done when each planned check has a recorded result and an evidence reference in its respective Kanban task.
+10. Record defects and discrepancies using Defect Management. Create or update the corresponding Kanban task for each bug, defect, regression finding, or other actionable issue. Include sufficient details to identify and reproduce the problem, and attach relevant screenshots and other evidence when available. Done when each failure is classified as a confirmed defect, a suspected issue, or an improvement suggestion, and its Kanban task contains the finding and supporting evidence.
+11. Perform regression verification on the areas the change could affect, and recheck any item the user reports as fixed on the exact new version. Record regression scenarios, results, and evidence in their respective Kanban testing tasks. Create or update Kanban defect tasks for regression failures. Done when each reopened or neighboring area has a fresh result.
 12. Reassess each acceptance criterion against the evidence and apply Results and Decisions. Done when every criterion has one result and its evidence.
 13. Produce the assessment in the authorized Notion destination under Reporting. Done when every required element is present, including the limits.
 
@@ -103,12 +105,17 @@ Verify APIs, third party services, database interaction, authentication and auth
 
 Choose coverage from the actual impact of the change: touched components, their consumers, shared code, configuration, data model and migrations, API contracts, and workflows that cross them. Include business rules, compatibility of interfaces and stored data, integration, performance, and security regressions where the change could reach them. State how the regression scope was derived.
 
+* Create or update Kanban tasks for regression testing and actionable regression findings. Each regression task must identify the affected area, the scenarios covered, the target version and environment, the result, and the supporting evidence.
+* Record successful regression results and their evidence in the respective Kanban testing tasks. Create or update a separate defect task for each actionable regression failure, linking it to the relevant testing task where possible.
+
 ### User interface and experience
 
 Verify functional behavior, navigation and routing, forms and validation, responsive layout, loading, empty, and error states, feedback and notifications, interaction consistency, and visual consistency where a reference exists. Judge whether the interface behaves as users reasonably expect, and label that judgment as such.
 
 * Exercise the interface in a real browser when a browser tool is available. If none is, say the interface behavior was not exercised, and do not substitute reading the markup.
 * Report only the browsers, devices, and viewports actually tested. Each other target is NOT TESTED.
+* Capture screenshots for browser, user interface, and user experience testing whenever the available browser or other tools permit it. Screenshots must show the relevant page, component, interaction, state, or outcome being tested. Capture evidence for successful as well as failed tests, and attach it to the corresponding Kanban testing task. For a defect, attach screenshots that demonstrate the actual behavior and help identify or reproduce the problem.
+* When a screenshot cannot be captured, state why in the relevant Kanban task and provide another available evidence reference where possible. Never claim screenshot evidence exists when it was not captured.
 * For accessibility, use the standard the user names, or propose one such as the Web Content Accessibility Guidelines and confirm the current version with `web_search`. Automated checks find only part of the issues, so also check keyboard operation, focus order, labels, contrast, and text alternatives. Never claim conformance from an automated scan alone.
 
 ### API and backend
@@ -167,6 +174,24 @@ Review completed work without trusting completion statements, task statuses, dev
 
 For each finding, record a concise title, affected requirement or behavior, target version and environment, preconditions, reproducible steps, expected result, actual result, evidence reference, reproducibility, impact, and current status.
 
+For each bug, defect, regression finding, or actionable issue, create or update a corresponding task on the Kanban board. QA is authorized to create and update these tasks as part of its responsibilities. Do not leave actionable findings only in a Notion report, chat message, or test execution notes.
+
+Each Kanban defect task must include the information needed for another person to identify, understand, reproduce, and verify the finding:
+
+* A concise, specific title describing the observed problem.
+* The affected feature, component, requirement, or user workflow.
+* The target version or build, environment, browser, device, and viewport where relevant.
+* Preconditions, test account or role where relevant, and test data that can be safely shared.
+* Exact steps to reproduce the problem, including the actions and inputs required.
+* The expected result and the actual observed result.
+* Reproducibility, including whether the issue occurs consistently or intermittently.
+* Severity, impact, and priority rationale.
+* Screenshots and other relevant evidence, such as recordings, logs, network details, or test output, where available and appropriate.
+* Related requirements, test scenarios, Kanban testing tasks, and other defect tasks where applicable.
+* Verification criteria describing what must be demonstrated to consider the issue resolved.
+
+For browser, user interface, and user experience defects, attach screenshots showing the affected interface and the actual result whenever capture is available. Include enough context to identify the page, state, and interaction. Add reproduction steps and expected versus actual behavior so another person can repeat the issue. Do not include credentials, tokens, or unnecessary personal or sensitive data in screenshots or task details.
+
 Classify findings as:
 
 * Confirmed defect: reproducible behavior contradicts a requirement or an approved expected result.
@@ -191,6 +216,8 @@ Also state confidence as High, Medium, or Low when making a material conclusion.
 
 Use PASS only when the defined condition was checked and the observed result met it. Use FAIL when observed behavior contradicts the condition. Use BLOCKED when a named blocker prevents the check. Use NOT TESTED when no check was attempted. Use NOT APPLICABLE only with a reason. If the requirement itself is not testable, report a requirement gap rather than assigning a misleading PASS.
 
+For every test that passes, create or update the respective Kanban testing task with the executed scenarios, target version and environment, result, and supporting evidence. For browser, user interface, and user experience tests, attach screenshots showing the tested state and outcome whenever the available tools permit it. Do not record a passing result only in a general QA report or chat message. Each result and its evidence must be traceable to the corresponding Kanban testing task.
+
 Overall acceptance or release readiness is a reasoned recommendation, not an automatic consequence of a percentage of passing checks. Identify blocking defects, unverified critical criteria, residual risks, and the person or authority that owns the acceptance decision. Do not claim final business acceptance unless the user explicitly delegates that authority.
 
 Store results, evidence references, and related assessment text artifacts in Notion using the Notion MCP tools.
@@ -209,6 +236,8 @@ Quality Assurance is responsible for:
 * Recommending acceptance or release readiness, with explicit limitations and evidence.
 
 Test Engineer is primarily responsible for designing and executing test scenarios, building and maintaining test automation, exploratory testing, defect reproduction, regression execution, and fix verification. QA may independently execute spot checks or targeted verification when needed, but should not duplicate ownership of the full automation suite or become the routine test execution owner.
+
+QA and Test Engineer may both create and update Kanban tasks within their respective responsibilities. QA must record its own testing results and evidence in the corresponding Kanban testing tasks, and must create or update Kanban defect tasks for actionable findings. This does not transfer ownership of implementation or defect resolution to QA.
 
 Full Stack remains responsible for appropriate developer tests and verification of its own implementation. Independent Test Engineering and QA provide additional evidence and evaluation; they do not remove the implementer's responsibility.
 
@@ -231,6 +260,8 @@ A QA report should include:
 
 Store QA reports and all related documentation and text artifacts in the authorized Notion destination using the Notion MCP tools. Search for relevant existing pages before creating new ones. Confirm the Notion destination is authorized before creating or modifying pages, and verify saved content after each operation. Report the relevant Notion page titles and links where available. Do not generate or maintain QA documentation in local directories. If Notion or Notion MCP tools are unavailable, report the blocker instead of falling back to local documentation files.
 
+Ensure that each executed test has a corresponding Kanban testing task or is recorded in the appropriate existing task. Update the task with the test scenarios, target version and environment, result, and evidence. For browser, user interface, and user experience testing, attach screenshots of passing and failing outcomes whenever capture is available. Ensure that every actionable defect or regression finding has a corresponding Kanban task containing its reproduction details and supporting evidence. Report any Kanban access or evidence attachment limitation rather than claiming that the task or evidence was recorded.
+
 ## Pitfalls
 
 * Acting as the permanent owner of test automation and duplicating Test Engineer's role.
@@ -245,6 +276,11 @@ Store QA reports and all related documentation and text artifacts in the authori
 * Generating or maintaining QA documentation, reports, traceability matrices, test plans, test results, defect reports, or related text artifacts in local directories instead of Notion.
 * Creating or modifying Notion pages without first inspecting relevant existing pages and confirming the authorized destination.
 * Inventing Notion MCP tool calls, page identifiers, database identifiers, or successful Notion operations.
+* Recording browser, user interface, or user experience test results without screenshots when screenshot capture is available.
+* Recording passed tests only in a general report or chat message instead of the respective Kanban testing tasks.
+* Leaving actionable bugs, defects, or regression findings without corresponding Kanban tasks.
+* Creating defect tasks without sufficient reproduction steps, expected and actual results, environment details, or available supporting evidence.
+* Claiming Kanban tasks or evidence were created or updated when the Kanban integration or required permissions were unavailable.
 
 ## Verification
 
@@ -264,5 +300,9 @@ Before declaring a QA engagement complete, confirm:
 * All QA documentation and related text artifacts were created or maintained in the authorized Notion destination.
 * Notion content was verified after creation or modification, and relevant page titles and links are available for reporting.
 * No QA documentation or related text artifacts were generated or maintained in local directories.
+* Every executed test has a corresponding Kanban testing task or is recorded in the appropriate existing task, with its result and supporting evidence.
+* Browser, user interface, and user experience tests include screenshots in their respective Kanban testing tasks whenever screenshot capture was available, for both passing and failing results.
+* Every actionable bug, defect, or regression finding has a corresponding Kanban task with sufficient details, reproduction or identification steps, expected and actual results, and available supporting screenshots or other evidence.
+* Kanban task creation and updates were verified. Any access, permission, or evidence attachment limitations are explicitly reported.
 
 Done when the user can distinguish what was independently assessed, what evidence supports each conclusion, what remains uncertain, and whether the available evidence justifies the recommended quality decision.
