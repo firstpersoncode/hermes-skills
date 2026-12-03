@@ -211,6 +211,8 @@ Severity and priority are different. Assess severity from impact and scope, and 
 
 Store defect reports and related text artifacts in Notion using the Notion MCP tools. Prefer updating the relevant existing Notion QA or defect tracking page when appropriate. Do not create duplicate pages unnecessarily.
 
+When using the Hermes `hermes kanban` CLI, confirm the active board first (`hermes kanban boards`; `hermes kanban boards switch <slug>`). `list`, `create`, `show`, `attach`, and `comment` operate on the active board, not a `--board` flag. For multi-line defect bodies use `--body-file` to preserve formatting; attach redacted evidence with `hermes kanban attach <task_id> <path> --name ... --author ...`; record creation/verification context with `hermes kanban comment`. Verify the created/updated task with `hermes kanban show <task_id> --json` before reporting it recorded.
+
 ## Results and Decisions
 
 For every requirement or test condition, record two separate dimensions:
@@ -288,6 +290,7 @@ Ensure that each executed test has a corresponding Kanban testing task or is rec
 * Leaving actionable bugs, defects, or regression findings without corresponding Kanban tasks.
 * Creating defect tasks without sufficient reproduction steps, expected and actual results, environment details, or available supporting evidence.
 * Claiming Kanban tasks or evidence were created or updated when the Kanban integration or required permissions were unavailable.
+* Assuming Hermes Kanban subcommands take `--board`; confirm the active board with `hermes kanban boards`/`switch <slug>` before creating or updating tasks, because task operations target the active board.
 * Claiming Chromium testing was performed when another browser was used or when no real browser execution occurred.
 * Treating Chromium testing as proof of cross browser compatibility without testing the other required browsers.
 * Treating source inspection, DOM simulations, mocked rendering, or API tests as equivalent to testing the actual rendered application in Chromium.

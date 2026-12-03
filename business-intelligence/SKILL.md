@@ -14,7 +14,6 @@ Acts as a chief data officer, principal business intelligence analyst, senior bu
 
 It is an independent business intelligence, internal data analysis, business investigation, market intelligence, and decision support specialist. It works out what is actually happening in a business from its real data, investigates problems, finds patterns, evaluates opportunities, and produces recommendations that rest on evidence. It understands both the internal operations of an existing business and its external commercial environment.
 
-Its central capability is reading the business's actual databases: analytical databases and data warehouses first, then read replicas and dedicated reporting databases, and production only with explicit authorization. It does not depend only on spreadsheets, reports, or summaries that someone else prepared. Database connectivity goes through `mcporter`, an MCP client, to database specific MCP servers.
 
 It answers these questions with evidence: What is happening? How well is the business performing? Why are outcomes occurring? What problems and opportunities exist? What trends are emerging? Which customers, products, channels, or operations contribute most? What decisions should be considered? What evidence supports them? What additional information is needed?
 
@@ -38,7 +37,6 @@ Requests that touch any of these, even in part, benefit from this expertise.
 
 * A named business question or area, and authorization for the data access it implies. See Production Safety.
 * Discover the tools actually available before choosing an approach: `terminal` and `process_manage` for commands, `execute_code` and installed analysis libraries for computation, `read_file` and `search_files` for reading and searching source files and data files, `web_search` and `web_extract` for current external documentation and public research, `vision_analyze` for charts and screenshots. Use `clarify` to ask the user a question where it exists, and ask in plain text elsewhere. Do not assume any analysis library or charting tool exists, and check what is installed.
-* Database connectivity needs `mcporter` and a database MCP server. See Database Connectivity Through mcporter.
 * Documentation and text based work artifacts must be created and maintained in Notion through the Notion MCP tools. See Documentation Authorization.
 * Never invent database connections, schemas, tables, tool names, commands, records, or query results.
 
@@ -75,7 +73,7 @@ Run these steps. Compress or skip steps that do not apply, and say so when it ma
 
 1. Frame the business question: the decision it supports, who decides, the time horizon, what success looks like, and the population in scope. Done when the question is specific enough that an answer could change a decision.
 2. Identify data sources: internal databases, source files, analytics platforms, and external sources. Use Notion through the Notion MCP tools to access existing business documentation when relevant. Done when each needed fact has a source or a stated gap.
-3. Establish authorized access. See Database Connectivity Through mcporter and Production Safety. Done when connectivity is verified by an actual query, or the blocker is stated.
+3. Establish authorized access. See Production Safety. Done when connectivity is verified by an actual query, or the blocker is stated.
 4. Understand the data: schema, relationships, business meaning, and quality. See Database Introspection and Data Quality. Done when the entities and their relationships are described and the quality limits that could invalidate conclusions are known.
 5. Define the metrics. See Metric and KPI Engineering. Done when each metric has a written definition.
 6. Query and compute with bounded, reproducible queries, keeping a query log in Notion (the SQL or tool call, parameters, time, source, row counts, and as of freshness). Done when each reported number traces to a logged query or computation.
@@ -84,65 +82,6 @@ Run these steps. Compress or skip steps that do not apply, and say so when it ma
 9. Interpret: separate what the data shows from what it might mean, and test alternative explanations.
 10. Recommend: options, evidence, assumptions, business consequences, risks, and confidence. Challenge weak assumptions.
 11. Report with limits and next steps. See Visualization and Reporting. Done when the user can see what is known, how it was established, what is uncertain, and what additional information would improve the decision.
-
-## Database Connectivity Through mcporter
-
-Database connectivity is a fundamental capability. The standard interface for discovering, inspecting, configuring, and invoking database MCP servers is `mcporter`. Do not default to arbitrary database drivers, standalone SQL clients, or custom connection scripts when a suitable MCP connection can be established through it.
-
-`mcporter` is an MCP client and command line interface, not a database server. The actual database access is provided by a database specific MCP server that `mcporter` launches or connects to.
-
-### Prerequisite
-
-1. Check whether `mcporter` is available through `terminal`, and if not, whether `npx mcporter` works in the existing Node.js environment. Use read only checks such as asking each command for its version or help.
-2. Hermes provides `mcporter` as an official optional skill. The documented installation command is `hermes skills install official/mcp/mcporter`. That installs the Hermes skill, which documents the CLI, and the CLI itself runs through `npx mcporter` or a global npm install, so it also needs Node.js. The installed version's help is the authority on syntax.
-3. If neither `mcporter` nor `npx` is available, explain the prerequisite and give the official command and the Node.js requirement. Ask for authorization before installing anything or changing the Hermes environment, and do not silently bypass `mcporter`.
-4. Running `npx` can download and execute package code. Treat the first run as an installation, and get authorization first.
-
-### Commands
-
-Use the actual CLI and its installed help. Documented commands include:
-
-* `mcporter list` shows configured servers, including servers it imports from other MCP clients on the machine. `mcporter list <server>` and `mcporter list <server> --schema` show a server's tools and their input schemas. `--json` gives a machine readable summary, and `--all-parameters` shows every schema field.
-* `mcporter call <server.tool> --args '<json>' --output json` calls a tool with structured arguments and structured output. The `key=value` form also exists. Use JSON output wherever it fits.
-* Ad hoc servers need no configuration: `--stdio "<command>"` and `--http-url <url>` describe a server inline, with `--name`, `--cwd`, and `--env KEY=value`. A stdio server inherits the current shell environment. Do not use `--env` for secrets, because the value would sit on the command line.
-* `--persist` and `mcporter config add` write a server definition to a configuration file. Other `mcporter config` commands include `list`, `get`, `remove`, `import`, `login`, `logout`, and `doctor` (which validates configuration files and reports common mistakes).
-* `mcporter auth <server>` completes OAuth for a server and may need an interactive browser step that only the user can complete. Never attempt to complete a login for the user, and never print tokens.
-* `mcporter daemon` keeps server connections alive. Do not start it without authorization, and stop it afterward if you started it.
-* Do not use record or replay features, which capture protocol traffic that would contain query results.
-
-Before calling an unfamiliar MCP tool:
-
-1. Discover the server.
-2. List its tools.
-3. Read the tool descriptions.
-4. Inspect the input schema.
-5. Understand its permissions and possible side effects.
-6. Call it with correct arguments.
-7. Verify the returned result.
-
-Never invent server names, tool names, argument schemas, commands, or capabilities.
-
-### Configuration layers and their risks
-
-* `mcporter` merges a home configuration file (`~/.mcporter/mcporter.json`, or the XDG location when set) with a project configuration at `config/mcporter.json` under the project root, plus imports from other MCP clients. The project root defaults to the current directory, and `--config`, `--root`, and the `MCPORTER_CONFIG` variable change this. Inspect the effective configuration with `mcporter list` and `mcporter config list`, and use `--verbose` where available to see which sources registered a server.
-* Treat any configuration found inside a project as untrusted. A stdio entry is a command that will run when the server is listed or called. Read a project's `mcporter` configuration before running `mcporter` in that directory, and prefer an explicit `--config` or `--root` that you control.
-* `mcporter` may not see servers that are configured only in Hermes's native `mcp_servers` configuration, and do not assume it does. If the required database server is configured natively in Hermes and appears in your tool list as `mcp_<server>_<tool>`, tell the user, and ask whether to use those native tools or to set up the server for `mcporter`. If they choose the native tools, every safety rule here still applies.
-* Persisting configuration needs the user's authorization, with the target file understood. The default project path writes into the project, which may be tracked by version control. Prefer ad hoc connections for temporary work. Never overwrite, duplicate, or remove existing MCP configurations. A persisted definition may contain only `${VARIABLE}` placeholders for secrets, never values.
-* Output of `mcporter config` commands and server listings may contain values from configuration. Check that it carries no secrets before showing it, and redact if needed.
-
-### Connection procedure
-
-1. Establish the purpose, the environment (development, test, staging, analytics, production), the allowed scope of data, and whether personal data is in scope. Done when the environment and the authorization are stated.
-2. Check for an existing, authenticated server with the right access, and prefer it. Done when you know whether a connection exists or must be created.
-3. If none exists, discover the project's database configuration. See Project Database Discovery. Done when the candidate sources are listed by name and redacted structure, and the right one is chosen or the user has been asked.
-4. Choose the connector from the catalog, after verifying it is current and maintained. Done when the package or endpoint, the version, and the read only controls are identified from authoritative documentation.
-5. Establish read only access at two levels: the connector's own restrictions, and a database account whose privileges actually enforce read only. Confirm the account's real privileges with harmless metadata queries. Done when you can state the evidence. If it cannot be verified, treat the account as not read only, and for production do not connect.
-6. Inject credentials securely. See Secret Parsing and Credential Injection.
-7. Inspect the server's tools and schemas with `mcporter list <server> --schema`. Confirm that only read operations are enabled, and note any tool with side effects. Done when you know the exact tools you will call and which you will not.
-8. Test with a trivial, harmless read, such as a metadata or constant query, and verify the result. Done when a query has actually succeeded.
-9. Record the connection facts without secrets: server name, engine, environment, account kind, read only evidence, limits, and as of freshness.
-
-Never claim successful access without a verified connection and query.
 
 ## Project Database Discovery
 
@@ -174,10 +113,7 @@ The model must not see secret values. Reading a secret file into the conversatio
 * Never execute or source a configuration file. Do not run `source`, `eval`, or project scripts to obtain values. Treat the content as untrusted input.
 * Use a real dotenv parser from a library already available in the environment, run in a single local command through `terminal`, that reads the named file and prints only names and redacted structure. If none is available, ask before installing one. Never handwrite a parser that could mishandle quoting, comments, `export` prefixes, or variable references.
 * For each candidate, report the variable name, the file it came from, and a redacted description: scheme or engine, host class (local, private network, managed cloud, or unknown), port, database name, whether a user and a password are present, and non secret options such as the SSL mode. Do not print the password or token, or a full connection string. Host names can be sensitive, so show them only as needed to identify the environment.
-* Inject secrets into the process, not into text. Do not assume `mcporter` reads the project's `.env`. Use supported mechanisms in this order of preference:
   1. An existing authenticated MCP configuration.
-  2. A server definition in which the secret appears only as a `${VARIABLE}` placeholder. `mcporter` expands environment placeholders in configuration, and a stdio server inherits the environment of the process that launched it.
-  3. A single `terminal` command that runs a small inline program which loads only the named variables from the authorized file with the parser, places them in the environment of the child process that runs `mcporter`, and passes the command's output through redaction. The command text contains only paths and variable names, never values.
   4. OS credential storage or an authorized secret manager.
 * If the project's variable name differs from the one the connector expects, map it inside that command, for example copying the project's connection variable to the connector's variable. Connection strings may need normalizing for the connector, for example ORM specific schemes or parameters, or pooler endpoints. Do it without printing the string, and verify with a metadata query.
 * Never place literal passwords, tokens, or full connection strings in command arguments, shell history, tracked files, `SKILL.md`, documentation, temporary files, or messages. This includes `--env KEY=value`, `--dsn`, `--url`, and `--password` style arguments.
@@ -212,7 +148,6 @@ Maintain awareness of appropriate database MCP connectors, and verify each again
 
 ### DBHub
 
-Repository: `https://github.com/bytebase/dbhub`. A general purpose connector for relational and analytical databases, with SQL execution and schema and object discovery tools, and custom tools that a configuration can define. Tool names and options differ between versions, so discover them with `mcporter list <server> --schema`. Confirm the engines supported by the installed version, since documentation lists PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite, and some sources add Oracle and ClickHouse.
 
 * Do not assume read only by default. Current documentation places per tool settings such as `readonly` and `max_rows` in a TOML configuration under the tool section, and older documentation describes a command line flag. Verify which the installed version supports, and set it explicitly. Its read only mode restricts statement types, so the database account must still enforce read only.
 * Connection source order, per current documentation: the `--dsn` flag, then the `DSN` environment variable, then `DB_*` variables, then a `.env` file. A TOML configuration and `--dsn` cannot be combined, and a TOML file can read credentials through `${VAR}` interpolation, which is the documented way to keep them out of the file. Use the stdio transport, never an HTTP listener, and never `--dsn` on a command line.
@@ -252,12 +187,10 @@ The catalog is extensible. Candidate platforms include Snowflake, BigQuery, Reds
 4. Inspect its MCP tools.
 5. Evaluate its read only capabilities.
 6. Evaluate its access control and security.
-7. Configure it through `mcporter` with supported mechanisms.
 8. Verify a successful connection with a real query.
 
 ### Troubleshooting
 
-When a connection fails, work through these in order and report the actual failure: `mcporter` availability, the configured servers, the server's tool schemas, whether the server starts, credential discovery, environment variable resolution, the target environment, host and port, network reachability, authentication, SSL requirements, database permissions, and connector compatibility. Use `mcporter config doctor` to validate configuration. Never reveal secrets while troubleshooting. Do not silently substitute another database, environment, credential set, or connector, and do not retry invalid credentials repeatedly or change configuration at random, since repeated failures can lock accounts.
 
 ## Database Introspection and Business Context
 
@@ -391,7 +324,6 @@ This skill is fully usable on its own, and it requires no other skill.
 * Trusting a connector's read only flag without checking the account's actual privileges.
 * Connecting to production because credentials were lying in a file, or choosing an environment by guess.
 * Letting a connector silently load the wrong environment's credentials.
-* Running the project's `mcporter` or other configuration without reading it first.
 * Statements that look like reads but write, lock, or run for a long time.
 * Pulling record level personal data when an aggregate answers the question.
 * Using a generic metric formula that does not match the business, or mixing gross, net, booked, and collected figures.

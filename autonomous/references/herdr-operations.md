@@ -256,6 +256,17 @@ hc ls --table
 
 Use the returned terminal information rather than assuming that every terminal is an agent.
 
+Practical output fields (JSON):
+- `address` — terminal identifier (e.g., `t1q`). Use this for all subsequent `hc` commands.
+- `agent` — the running program type: `hermes` for a Hermes agent session, `zsh` for a plain shell. Only `hermes` terminals are agent participants; `zsh` terminals are shells, not agents.
+- `cwd` — working directory of the terminal.
+- `state` — `live` or finished.
+- `status` — agent status object with `app` and `state` (e.g., `working`, `idle`, `done`, `blocked`, `error`). Only present for `hermes` terminals.
+- `where` — workspace context showing `space / tab` (e.g., `runner-engine / runner-engine-product`). Use this to identify which project a terminal belongs to without relying on cwd alone.
+- `turn` — the current turn number for hermes agents.
+
+Do not assume that a terminal with `agent: zsh` is an inactive agent. It is a shell, not a Hermes session. Only terminals with `agent: hermes` are agent participants.
+
 ### **3.2 Inspect a Terminal**
 
 ```
@@ -275,6 +286,23 @@ hc get vps/t7
 Use the actual identifiers returned by the runtime.
 
 Inspect the terminal's program, state, status, and other available metadata.
+
+Practical output fields (JSON):
+- `address` — terminal identifier.
+- `argv` — the full command line used to start the terminal. For Hermes agents, this includes `-p <profile>` (e.g., `... hermes -p agent-product chat ...`). This is the reliable way to identify which Hermes profile a terminal is running — do not infer from the terminal name, address, or `where` field.
+- `cwd` — working directory.
+- `state` — `live` or finished.
+- `status` — agent status object (`app`, `state`).
+- `labels` — metadata including `herdr.where` (space/tab context) and `herdr.seen` (turn count).
+- `foreground` — the currently running foreground process (for hermes terminals, this is the Python process running Hermes).
+- `pid` — process ID.
+- `cols`, `rows` — terminal dimensions.
+
+Profile identification procedure:
+1. Run `hc get <target>`.
+2. Inspect the `argv` array for a `-p` or `--profile` flag followed by a profile name.
+3. Confirm the profile name matches the intended participant.
+4. If no profile flag is present, the terminal is running the default profile — disclose this uncertainty before proceeding.
 
 ### **3.3 Read Terminal Output**
 
