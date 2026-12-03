@@ -856,6 +856,14 @@ Do not spawn collaborators to verify a gap you have already measured with a dire
 
 Do not copy OAuth tokens or other credentials from one Hermes profile's `mcp-tokens/` store into another without explicit authorization. Per-profile MCP repair may add server definitions (the mandate requires all profiles to carry the four MCPs), but credential values must be authenticated per profile via the supported workflow or explicitly authorized as shared. Silent duplication creates a shared identity/revocation point that no single profile owns.
 
+### Shell-Metacharacter Breakage in `hc send`
+
+Do not interpolate discussion prompts directly into shell-quoted `hc send` commands when the prompt may contain backticks, `$()`, quotes, or other shell metacharacters — the shell interprets them before Herdr delivers the message, corrupting content or triggering unintended command execution. Write the prompt to a temp file with a quoted heredoc, then send with `hc send <target> "$(cat /tmp/prompt.txt)"` (or an equivalent shell-safe path verified against the installed CLI).
+
+### Gateway Disconnection During Long Participant Runs
+
+A long-running participant turn can outlive the Herdr gateway connection, leaving the terminal in an error state with an unknown turn outcome. Do not resend the work or re-issue the same prompt — that risks duplicate side effects. Instead, inspect the terminal with `hc get`/`hc read` to determine what was completed, and resume/check the session per the gateway's instruction before retrying. Treat an unknown outcome as incomplete evidence, not as failure or success.
+
 ---
 
 # Completion Verification

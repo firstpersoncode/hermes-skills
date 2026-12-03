@@ -699,6 +699,8 @@ Before modifying a dependency:
 5. Apply the change using actual supported operations.
 6. Verify the resulting relationship.
 
+Wire dependencies before tasks become claimable or running. An active dispatcher may claim newly created ready assigned tasks immediately, and dependency links can be rejected once a child is already running; create the task graph, link parent/child relationships, then expose tasks for dispatch in dependency order.
+
 Do not remove a dependency merely to make the board appear unblocked.
 
 ### 9.4 Dependency Cycles
@@ -1183,7 +1185,7 @@ Preserve provenance and execution history.
 
 Before modifying Kanban data:
 
-1. Confirm the current board.
+1. Confirm the current board. Verify with `hermes kanban boards show` and scope mutating CLI commands with `--board <slug>` when not operating on the active default; Kanban CLI mutations target the current board, so an unscoped command can create or modify tasks on the wrong board.
 2. Inspect available tools and supported operations.
 3. Verify the target profile and supported assignment operation.
 4. Understand the target item and intended change.

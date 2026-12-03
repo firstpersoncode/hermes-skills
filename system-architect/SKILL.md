@@ -2014,6 +2014,8 @@ Acceptance must follow the applicable authorization and governance process.
 
 Do not invent an approval process or claim approval that has not occurred.
 
+When a user explicitly delegates decision authority that crosses normal ownership boundaries, record the delegation, the delegating authority, date/context, and scope. You may close the delegated decisions with evidence and rationale, and mark any prior documented gate as superseded by that explicit delegation while preserving the original gate text/history. Do not silently close product/business decisions without explicit delegation. Keep implementation authorization separate from decision closure unless the user explicitly authorizes implementation.
+
 ## 14.3 Reversibility and Consequences
 
 For material decisions, assess:
@@ -2771,6 +2773,10 @@ Inspect the selected board and actual tool capabilities before attempting operat
 ## Claiming Unverified Results
 
 Do not claim an architecture was implemented, validated, deployed, or approved without evidence.
+
+## Milestones Treated as Runnable or Auto-Decomposed
+
+Architecture milestones are outcomes, not implementation tasks. Do not leave them in a runnable board state where a dispatcher or auto-decomposer will spawn an agent to "execute" a milestone that is already documented, and do not accept auto-decomposer subtasks whose workspace/assignee do not match the board's intended workspace. If a milestone must be tracked as a work item, block it or keep it out of ready/todo, and decompose deliberately under the milestone with explicit parent links. Archive misaligned auto-generated subtasks rather than letting them drive execution.
 
 ## Taking Over Project Management
 

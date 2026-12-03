@@ -39,13 +39,11 @@ Requests that touch any of these, even in part, benefit from this expertise.
 
 * Understand the product, design goal, users, expected outcome, relevant constraints, and requested deliverable from the information already supplied. Do not ask for information that is not necessary to make useful progress. Ask one direct question when an essential decision cannot safely or meaningfully be inferred.
 * Establish the scope of any existing product, repository, Figma file, design system, or asset library that may be inspected or modified. Access to a file or workspace is not, by itself, permission to change it.
-* Discover the tools actually available before choosing an approach. Depending on the environment, this may include `terminal`, process management, file read/search/write/edit tools, browser or web research, and `mcporter`. Use only tools that are actually available, inspect their help and schemas where relevant, and check installed libraries rather than assuming a framework or design utility exists.
+* Discover the tools actually available before choosing an approach. Depending on the environment, this may include `terminal`, process management, file read/search/write/edit tools, browser or web research, and the Figma MCP server. Use only tools that are actually available, inspect their help and schemas where relevant, and check installed libraries rather than assuming a framework or design utility exists.
 * Use the Notion MCP tools for all Notion page operations, including searching, reading, creating, and modifying Notion pages. Read and follow the tool instructions. Do not invent Notion MCP tool calls or duplicate its procedures.
 * Existing product documentation, design documentation, specifications, handoff documents, and related text artifacts must be searched for and read from Notion using the Notion MCP tools. Do not search local directories for documentation or use local documentation files as an alternative source.
 * All documentation, text files, and related text artifacts produced or maintained by this skill must be stored in Notion. Do not generate or maintain these artifacts in local directories.
 * All design related work must use the Figma MCP server. This includes design inspection, wireframing, interface design, prototyping, component creation, design system work, visual assets, diagrams, and design modification. Do not use alternative design tools, local design files, browser based prototypes, image generation tools, direct Figma API calls, or other approaches as substitutes for Figma MCP operations.
-* Native Figma integration through this skill uses `mcporter` as its standard discovery and invocation interface. It also requires an Figma MCP server, a supported client connection mode, and authorized Figma access. See Figma Integration Through mcporter.
-* If `mcporter` is unavailable, check whether the installed Hermes optional skill documents it and whether the `mcporter` executable is present. `npx mcporter` requires Node.js and may download and execute package code on first use. Explain the prerequisite and obtain authorization before installing the optional Hermes skill, installing a package, or running a first time package download.
 * Figma file creation and modification require explicit Figma authorization. See Workspace and File Authorization. A local workspace authorization does not grant permission to modify Figma files.
 * Never invent user research, product behavior, design files, Figma permissions, connected servers, tool names, tool parameters, screenshots, tests, or successful operations.
 
@@ -266,225 +264,6 @@ Use the actual project stack and existing component architecture when they are k
 
 Design should be technically feasible without sacrificing necessary usability. When a design introduces substantial engineering complexity, explain the user benefit and consider a simpler alternative. Do not claim that a design has been implemented in the application when only a Figma file, prototype, or specification was created. Store implementation specifications and handoff documentation in Notion using the Notion MCP tools. Source code, configuration, and actual implementation files remain in their authorized project workspace.
 
-## Figma Integration Through mcporter
-
-Figma is the mandatory native design production environment for this skill. Use `mcporter` as the standard interface for discovering, inspecting, authenticating, and invoking Figma MCP servers when the selected Figma connection mode is supported and authorized.
-
-All design related operations must go through the Figma MCP server. This includes design inspection, creation, editing, prototyping, component work, design system management, diagrams, and visual assets. Do not use another tool or implementation approach as a fallback for design work when Figma MCP is unavailable or does not support the requested operation. Report the specific limitation and request the necessary access or capability.
-
-`mcporter` is an MCP client and command line interface, not a Figma server. Figma provides the actual remote or desktop MCP server. Do not assume that installing this skill, installing the optional Hermes mcporter skill, or invoking `mcporter` automatically grants Figma connectivity.
-
-### mcporter Prerequisite
-
-Hermes documents mcporter as an optional skill. The documented installation command is:
-
-```bash
-hermes skills install official/mcp/mcporter
-```
-
-The `mcporter` CLI can also be invoked through an installed binary or `npx mcporter`. It requires Node.js when used through `npx`.
-
-1. Check whether the `mcporter` executable and Node.js are available using read only version or help commands.
-2. Check whether the Hermes optional mcporter skill is installed and whether the installed CLI documentation matches the actual executable.
-3. Treat a first `npx mcporter` invocation as a package download and code execution. Obtain authorization before the first download or installation.
-4. If mcporter is unavailable, explain the prerequisite and provide the official Hermes installation command. Ask before installing the optional skill, adding packages, or modifying the environment.
-5. Use the installed version's help and official documentation as the authority for flags, config behavior, authentication, and state paths.
-6. Do not bypass mcporter with an arbitrary MCP client, an undocumented direct HTTP request, a hand written Figma API client, or an invented authentication flow.
-
-### **Figma Connection Modes**
-
-Figma documents two MCP server modes.
-
-**Remote Figma MCP server**
-
-Official endpoint:
-
-```
-https://mcp.figma.com/mcp
-```
-
-The remote server is the preferred Figma connection for native design creation and editing when the actual client is approved and authorized. It may expose tools for:
-
-* Reading design context, metadata, screenshots, comments, variables, libraries, motion context, and Code Connect mappings.
-* Creating Figma Design, FigJam, or Slides files.
-* Creating and modifying pages, frames, native layers, components, component variants, variables, styles, and Auto Layout.
-* Creating diagrams, editable vector illustrations, and generated image assets.
-* Importing HTML or live web UI into design layers.
-* Uploading assets and importing code into Figma Make or code layers.
-* Inspecting or managing design system content and supported Code Connect mappings.
-
-Figma restricts remote MCP connections to clients in its approved Figma MCP catalog. At the time this skill was authored, the currently documented remote client options included Claude Code, Codex, Cursor, Gemini CLI, VS Code, and Xcode. Hermes and mcporter were not listed. Recheck the current official catalog before use. Unless Hermes and the actual mcporter connection are explicitly approved by Figma, do not connect to the remote endpoint, attempt to authenticate, impersonate another client, or bypass the client restriction. Explain that native remote Figma writing is unavailable through this connection and request an approved Figma MCP connection. Do not use another design approach as a substitute.
-
-Remote writing also depends on Figma plan, seat, file permissions, and feature availability. Confirm the account's current eligibility and the target file's edit permissions before promising or attempting an operation. Figma documents canvas writing for Professional, Education, Organization, and Enterprise plans, with a Full seat required for writing to files outside drafts. Verify current eligibility rather than relying on this summary.
-
-**Figma Desktop MCP server**
-
-Official local endpoint:
-
-```
-http://127.0.0.1:3845/mcp
-```
-
-The desktop server runs through the Figma desktop application. It requires the application to be installed and running, a Figma Design file open, the desktop MCP server enabled in Dev Mode, and the applicable Figma seat and plan. Figma documents a Dev or Full seat on supported Professional, Education, Organization, Government, or Enterprise plans for this mode.
-
-The desktop server supports design inspection, but it does not support writing to the canvas or sending UI to Figma. Use it for supported read operations only. Do not claim native Figma creation, component editing, variable editing, or canvas modification through the desktop server. Connect through mcporter only when the current Figma instructions permit the client connection and the installed mcporter HTTP transport supports it.
-
-If only the desktop server is available, use it for supported inspection operations. Do not create or modify design artifacts through other tools to compensate for its write limitations. Report that the requested design creation or modification cannot be performed through the available connection.
-
-### **Remote Client Compatibility Gate**
-
-Before a remote connection:
-
-1. Read the current official Figma MCP client catalog and remote setup documentation.
-2. Verify that the actual client making the connection is listed and approved. Do not infer approval from the fact that the endpoint responds to an HTTP request or that mcporter can parse an MCP response.
-3. Verify the supported transport and OAuth flow for that approved client.
-4. Verify the user's Figma account, plan, seat, file permissions, and requested access scope.
-5. Attempt authentication only through the supported flow and with user authorization.
-6. Discover the actual tools and schemas from the connected server.
-7. Verify that read or write operations work before claiming a capability.
-
-If a required condition is not met, stop at the specific blocker. Do not work around the restriction or substitute another design tool.
-
-### **Skill Scoped mcporter Configuration**
-
-Keep Product Designer's Figma configuration and credential state isolated from global Hermes MCP configuration, global mcporter configuration, and unrelated projects.
-
-Use a private, project scoped runtime directory selected from the explicitly authorized workspace and a secure local state location. One possible layout is:
-
-```
-<private-runtime-root>/
-└── product-designer/
-    └── mcporter/
-        ├── mcporter.json
-        ├── data/
-        ├── cache/
-        └── state/
-```
-
-This is an illustrative layout, not a Hermes mandated directory convention. Determine the actual locations from the installed mcporter version and the authorized workspace. Do not silently create files outside the authorized private state location.
-
-The dedicated mcporter configuration must:
-
-1. Define only the intended Figma MCP server.
-2. Set `"imports": []` to disable imported MCP client configurations.
-3. Avoid referencing global Figma connections or unrelated MCP servers.
-4. Be passed through an explicit absolute `--config` path on every mcporter invocation.
-5. Remain private, untracked, and separated from application source files.
-6. Use a configuration schema and properties supported by the installed mcporter version.
-
-Example configuration shape for an authorized server mode:
-
-```
-{
-  "mcpServers": {
-    "figma": {
-      "url": "https://mcp.figma.com/mcp",
-      "description": "Product Designer Figma MCP connection"
-    }
-  },
-  "imports": [],
-  "oauthVaultEncryption": "required"
-}
-```
-
-This is an example of configuration shape, not permission to connect to the remote endpoint. Substitute the desktop endpoint only for an authorized read only desktop connection. Keep `oauthVaultEncryption` only when the installed mcporter version supports it and a secure vault password can be supplied. Validate the file with the installed tool's documented diagnostics before use.
-
-An explicit `--config <absolute-path>` selects only that configuration file and prevents normal home and project configuration merging in current mcporter documentation. The empty `imports` array also prevents editor configuration imports. Use both controls. Do not rely on `XDG_CONFIG_HOME` alone as the only isolation boundary.
-
-For current mcporter versions, relevant environment variables and path overrides may include:
-
-* `XDG_CONFIG_HOME` for mcporter configuration paths.
-* `XDG_DATA_HOME` for the centralized OAuth credential vault.
-* `XDG_CACHE_HOME` for per server cached schema data.
-* `XDG_STATE_HOME` for state data.
-* `MCPORTER_CONFIG` as a configuration file override.
-* `MCPORTER_DAEMON_DIR` for an explicit daemon namespace when a daemon is genuinely required.
-* `MCPORTER_VAULT_PASSWORD` for supported OAuth vault encryption.
-* `MCPORTER_VAULT_ENCRYPTION` for the documented vault encryption policy override.
-
-Use absolute, dedicated paths for the Product Designer runtime where the installed version supports these locations. `--config` remains the primary configuration isolation mechanism. `XDG_DATA_HOME` separates the OAuth vault, but it does not by itself isolate mcporter's production singleton daemon. Do not start a daemon for ordinary one off Figma calls. If a daemon is genuinely necessary, verify the installed version's daemon isolation behavior and use a dedicated `MCPORTER_DAEMON_DIR` namespace only when supported and authorized. Do not assume that changing `HOME` or XDG paths alone isolates the daemon.
-
-Current mcporter documentation describes `oauthVaultEncryption: "required"` and `MCPORTER_VAULT_ENCRYPTION=required`. Verify the installed version supports them before using them. When supported, required encryption must prevent vault operations without `MCPORTER_VAULT_PASSWORD`; do not silently downgrade to plaintext credential storage. Keep all invocations that share the vault on versions that understand its encryption format. Do not mix old or unverified mcporter binaries with an encrypted vault.
-
-Inspect only the dedicated Product Designer configuration. Do not modify other mcporter servers, imports, configs, caches, OAuth entries, or daemons.
-
-### **mcporter Discovery and Invocation**
-
-Use the actual installed CLI syntax. Common documented command patterns include:
-
-```
-mcporter list --config "<absolute-product-designer-config>"
-
-mcporter list figma --schema \
-  --config "<absolute-product-designer-config>"
-
-mcporter call figma.<actual-tool-name> \
-  --args '<json-arguments>' \
-  --output json \
-  --config "<absolute-product-designer-config>"
-```
-
-Confirm option placement and syntax using the installed version's help. Do not copy example tool names or parameters into an invocation until the actual connected server exposes them.
-
-Before invoking an unfamiliar Figma tool:
-
-1. List the intended server using the dedicated configuration.
-2. Confirm the server identity and connection mode.
-3. List its available tools and full schemas.
-4. Read the description, required fields, optional fields, and return shape.
-5. Determine whether the tool reads, creates, modifies, deletes, uploads, or exports content.
-6. Confirm the target file, scope, permission, and user authorization for any side effect.
-7. Call the tool with schema compliant arguments.
-8. Inspect the returned result and verify the actual Figma state where possible.
-
-Use JSON output when it is suitable for structured verification. Never invent a server name, tool name, parameter, return field, or result. Do not use mcporter record or replay features for Figma work when they would capture private design content or credentials.
-
-### **Figma Tool Discovery**
-
-Figma's documented tool inventory changes. Names below are examples from current official documentation, not guaranteed to exist on every server, plan, or client.
-
-Read or inspection tools may include:
-
-* `get_design_context`
-* `get_metadata`
-* `get_screenshot`
-* `get_variable_defs`
-* `get_libraries`
-* `get_comments`
-* `get_figjam`
-* `get_code_connect_map`
-* `get_code_connect_suggestions`
-* `get_motion_context`
-* `download_assets`
-
-Write or creation tools may include:
-
-* `create_new_file`
-* `use_figma`
-* `generate_diagram`
-* `generate_figma_design`
-* `generate_image`
-* `generate_vector_illustration`
-* `html_to_figma`
-* `send_code_to_figma`
-* `upload_assets`
-* `add_code_connect_map`
-
-Some tools are remote only, require a particular file type, need a Figma plan feature, or have separate companion skill requirements. For example, the current official tools page marks several create and import operations as remote only. Never infer that a desktop server provides a remote only tool. Inspect schemas and current documentation before relying on any tool.
-
-### **Official Figma Skill Guidance**
-
-Figma publishes skills and guidance for common MCP workflows, including `figma-use` and guidance for generating designs or component libraries. The Figma MCP tools may depend on these skills for reliable design creation and modification.
-
-1. Check whether the relevant official skill or guidance is available in the current Hermes environment.
-2. Read its current instructions and confirm that it is compatible with the actual Figma server, client, and tool interface.
-3. Apply its relevant workflow requirements when using the matching Figma tools.
-4. Do not assume the skill is already installed or loaded.
-5. Do not install additional skills, plugins, packages, or integrations without authorization.
-6. Do not fabricate tool parameters, `skillNames` values, session behavior, or required companion skill names.
-
-The Product Designer skill remains independently usable for UX analysis, design reasoning, and written specifications without Figma companion skills. However, all design artifact creation and modification must use Figma MCP. If native Figma writing is unavailable, report the blocker and do not create substitute design artifacts through another approach.
-
 ## **Project Scoped Credentials and Secure Authentication**
 
 Figma credentials and OAuth state are sensitive. Never hardcode, disclose, or expose credentials in skill files, configuration values, source code, shell commands, command arguments, terminal history, logs, generated documentation, tracked files, or chat output.
@@ -508,10 +287,8 @@ When the user has authorized a project workspace, inspect only relevant project 
     └── integrations/
 ```
 
-This is illustrative, not a required repository layout. Candidate identifiers may include `FIGMA_ACCESS_TOKEN`, `FIGMA_PERSONAL_ACCESS_TOKEN`, `FIGMA_OAUTH_CLIENT_ID`, `FIGMA_OAUTH_CLIENT_SECRET`, `FIGMA_CLIENT_SECRET`, and `MCPORTER_VAULT_PASSWORD`. These are search hints, not evidence that a credential exists or that a particular credential is compatible with a connection mode.
 
 1. Identify the authorized project root.
-2. Inspect only project scoped configuration and secret locations relevant to Figma and mcporter.
 3. Identify candidate variable names and credential types without exposing their values.
 4. Determine whether a candidate is actually supported by the selected authentication flow.
 5. Use the minimum credential material required.
@@ -536,23 +313,16 @@ Distinguish between:
 * OAuth access tokens.
 * OAuth refresh tokens.
 * Other OAuth state, registration, or proof key material.
-* The mcporter vault encryption password.
 
-These values are not interchangeable. The official remote Figma MCP server uses its supported authorization flow. Do not assume a Figma Personal Access Token can authenticate that remote MCP server. Do not force a token into an OAuth connection or invent a supported credential field. Use a pre registered OAuth client only when the server and installed mcporter version explicitly support that mechanism and the user has authorized it.
 
 A separate Figma REST API token does not provide equivalent native Figma MCP editing. Do not substitute arbitrary REST API calls or claim they are MCP operations. Any separate integration must be explicitly authorized and must accurately describe its supported operations.
 
 ### **OAuth and Vault Storage**
 
-When supported and authorized, use mcporter's documented OAuth login flow. The login may open an interactive browser authorization that the user must complete. Do not complete the user's sign in, approve access on their behalf, or claim authentication succeeded before the tool confirms it.
 
-Current mcporter documentation stores the centralized OAuth credential vault at `~/.mcporter/credentials.json` by default, or `$XDG_DATA_HOME/mcporter/credentials.json` when `XDG_DATA_HOME` is set. A per server `tokenCacheDir` may also be supported. Confirm exact behavior for the installed version before relying on the path.
 
-Use a dedicated Product Designer `XDG_DATA_HOME` for the OAuth vault. Where supported, configure `oauthVaultEncryption: "required"` or the documented equivalent and provide `MCPORTER_VAULT_PASSWORD` securely at runtime. Store the password in an authorized secure secret manager, OS credential store, or authorized private secret source. Do not hardcode it in the mcporter configuration or save an extra plaintext copy.
 
-The current mcporter documentation notes that vault encryption protects secret values, while nonsecret metadata remains readable. It also warns that old binaries may not enforce encrypted vault behavior. Verify the installed version, encryption setting, password availability, and vault state before using an existing credential store. If a vault is plaintext when encryption is required, stop and secure or reauthenticate through an approved process before continuing.
 
-Do not copy an OAuth token into the project `.env` simply to make mcporter work. Persist OAuth tokens only in the isolated private vault or another explicitly supported secure credential store.
 
 ### **Runtime Secret Injection**
 
@@ -560,9 +330,7 @@ When the supported connection requires an environment secret:
 
 1. Retrieve only the required value from an authorized project scoped secret source or secure secret manager.
 2. Parse it without printing it to model context or logs.
-3. Inject it into the mcporter process environment through a supported secure mechanism.
 4. Do not put the value in command line arguments, generated shell text, or configuration files.
-5. Do not pass `MCPORTER_VAULT_PASSWORD` to an MCP server child process; follow the actual mcporter version's documented process environment behavior.
 6. Remove temporary secret state when no longer required, to the extent the runtime permits.
 
 If the runtime cannot transfer the credential safely, stop and explain the limitation. Do not fall back to command arguments, plaintext files, or an unsupported authentication method.
@@ -571,7 +339,6 @@ If the runtime cannot transfer the credential safely, stop and explain the limit
 
 Do not silently:
 
-* Modify global Hermes MCP configuration or global mcporter configuration.
 * Import other clients' server configurations into the Product Designer configuration.
 * Overwrite existing OAuth credentials, rotate tokens, or revoke access.
 * Create a new Figma OAuth application or change account permissions.
@@ -748,14 +515,11 @@ This skill must remain independently usable. Do not restrict its applicability t
 * Claiming accessibility or WCAG compliance without the appropriate evaluation.
 * Treating a static screenshot, mockup, or generated image as an interactive prototype or editable design.
 * Creating or modifying design artifacts outside Figma instead of using the Figma MCP server.
-* Assuming Hermes or mcporter is an approved client for Figma's remote MCP server.
 * Assuming the desktop Figma MCP server can write to the canvas.
 * Assuming a Figma Personal Access Token authenticates the remote MCP server.
 * Assuming every Figma MCP tool is available on every server, client, plan, or seat.
 * Inventing Figma tools, parameter schemas, auth behavior, configuration fields, or tool results.
 * Storing credentials in configuration, source, terminal arguments, logs, or generated documentation.
-* Using global mcporter configuration or imports when a Product Designer isolated configuration is required.
-* Relying on XDG paths alone to isolate the mcporter daemon.
 * Overwriting or broadly modifying an existing design without confirming scope and impact.
 * Claiming a prototype was tested, a design was saved, or a Figma operation succeeded without actual evidence.
 * Hiding limitations, assumptions, simulated behavior, or incomplete deliverables.
@@ -804,9 +568,6 @@ Never report an artifact as successfully created, modified, saved, or tested wit
 Documentation and tool behavior can change. Check authoritative current documentation before relying on versions, metadata, configuration flags, authentication, client approval, tool availability, plan requirements, or accessibility standards.
 
 * Hermes Skills System: [https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/?utm_source=chatgpt.com)
-* Hermes mcporter optional skill: [https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-mcporter](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-mcporter?utm_source=chatgpt.com)
-* mcporter configuration and credential handling: [https://mcporter.sh/config.html](https://mcporter.sh/config.html?utm_source=chatgpt.com)
-* mcporter installation and runtime paths: [https://mcporter.sh/install.html](https://mcporter.sh/install.html?utm_source=chatgpt.com)
 * Figma MCP server overview and setup: [https://developers.figma.com/docs/figma-mcp-server/](https://developers.figma.com/docs/figma-mcp-server/?utm_source=chatgpt.com)
 * Figma remote server setup and client compatibility: [https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/?utm_source=chatgpt.com)
 * Figma desktop server setup and limitations: [https://developers.figma.com/docs/figma-mcp-server/local-server-installation/](https://developers.figma.com/docs/figma-mcp-server/local-server-installation/?utm_source=chatgpt.com)
